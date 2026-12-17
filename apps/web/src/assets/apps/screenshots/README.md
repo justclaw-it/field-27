@@ -48,3 +48,7 @@ things to know when retaking them:
 - Crewtavo has no screen that shows what went to QuickBooks or Zoho Books, so theirs are the
   invoices list and one paid invoice: what the app sends, not the sending.
 - The Claude and ChatGPT ones are each app's own page, scrolled to the connected assistants.
+
+In Field-27 the logo in the top-left corner of these was replaced with Two7 Design's
+(`scripts/field27_relogo.py`), and the old product name in the Claude and ChatGPT ones with
+"Field-27" (`scripts/field27_retext.py`). Run both again after taking new ones from upstream.
