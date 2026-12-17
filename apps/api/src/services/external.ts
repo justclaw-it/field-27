@@ -149,7 +149,7 @@ export async function suggestPlaces(text: string, near?: { lat: number; lng: num
     params.set("location_bias_scale", "0.1");
   }
   const res = await fetch(`https://photon.komoot.io/api/?${params}`, {
-    headers: { Accept: "application/json", "User-Agent": "Field-27 (https://github.com/jviars/crewtavo)" },
+    headers: { Accept: "application/json", "User-Agent": "Field-27 (https://github.com/justclaw-it/field-27)" },
     signal: AbortSignal.timeout(6000),
   });
   if (!res.ok) throw new Error(`Photon returned ${res.status}`);
@@ -199,7 +199,7 @@ async function photon(query: string, country?: string, precise = false): Promise
   const params = new URLSearchParams({ q: query, limit: country ? "3" : "1" });
   if (country) params.set("countrycode", country);
   const res = await fetch(`https://photon.komoot.io/api/?${params}`, {
-    headers: { Accept: "application/json", "User-Agent": "Field-27 (https://github.com/jviars/crewtavo)" },
+    headers: { Accept: "application/json", "User-Agent": "Field-27 (https://github.com/justclaw-it/field-27)" },
     signal: AbortSignal.timeout(10_000),
   }).catch(() => null);
   if (!res?.ok) return "failed";

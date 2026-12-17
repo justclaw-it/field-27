@@ -304,7 +304,7 @@ export function HubPage() {
               <span><Icon name="lock" size={12} /> Private link{clientName ? ` for ${clientName}` : ""}. Keep it to yourself.</span>
               {d.company.privacy_url && <span><PrivacyLink url={d.company.privacy_url} /></span>}
               <span>Need help? <a href="mailto:help@two7.design">help@two7.design</a> · Trouble signing in? <a href="mailto:login@two7.design">login@two7.design</a> · <a href="mailto:info@two7.design">info@two7.design</a></span>
-              <span className="hub-powered">Powered by <BrandMark size={13} /> <strong>Field-27</strong> from <a href="https://two7.design" target="_blank" rel="noopener noreferrer">two7.design</a></span>
+              <span className="hub-powered">Powered by <BrandMark size={13} /> <strong>Field-27</strong> from <a href="https://two7.design" target="_blank" rel="noopener noreferrer">two7.design</a> · <a href="/license" target="_blank" rel="noopener noreferrer">License and source code</a></span>
             </footer>
           </>
         )}

@@ -360,7 +360,7 @@ export const APP_INFO: Record<string, AppInfo> = {
     ],
     access: ["Show chat to the people on your team, by their role", "Keep messages and photos in your own Field-27, like everything else", "Turning it off hides chat and keeps every message"],
     connectsWith: "Field-27",
-    website: "https://crewtavo.com/docs/connections/team-chat/",
+    website: "https://two7.design/",
     open: "/chat",
   },
   website_analytics: {
@@ -380,7 +380,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling stops counting and keeps your numbers",
     ],
     connectsWith: "A line on your website",
-    website: "https://crewtavo.com/docs/connections/website-analytics/",
+    website: "https://two7.design/",
     open: "/marketing?tab=website",
   },
   website_forms: {
@@ -402,7 +402,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling stops taking messages and keeps your forms and requests",
     ],
     connectsWith: "Your website's form",
-    website: "https://crewtavo.com/docs/connections/website-forms/",
+    website: "https://two7.design/",
     open: "/requests?from=website",
   },
   careers: {
@@ -424,7 +424,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling stops taking applications and keeps your forms and applicants",
     ],
     connectsWith: "Your website's Apply form",
-    website: "https://crewtavo.com/docs/connections/careers/",
+    website: "https://two7.design/",
     open: "/applicants",
   },
   drive: {
@@ -448,7 +448,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling hides Drive and keeps every file and folder",
     ],
     connectsWith: "Google Drive (import)",
-    website: "https://crewtavo.com/docs/connections/drive/",
+    website: "https://two7.design/",
     open: "/drive",
   },
   marketing: {
@@ -472,7 +472,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling hides Marketing and stops every automatic message it sends to clients, and keeps everything",
     ],
     connectsWith: "Your email and Twilio",
-    website: "https://crewtavo.com/docs/clients/marketing/",
+    website: "https://two7.design/",
     open: "/marketing",
   },
   paving: {
@@ -491,7 +491,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling hides Paving and keeps every takeoff and estimate",
     ],
     connectsWith: "Field-27",
-    website: "https://crewtavo.com/docs/",
+    website: "https://two7.design/",
     open: "/paving",
   },
   roofing: {
@@ -510,7 +510,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling hides Roofing and keeps every estimate, package and price range",
     ],
     connectsWith: "Field-27",
-    website: "https://crewtavo.com/docs/",
+    website: "https://two7.design/",
     open: "/roofing",
   },
   snow: {
@@ -533,7 +533,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling hides Snow and stops the notices, and keeps every snow customer and trigger",
     ],
     connectsWith: "Field-27",
-    website: "https://crewtavo.com/docs/",
+    website: "https://two7.design/",
     open: "/snow",
   },
   inventory: {
@@ -554,7 +554,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling hides Inventory and keeps every truck's stock, order and supplier",
     ],
     connectsWith: "Field-27",
-    website: "https://crewtavo.com/docs/",
+    website: "https://two7.design/",
     open: "/inventory",
   },
   google_business: {
@@ -577,7 +577,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling stops bringing reviews in and keeps the ones already here",
     ],
     connectsWith: "Google sign-in",
-    website: "https://crewtavo.com/docs/connections/google-business-profile/",
+    website: "https://two7.design/",
     open: "/marketing?tab=reviews",
   },
   meta: {
@@ -598,7 +598,7 @@ export const APP_INFO: Record<string, AppInfo> = {
       "Uninstalling signs your Meta app out of your Page and keeps the posts already made",
     ],
     connectsWith: "Your own Meta app",
-    website: "https://crewtavo.com/docs/connections/facebook-and-instagram/",
+    website: "https://two7.design/",
     open: "/marketing?tab=social",
   },
   google_calendar: {

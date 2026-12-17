@@ -24,7 +24,7 @@ export { LICENSE_TEXT, NOTICE_TEXT, TERMS_TEXT, TERMS_VERSION };
  * Where this version's source code is. The AGPL asks anyone running a modified Crewtavo for others to
  * offer them its source (section 13): a modified version points this at its own.
  */
-export const SOURCE_URL = "https://github.com/jviars/crewtavo";
+export const SOURCE_URL = "https://github.com/justclaw-it/field-27";
 
 /**
  * TERMS and NOTICE are wrapped at 100 characters for reading as files. Joins each paragraph's
