@@ -10,7 +10,7 @@ import { companyLine, fullness, managesStorage, personalLine, shareOf, STORAGE_S
 import { useSession } from "@/lib/session";
 import { kit } from "./PanelKit";
 
-const GOOGLE_IMPORT_DOCS = "https://crewtavo.com/docs/connections/drive/#import-from-google-drive";
+const GOOGLE_IMPORT_DOCS = "/help/connections/drive/#import-from-google-drive";
 
 export function DrivePanel() {
   const session = useSession();

@@ -60,7 +60,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "Channels for the whole team, each crew and the office, with photos, @mentions and who's online.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/connections/team-chat/",
+    docs: "/help/connections/team-chat/",
     available: () => true,
   },
   {
@@ -69,7 +69,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "See who visits your website, where they came from and which pages bring in booking requests, without cookies.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/connections/website-analytics/",
+    docs: "/help/connections/website-analytics/",
     available: () => true,
   },
   {
@@ -78,7 +78,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "Keep your website's own form and point it at Field-27: each message lands in Requests and your inbox, like Formspree.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/connections/website-forms/",
+    docs: "/help/connections/website-forms/",
     available: () => true,
   },
   {
@@ -87,7 +87,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "Point the Apply form on your website at Field-27: each application, résumé and all, lands in Applicants for the office to work through.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/connections/careers/",
+    docs: "/help/connections/careers/",
     available: () => true,
   },
   {
@@ -96,7 +96,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "Every file in one place: company folders, files on each client and job, Word and PDF editing, versions, a 30-day Trash and import from Google Drive.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/connections/drive/",
+    docs: "/help/connections/drive/",
     available: () => true,
   },
   {
@@ -105,7 +105,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "Ask happy clients for Google reviews with reminders, and for referrals with a credit on their next invoice, and send email campaigns, automated ones too, with opens, clicks and the work they bring in.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/clients/marketing/",
+    docs: "/help/clients/marketing/",
     available: () => true,
   },
   {
@@ -114,7 +114,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "A Paving section for parking lots and driveways: the takeoff, estimate, proposal, schedule and invoice in one place.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/",
+    docs: "/help/measuring/paving-takeoffs/",
     available: () => true,
   },
   {
@@ -123,7 +123,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "A Roofing section for roof estimates: roof tools on the measuring map, Good, Better and Best packages priced by the square, and a price range to send first.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/",
+    docs: "/help/measuring/roofing-estimates/",
     available: () => true,
   },
   {
@@ -132,7 +132,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "Snow customers with the inches that call for each, and their crews told the day before when the forecast reaches it.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/",
+    docs: "/help/jobs/snow-plowing-and-salting/",
     available: () => true,
   },
   {
@@ -141,7 +141,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Team",
     description: "Parts on each truck and in the shop, moved, counted and used on jobs, and ordered from your suppliers.",
     auth: "builtin",
-    docs: "https://crewtavo.com/docs/",
+    docs: "/help/jobs/inventory/",
     available: () => true,
   },
   {
@@ -151,7 +151,7 @@ export const CATALOG: CatalogEntry[] = [
     description: "Bring your Google reviews into Marketing → Reviews: your rating and trend, replies with a suggestion to start from, and no more review asks to clients who already left one.",
     auth: "oauth",
     // Google's prerequisites until Field-27's own page for it is written (docs/marketing-plan.md).
-    docs: "https://crewtavo.com/docs/connections/google-business-profile/",
+    docs: "/help/connections/google-business-profile/",
     available: (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
     appKeys: true,
   },
@@ -161,7 +161,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Marketing",
     description: "Post job photos and 4 and 5-star reviews to your Facebook Page and Instagram, with your own Meta app.",
     auth: "oauth",
-    docs: "https://crewtavo.com/docs/connections/facebook-and-instagram/",
+    docs: "/help/connections/facebook-and-instagram/",
     // Each business makes its own Meta app: nothing to set up on the server, and nothing it can offer.
     available: () => false,
     appKeys: true,
@@ -172,7 +172,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Calendar",
     description: "Show your Google calendars on the schedule, and put visits on a Google calendar that stays up to date.",
     auth: "oauth",
-    docs: "https://developers.google.com/calendar/api",
+    docs: "/help/connections/google-calendar/",
     available: (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
   },
   {
@@ -181,7 +181,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Calendar",
     description: "Show Zoho calendars on the schedule from their private ICS link.",
     auth: "link",
-    docs: "https://www.zoho.com/calendar/",
+    docs: "/help/connections/google-calendar/",
     available: () => true,
   },
   {
@@ -190,7 +190,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Calendar",
     description: "Show Outlook and Microsoft 365 calendars on the schedule from their published ICS link.",
     auth: "link",
-    docs: "https://outlook.office.com/calendar/",
+    docs: "/help/connections/google-calendar/",
     available: () => true,
   },
   {
@@ -199,7 +199,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Calendar",
     description: "Show iCloud calendars on the schedule from their public calendar link.",
     auth: "link",
-    docs: "https://www.icloud.com/calendar/",
+    docs: "/help/connections/google-calendar/",
     available: () => true,
   },
   {
@@ -208,7 +208,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Calendar",
     description: "Any calendar with an ICS or webcal link: Yahoo, Fastmail, Proton, Nextcloud, booking tools and more.",
     auth: "link",
-    docs: "https://en.wikipedia.org/wiki/ICalendar",
+    docs: "/help/connections/google-calendar/",
     available: () => true,
   },
   {
@@ -217,7 +217,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "AI",
     description: "Power Field-27's writing help, SOP answers and receipt reading with your own Anthropic key.",
     auth: "api_key",
-    docs: "https://docs.claude.com/",
+    docs: "/help/connections/field-27-ai/",
     available: () => true,
   },
   {
@@ -227,7 +227,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Weather",
     description: "For commercial use: forecasts for weather holds and Snow from Open-Meteo's paid service, with your own key. Non-commercial use is included in Field-27.",
     auth: "api_key",
-    docs: "https://crewtavo.com/docs/",
+    docs: "/help/connections/open-meteo/",
     available: () => true,
   },
   {
@@ -236,7 +236,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "AI",
     description: "Find everything on the aerial in one tap: asphalt, concrete and stalls, or a lawn with its trees and play sets, with your own fal.ai account.",
     auth: "api_key",
-    docs: "https://crewtavo.com/docs/connections/fal/",
+    docs: "/help/connections/fal/",
     available: () => true,
   },
   {
@@ -245,7 +245,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "AI",
     description: "Power Field-27's writing help, SOP answers and receipt reading with your own OpenAI key or ChatGPT plan.",
     auth: "api_key",
-    docs: "https://platform.openai.com/docs/",
+    docs: "/help/connections/field-27-ai/",
     available: () => true,
   },
   {
@@ -254,7 +254,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "AI",
     description: "Pick from hundreds of AI models, from many makers, for Field-27's Assistant, with your own OpenRouter key.",
     auth: "api_key",
-    docs: "https://openrouter.ai/docs",
+    docs: "/help/connections/field-27-ai/",
     available: () => true,
   },
   {
@@ -263,7 +263,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "AI",
     description: "Run Field-27's Assistant on open models: on Ollama's cloud, or on a computer of your own, where nothing leaves it.",
     auth: "api_key",
-    docs: "https://docs.ollama.com/",
+    docs: "/help/connections/field-27-ai/",
     available: () => true,
   },
   {
@@ -272,7 +272,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Accounting",
     description: "Send clients, invoices and payments to QuickBooks when it's your book of record.",
     auth: "oauth",
-    docs: "https://crewtavo.com/docs/connections/quickbooks/",
+    docs: "/help/connections/quickbooks/",
     available: (env) => Boolean(env.QUICKBOOKS_CLIENT_ID && env.QUICKBOOKS_CLIENT_SECRET),
     appKeys: true,
   },
@@ -282,7 +282,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Accounting",
     description: "Send clients, invoices and payments to Zoho Books in your data center.",
     auth: "oauth",
-    docs: "https://crewtavo.com/docs/connections/zoho-books/",
+    docs: "/help/connections/zoho-books/",
     available: (env) => Boolean(env.ZOHO_CLIENT_ID && env.ZOHO_CLIENT_SECRET),
     appKeys: true,
   },
@@ -292,7 +292,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Payments",
     description: "Invoices go to Stripe and clients pay by card or bank. Invoices you make in Stripe come in too, with the fees and deposits behind every payment.",
     auth: "api_key",
-    docs: "https://docs.stripe.com/keys",
+    docs: "/help/connections/stripe/",
     // A company adds its own key; a deployment can also set one for everyone.
     available: () => true,
   },
@@ -302,7 +302,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Pricing",
     description: "Your own ABC Supply prices on your estimates: every bundle, roll and piece priced at your branch, so material costs are exact.",
     auth: "api_key",
-    docs: "https://crewtavo.com/docs/connections/abc-supply/",
+    docs: "/help/connections/abc-supply/",
     // Each business uses its own app at ABC (its Client ID and secret), so nothing to set up on the server.
     available: () => true,
   },
@@ -312,7 +312,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Messaging",
     description: "Text messages: reminders, on-my-way texts and two-way conversations.",
     auth: "api_key",
-    docs: "https://www.twilio.com/docs/messaging",
+    docs: "/help/connections/texting-with-twilio/",
     // A company connects its own Twilio account (its Account SID, Auth Token and number: lib/twilio.ts);
     // a deployment can also set one for everyone.
     available: () => true,
@@ -323,7 +323,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Messaging",
     description: "Text from your Quo number, with replies, texts from the Quo app and your calls' summaries on each client's timeline.",
     auth: "api_key",
-    docs: "https://www.quo.com/docs/2026-03-30/introduction",
+    docs: "/help/connections/texting-with-quo/",
     // Each business connects its own Quo workspace with an API key (lib/quo.ts): nothing to set up on the server.
     available: () => true,
   },
@@ -333,7 +333,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Marketing",
     description: "Postcards printed and mailed to US addresses for your campaigns, through your own Lob account.",
     auth: "api_key",
-    docs: "https://docs.lob.com/",
+    docs: "/help/connections/lob/",
     // Each business uses its own Lob account and key, so nothing to set up on the server.
     available: () => true,
   },
@@ -343,7 +343,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Website",
     description: "Edit your website's pages and posts from Field-27, in the Sveltia CMS editor your site already has.",
     auth: "site",
-    docs: "https://crewtavo.com/docs/connections/sveltia-cms/",
+    docs: "/help/connections/sveltia-cms/",
     available: () => true,
   },
 ];

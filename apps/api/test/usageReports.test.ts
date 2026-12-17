@@ -340,7 +340,7 @@ describe("the owner's switch", () => {
     const res = await send("/usage-reports");
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body).toMatchObject({ on: true, server: "on", notice_at: null, docs: "https://crewtavo.com/docs/hosting/usage-reports/" });
+    expect(body).toMatchObject({ on: true, server: "on", notice_at: null, docs: "/help/hosting/usage-reports/" });
     expect(body.preview).toMatchObject({ id: ID, business: { trade: "plumbing", team: "2-5" }, problems: { screens: [{ screen: "/jobs/:id", count: 1 }] } });
     // Showing it doesn't use up what the next report will say.
     expect(takeProblems(COMPANY, true).screens).toHaveLength(1);

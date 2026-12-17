@@ -220,7 +220,7 @@ export async function sendDelivery(env: Env, admin: Db, delivery: { id: string; 
     result = secret
       ? await postWebhook(env, endpoint.url, body, {
           "Content-Type": "application/json",
-          "User-Agent": "Crewtavo-Webhooks/1 (+https://crewtavo.com/docs/connections/webhooks/)",
+          "User-Agent": "Crewtavo-Webhooks/1 (+https://github.com/justclaw-it/field-27)",
           "Crewtavo-Event": event.type,
           "Crewtavo-Event-Id": event.id,
           "Crewtavo-Delivery-Id": delivery.id,

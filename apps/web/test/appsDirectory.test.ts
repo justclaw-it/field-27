@@ -13,7 +13,7 @@ const app = (over: Partial<AppRow> = {}): AppRow => ({
   category: "Payments",
   description: "Card and bank payments",
   auth: "api_key",
-  docs: "https://crewtavo.com/docs/connections/stripe/",
+  docs: "/help/connections/stripe/",
   available: true,
   redirect_uri: null,
   status: "disconnected",

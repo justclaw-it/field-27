@@ -234,8 +234,8 @@ export function SetupPage({ status, onCheck, checking }: { status: SetupStatus; 
 
 /** Field-27's own guide, for when starting takes longer than it should. */
 const STARTING_HELP = {
-  railway: "https://crewtavo.com/docs/getting-started/set-up-on-railway/#if-something-goes-wrong",
-  other: "https://crewtavo.com/docs/hosting/keep-crewtavo-running/#if-crewtavo-wont-open",
+  railway: "/help/support/getting-help/",
+  other: "/help/support/getting-help/",
 };
 
 /** The Field-27 mark, its middle bar sliding while the server starts. */

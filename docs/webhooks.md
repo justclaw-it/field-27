@@ -81,7 +81,7 @@ And these headers:
 | `Crewtavo-Event` | The event's type, `invoice.paid` |
 | `Crewtavo-Event-Id` | The event's `id`. The same on every try: use it to skip one you've had |
 | `Crewtavo-Delivery-Id` | This try's own id, as the delivery log shows it |
-| `User-Agent` | `Crewtavo-Webhooks/1 (+https://crewtavo.com/docs/connections/webhooks/)` |
+| `User-Agent` | `Crewtavo-Webhooks/1 (+https://github.com/justclaw-it/field-27)` |
 
 **Send test event** sends `webhook.test`, whose `data` is `{"object": "test", "message": "..."}`.
 
