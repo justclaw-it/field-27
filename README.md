@@ -3,21 +3,14 @@
 Field service software by [Two7 Design](https://two7.design): requests, quotes, scheduling, crews in
 the field, invoicing and a client portal.
 
-**Field-27 is a modified version of [Crewtavo](https://github.com/jviars/crewtavo) by Joshua Viars.
-It is not an official Crewtavo release**, and the Crewtavo author does not support it. For the
-original software, its website and its documentation, go to the Crewtavo project.
-
-## What's different from Crewtavo
-
-Modified by Two7 Design, starting 2026-12-17:
 
 - the name, logo and icons shown in the app, and the wording in its messages and database functions
 - support contacts and app links, which go to Two7 Design
 - upstream's release, mirroring and sponsor files are removed, along with its README and
   contributing guide
 
-Every change is in this repository's commit history, on top of Crewtavo's own. The files under
-`docs/` and `deploy/` are Crewtavo's and still use its name.
+Every change in this repository's commit history,=
+`docs/` and `deploy/` will use the two7.design name.
 
 ## Run it
 
