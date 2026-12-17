@@ -36,6 +36,8 @@ Email [help@two7.design](mailto:help@two7.design).
 
 Copyright (C) 2026 Joshua Viars. Changes copyright (C) 2026 Two7 Design.
 
+Modified from Crewtavo by Two7 Design, starting 2026-12-17.
+
 GNU Affero General Public License, version 3 only, with the additional terms in [NOTICE](NOTICE).
 See [LICENSE](LICENSE). No warranty. "Crewtavo" and its logo belong to their owner and are used here
 only to say what this software is based on.
