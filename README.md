@@ -3,14 +3,15 @@
 Field service software by [Two7 Design](https://two7.design): requests, quotes, scheduling, crews in
 the field, invoicing and a client portal.
 
+What Two7 Design changed:
 
 - the name, logo and icons shown in the app, and the wording in its messages and database functions
 - support contacts and app links, which go to Two7 Design
 - upstream's release, mirroring and sponsor files are removed, along with its README and
   contributing guide
 
-Every change in this repository's commit history,=
-`docs/` and `deploy/` will use the two7.design name.
+Every change is in this repository's commit history. The files under `docs/` and `deploy/` will use
+the two7.design name.
 
 ## Run it
 
