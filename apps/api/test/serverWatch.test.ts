@@ -37,7 +37,7 @@ vi.mock("../src/lib/monitoring", async (original) => ({
 }));
 
 const web = mkdtempSync(join(tmpdir(), "crewtavo-web-"));
-writeFileSync(join(web, "index.html"), "<!doctype html><title>Crewtavo</title>");
+writeFileSync(join(web, "index.html"), "<!doctype html><title>Field-27</title>");
 const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
 const minutes = (n: number) => vi.advanceTimersByTimeAsync(n * 60_000);
 

@@ -1,5 +1,5 @@
 /**
- * First run of a Crewtavo instance (one business per Railway project or docker compose stack; see
+ * First run of a Field-27 instance (one business per Railway project or docker compose stack; see
  * deploy/README.md):
  *   GET  /api/setup        whether the instance is ready, for the "Finish setting up" screen
  *                          (apps/web/src/features/setup). Public, so it only ever says whether
@@ -8,7 +8,7 @@
  *                          so the first person to open it sets it up and invites everyone else.
  *                          Answers with the owner's spare keys (lib/recovery.ts), shown once.
  *   POST /api/setup/railway  takes the project token crewtavo.com's guided setup made while it
- *                          deployed this Crewtavo, so the owner isn't asked to connect Railway
+ *                          deployed this Field-27, so the owner isn't asked to connect Railway
  *                          (services/railway.ts, "Connected while it deployed").
  */
 import { Hono } from "hono";
@@ -57,9 +57,9 @@ setup.get("/setup", async (c) => {
       /** No account yet: the first visitor creates the owner's (POST /api/setup/owner). */
       needsOwner: ready && singleCompany(env) ? !(await anyUser(env)) : false,
       /**
-       * On Railway: whether this Crewtavo would take the guided setup's project token (`wanted`),
+       * On Railway: whether this Field-27 would take the guided setup's project token (`wanted`),
        * holds one for the business to come (`held`), or was connected with one (`used`). The
-       * guided setup only makes a token for a Crewtavo that wants it, and setup's screens leave
+       * guided setup only makes a token for a Field-27 that wants it, and setup's screens leave
        * Connect Railway out once one is here.
        */
       railwayToken: ready ? await setupToken(env, adminClient(env)).catch(() => null) : null,
@@ -79,8 +79,8 @@ setup.post("/setup/owner", async (c) => {
   const ip = clientIp(c);
   if (!(await allow(env, `setup-owner:${ip}`, 10, 3600))) throw new HttpError(429, "Too many tries. Wait a few minutes and try again.");
   // The owner's profile is made by the migrations' triggers, so they must have run.
-  if (startup()?.state === "migrating" || (await databaseStatus(env)) !== "ok") throw new HttpError(503, "Crewtavo is still starting. Try again in a moment.");
-  if (await anyUser(env)) throw new HttpError(409, "This Crewtavo is already set up. Sign in instead.");
+  if (startup()?.state === "migrating" || (await databaseStatus(env)) !== "ok") throw new HttpError(503, "Field-27 is still starting. Try again in a moment.");
+  if (await anyUser(env)) throw new HttpError(409, "This Field-27 is already set up. Sign in instead.");
 
   const admin = adminClient(env);
   const { data, error } = await admin.auth.admin.createUser({ email: body.email.trim().toLowerCase(), password: body.password, email_confirm: true, user_metadata: { full_name: body.full_name } });
@@ -94,7 +94,7 @@ setup.post("/setup/owner", async (c) => {
   const first = [...(list?.users ?? [])].sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id))[0];
   if (first && first.id !== data.user.id) {
     await admin.auth.admin.deleteUser(data.user.id);
-    throw new HttpError(409, "Someone else just set up this Crewtavo. Sign in instead.");
+    throw new HttpError(409, "Someone else just set up this Field-27. Sign in instead.");
   }
   // The owner's spare keys, shown once on the next screen, for getting back in without email.
   const spareKeys = await replaceSpareKeys(env, data.user.id).catch((err) => {
@@ -110,7 +110,7 @@ setup.post("/setup/railway", async (c) => {
   // A Railway project token: nothing with a space or line break, which could break out of the header it's sent to Railway in.
   const { token } = await readJson(c, z.object({ token: z.string().regex(/^[\x21-\x7e]{10,400}$/, "That isn't a Railway project token.") }));
   if (!(await allow(env, `setup-railway:${clientIp(c)}`, 10, 3600))) throw new HttpError(429, "Too many tries. Wait a few minutes and try again.");
-  if (startup()?.state === "migrating" || (await databaseStatus(env)) !== "ok") throw new HttpError(503, "Crewtavo is still starting. Try again in a moment.");
+  if (startup()?.state === "migrating" || (await databaseStatus(env)) !== "ok") throw new HttpError(503, "Field-27 is still starting. Try again in a moment.");
   await keepSetupToken(env, adminClient(env), token).catch((error) => {
     // Railway's reasons are written for people ("That token is for a different Railway project…").
     if (error instanceof RailwayError) throw new HttpError(400, error.message);
@@ -121,7 +121,7 @@ setup.post("/setup/railway", async (c) => {
 
 async function anyUser(env: Env): Promise<boolean> {
   const { data, error } = await adminClient(env).auth.admin.listUsers({ page: 1, perPage: 1 });
-  if (error) throw new HttpError(503, "Crewtavo is still starting. Try again in a moment.");
+  if (error) throw new HttpError(503, "Field-27 is still starting. Try again in a moment.");
   return data.users.length > 0;
 }
 

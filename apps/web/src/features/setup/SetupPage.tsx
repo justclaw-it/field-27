@@ -1,7 +1,7 @@
 /**
- * First run of a Crewtavo instance (one business per Railway project or docker compose stack).
+ * First run of a Field-27 instance (one business per Railway project or docker compose stack).
  * GET /api/setup (apps/api/src/routes/setup.ts) says where it stands:
- *   - still starting, or something kept it from starting → "Finish setting up Crewtavo" with steps;
+ *   - still starting, or something kept it from starting → "Finish setting up Field-27" with steps;
  *   - ready but nobody has an account yet → the owner creates theirs, then saves the key file (OwnerSetupPage).
  * Starting and the owner's steps are drawn as the Onboard-* boards on the design canvas (SetupFrame).
  */
@@ -88,25 +88,25 @@ function plain(s: SetupStatus): { title: string; text: string; safe?: boolean } 
   const redeploy = s.platform === "railway" ? "Redeploying it in Railway often fixes this." : "Restarting it often fixes this.";
   if (s.database === "migration_failed") {
     switch (s.migration?.problem) {
-      case "services_not_ready": return { title: "Part of Crewtavo didn't start in time", text: `One of the services Crewtavo needs was still starting. ${redeploy}` };
-      case "wrong_password": return { title: "Crewtavo can't open its database", text: "Its database password was changed after the first start. Putting the original back fixes it.", safe: true };
-      case "unreachable": return { title: "Crewtavo can't reach its database", text: `The database isn't answering. ${redeploy}` };
-      case "bad_url": return { title: "Crewtavo has the wrong database address", text: "A setting that tells Crewtavo where its database is was changed. Putting the original back fixes it." };
-      case "busy": return { title: "Crewtavo is waiting for its database", text: "The database was busy, so Crewtavo is trying again by itself. You don't need to do anything." };
-      case "newer_database": return { title: "This Crewtavo is older than its data", text: "The data was last updated by a newer Crewtavo. Moving to the newest version fixes it.", safe: true };
-      default: return { title: "Crewtavo couldn't update its database", text: "This is a problem in Crewtavo itself, not in anything you did. Send the details to whoever supports your Crewtavo.", safe: true };
+      case "services_not_ready": return { title: "Part of Field-27 didn't start in time", text: `One of the services Field-27 needs was still starting. ${redeploy}` };
+      case "wrong_password": return { title: "Field-27 can't open its database", text: "Its database password was changed after the first start. Putting the original back fixes it.", safe: true };
+      case "unreachable": return { title: "Field-27 can't reach its database", text: `The database isn't answering. ${redeploy}` };
+      case "bad_url": return { title: "Field-27 has the wrong database address", text: "A setting that tells Field-27 where its database is was changed. Putting the original back fixes it." };
+      case "busy": return { title: "Field-27 is waiting for its database", text: "The database was busy, so Field-27 is trying again by itself. You don't need to do anything." };
+      case "newer_database": return { title: "This Field-27 is older than its data", text: "The data was last updated by a newer Field-27. Moving to the newest version fixes it.", safe: true };
+      default: return { title: "Field-27 couldn't update its database", text: "This is a problem in Field-27 itself, not in anything you did. Send the details to whoever supports your Field-27.", safe: true };
     }
   }
-  if (s.database === "not_connected") return { title: "Crewtavo has no database", text: "It's running on its own, without the database and services it comes with." };
-  if (s.database === "empty") return { title: "Crewtavo's database isn't set up yet", text: redeploy };
-  if (s.database === "wrong_keys") return { title: "Crewtavo's parts don't match", text: "Its services were given different keys, so they can't talk to each other." };
-  return { title: "Crewtavo can't reach its sign-in and data", text: `The services behind sign-in and your data aren't answering. ${redeploy}` };
+  if (s.database === "not_connected") return { title: "Field-27 has no database", text: "It's running on its own, without the database and services it comes with." };
+  if (s.database === "empty") return { title: "Field-27's database isn't set up yet", text: redeploy };
+  if (s.database === "wrong_keys") return { title: "Field-27's parts don't match", text: "Its services were given different keys, so they can't talk to each other." };
+  return { title: "Field-27 can't reach its sign-in and data", text: `The services behind sign-in and your data aren't answering. ${redeploy}` };
 }
 
 /** What support needs, as text to paste: what went wrong, where, and when. No secrets: /api/setup has none. */
 function supportDetails(s: SetupStatus): string {
   return [
-    "Crewtavo setup problem",
+    "Field-27 setup problem",
     `Address: ${window.location.origin}`,
     `Runs on: ${PLATFORM[s.platform] ?? PLATFORM.server}`,
     `Database: ${s.database}`,
@@ -125,62 +125,62 @@ function steps(s: SetupStatus): { title: string; summary: string; steps: ReactNo
   const restart = railway
     ? <>In your Railway project, open the <strong>crewtavo</strong> service and choose <strong>Redeploy</strong>.</>
     : compose
-      ? <>Restart Crewtavo: in the Crewtavo folder, run <Code>docker compose --env-file .env.instance restart crewtavo</Code>.</>
-      : <>Restart Crewtavo the way you started it.</>;
+      ? <>Restart Field-27: in the Field-27 folder, run <Code>docker compose --env-file .env.instance restart crewtavo</Code>.</>
+      : <>Restart Field-27 the way you started it.</>;
   const services = railway
     ? <>Open your Railway project and check that every service (Postgres, auth, rest, storage) says <strong>Active</strong>. If one has crashed, open it and choose <strong>Redeploy</strong>.</>
     : compose
-      ? <>In the Crewtavo folder, run <Code>docker compose --env-file .env.instance ps</Code> and check every service is running. <Code>npm run instance</Code> starts any that stopped.</>
+      ? <>In the Field-27 folder, run <Code>docker compose --env-file .env.instance ps</Code> and check every service is running. <Code>npm run instance</Code> starts any that stopped.</>
       : <>Check that the database and its helper services (auth, rest and storage) are running.</>;
-  const fail = (summary: string, list: ReactNode[]) => ({ title: "Finish setting up Crewtavo", summary, steps: list });
+  const fail = (summary: string, list: ReactNode[]) => ({ title: "Finish setting up Field-27", summary, steps: list });
 
   if (s.database === "starting")
-    return { title: "Crewtavo is starting up", summary: "It's setting up its database. The first start takes a minute or two; this page moves on by itself.", steps: [] };
+    return { title: "Field-27 is starting up", summary: "It's setting up its database. The first start takes a minute or two; this page moves on by itself.", steps: [] };
 
   if (s.database === "migration_failed")
     switch (s.migration?.problem) {
       case "services_not_ready":
         return fail("The database or one of its helper services didn't start in time.", [services, restart]);
       case "wrong_password":
-        return fail("Crewtavo couldn't sign in to its database. This happens when the database password was changed after the first start.", railway
+        return fail("Field-27 couldn't sign in to its database. This happens when the database password was changed after the first start.", railway
           ? [<>In Railway, open the <strong>Postgres</strong> service's <strong>Variables</strong> and put back the original <Code>POSTGRES_PASSWORD</Code>. The other services read it from there.</>, restart]
           : compose
             // A restart keeps the password the services were started with: only starting them again reads .env.instance.
-            ? [<>Put the original <Code>POSTGRES_PASSWORD</Code> back in the <Code>.env.instance</Code> file next to <Code>docker-compose.yml</Code>, then run <Code>npm run instance</Code> in the Crewtavo folder. It starts every service again with it.</>]
-            : [<>Give Crewtavo and its services the original <Code>POSTGRES_PASSWORD</Code> again.</>, restart]);
+            ? [<>Put the original <Code>POSTGRES_PASSWORD</Code> back in the <Code>.env.instance</Code> file next to <Code>docker-compose.yml</Code>, then run <Code>npm run instance</Code> in the Field-27 folder. It starts every service again with it.</>]
+            : [<>Give Field-27 and its services the original <Code>POSTGRES_PASSWORD</Code> again.</>, restart]);
       case "unreachable":
-        return fail("Crewtavo can't reach its database.", [services, restart]);
+        return fail("Field-27 can't reach its database.", [services, restart]);
       case "bad_url":
-        return fail("The database address Crewtavo was given isn't valid.", [
+        return fail("The database address Field-27 was given isn't valid.", [
           railway ? <>On the <strong>crewtavo</strong> service, check <Code>SUPABASE_DB_URL</Code> under <strong>Variables</strong>. The template sets it; if it was edited, put the template's value back.</> : <>Check <Code>SUPABASE_DB_URL</Code> in <Code>docker-compose.yml</Code>.</>,
           restart,
         ]);
       case "busy":
-        return fail("The database was too busy to update: something else was using the tables the update changes. Crewtavo keeps trying by itself.", []);
+        return fail("The database was too busy to update: something else was using the tables the update changes. Field-27 keeps trying by itself.", []);
       case "newer_database":
-        return fail("This is an older version of Crewtavo than the one that last updated its database.", [
+        return fail("This is an older version of Field-27 than the one that last updated its database.", [
           railway
             ? <>In your Railway project, open the <strong>crewtavo</strong> service's <strong>Settings</strong>, and under <strong>Source</strong> set the image to <Code>ghcr.io/jviars/crewtavo:latest</Code>, the newest version. Railway then redeploys it.</>
-            : <>Get the newest Crewtavo (<Code>git pull</Code> in the Crewtavo folder) and run <Code>npm run instance</Code> again.</>,
+            : <>Get the newest Field-27 (<Code>git pull</Code> in the Field-27 folder) and run <Code>npm run instance</Code> again.</>,
         ]);
       default:
-        return fail("Setting up the database failed. This is a problem in Crewtavo itself, not in anything you did.", [
-          <>Send this to whoever supports your Crewtavo, with Crewtavo's log, which has the database's full error: <Code>{s.migration?.detail ?? "unknown error"}</Code></>,
+        return fail("Setting up the database failed. This is a problem in Field-27 itself, not in anything you did.", [
+          <>Send this to whoever supports your Field-27, with Field-27's log, which has the database's full error: <Code>{s.migration?.detail ?? "unknown error"}</Code></>,
           <>Once it's fixed, redeploy. Your data is safe: each step either finishes completely or not at all.</>,
         ]);
     }
 
   if (s.database === "not_connected")
-    return fail("Crewtavo is running on its own, without its database and the services that come with it.", [
-      <>Deploy Crewtavo with its Railway template, which includes everything, or run <Code>docker compose up</Code> in the Crewtavo folder.</>,
+    return fail("Field-27 is running on its own, without its database and the services that come with it.", [
+      <>Deploy Field-27 with its Railway template, which includes everything, or run <Code>docker compose up</Code> in the Field-27 folder.</>,
     ]);
   if (s.database === "empty") return fail("The database hasn't been set up yet.", [restart]);
-  if (s.database === "wrong_keys") return fail("Crewtavo's keys don't match its services. This happens when JWT_SECRET differs between services.", [<>Make sure every service uses the same <Code>JWT_SECRET</Code>, then redeploy them.</>]);
-  return fail("Crewtavo can't reach its sign-in and data services.", [services, restart]);
+  if (s.database === "wrong_keys") return fail("Field-27's keys don't match its services. This happens when JWT_SECRET differs between services.", [<>Make sure every service uses the same <Code>JWT_SECRET</Code>, then redeploy them.</>]);
+  return fail("Field-27 can't reach its sign-in and data services.", [services, restart]);
 }
 
 /**
- * Something kept Crewtavo from starting (Onboard-0b-Problem on the design canvas): the starting
+ * Something kept Field-27 from starting (Onboard-0b-Problem on the design canvas): the starting
  * screen's card, saying what happened in plain words, with one way to fix it (Railway's dashboard,
  * or the guide) and the steps for whoever looks after the server folded under it. It checks again
  * by itself and goes away once everything runs.
@@ -212,7 +212,7 @@ export function SetupPage({ status, onCheck, checking }: { status: SetupStatus; 
         {list.length > 0 && (
           <details className={o.fix}>
             <summary>Show the steps to fix it</summary>
-            <p>For whoever looks after your Crewtavo{railway ? " on Railway" : ""}. It takes a few minutes.</p>
+            <p>For whoever looks after your Field-27{railway ? " on Railway" : ""}. It takes a few minutes.</p>
             <ol className={styles.steps}>{list.map((step, i) => <li key={i}><span>{step}</span></li>)}</ol>
           </details>
         )}
@@ -232,13 +232,13 @@ export function SetupPage({ status, onCheck, checking }: { status: SetupStatus; 
   );
 }
 
-/** Crewtavo's own guide, for when starting takes longer than it should. */
+/** Field-27's own guide, for when starting takes longer than it should. */
 const STARTING_HELP = {
   railway: "https://crewtavo.com/docs/getting-started/set-up-on-railway/#if-something-goes-wrong",
   other: "https://crewtavo.com/docs/hosting/keep-crewtavo-running/#if-crewtavo-wont-open",
 };
 
-/** The Crewtavo mark, its middle bar sliding while the server starts. */
+/** The Field-27 mark, its middle bar sliding while the server starts. */
 function WorkingMark() {
   return (
     <svg className={o.mk} viewBox="0 0 211 251" aria-hidden="true" focusable="false">
@@ -260,14 +260,14 @@ function StartingUp({ platform }: { platform: SetupStatus["platform"] }) {
   const tasks = [
     { label: "Starting the database", state: "done" },
     { label: "Setting up its tables", state: "now" },
-    { label: "Opening Crewtavo", state: "wait" },
+    { label: "Opening Field-27", state: "wait" },
   ] as const;
   return (
     <div className={o.solo}>
       <span className={o.soloBrand}><BrandLockup size={22} /></span>
       <main className={o.card}>
         <WorkingMark />
-        <h1 className={o.title}>Crewtavo is starting up</h1>
+        <h1 className={o.title}>Field-27 is starting up</h1>
         <p className={o.lead}>The first start takes a minute or two. This page moves on by itself, so you can leave it open.</p>
         <ol className={o.tasks} role="status">
           {tasks.map((task) => (
@@ -338,7 +338,7 @@ function KeyPaper({ keys, name, email }: { keys: string[]; name: string; email: 
     <div className={o.stack} style={{ gap: 30 }}>
       <div className={o.paper}>
         <header><Icon name="fileText" size={14} />{KEY_FILE_NAME}</header>
-        <h3>Crewtavo spare keys</h3>
+        <h3>Field-27 spare keys</h3>
         <p>{[name, email, `made ${formatDate(new Date())}`].filter(Boolean).join(" · ")}</p>
         <ol>
           {keys.map((key, i) => (
@@ -419,7 +419,7 @@ function KeyFileStep({ keys, name, email, busy, error, onDone }: { keys: string[
         <summary>How does it work?</summary>
         <p>
           On the sign-in page, choose Forgot password, then "I'm the owner: use my key file", and upload it. It holds {keys.length} codes, and each works once.
-          Once Crewtavo can send email, Forgot password emails you a link instead.
+          Once Field-27 can send email, Forgot password emails you a link instead.
         </p>
       </details>
     </SetupFrame>
@@ -492,7 +492,7 @@ export function OwnerSetupPage({ platform, onTaken }: { platform?: SetupStatus["
         <p className={o.help}>
           <Icon name="info" size={15} />
           {platform === "railway"
-            ? "This is your Crewtavo sign-in, separate from your Railway account. You and your team sign in to Crewtavo here."
+            ? "This is your Field-27 sign-in, separate from your Railway account. You and your team sign in to Field-27 here."
             : "You'll sign in with this email and password."}
         </p>
       </form>

@@ -1,5 +1,5 @@
 /**
- * Links that open Crewtavo by themselves (a client's Hub link, a quote's or invoice's link, a
+ * Links that open Field-27 by themselves (a client's Hub link, a quote's or invoice's link, a
  * referral link, a calendar feed's address, a sub's paperwork and sign-in links) are never handed to
  * an AI assistant's token, which may read everything else (lib/noAssistants.ts); and the copy of the
  * client's Hub home made for someone who doesn't see the money leaves their invoices and payments out.
@@ -57,7 +57,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 const get = (path: string, bearer: string) => app.request(`/api${path}`, { headers: { Authorization: `Bearer ${bearer}`, "X-Company-Id": CO } }, env);
 
-describe("links that open Crewtavo by themselves", () => {
+describe("links that open Field-27 by themselves", () => {
   const routes = [`/clients/${CLIENT}/hub-link`, `/referrals/link/${CLIENT}`, `/quotes/${CLIENT}/link`, `/invoices/${CLIENT}/link`, "/calendar-feed"];
 
   it("are never an AI assistant's, even one that may read everything else", async () => {

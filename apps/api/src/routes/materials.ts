@@ -229,7 +229,7 @@ export function forgetCatalogMemory() {
 }
 
 /**
- * ABC's picture of an item, through Crewtavo since ABC wants the app's sign-in for it, made small
+ * ABC's picture of an item, through Field-27 since ABC wants the app's sign-in for it, made small
  * for a card (at most THUMBNAIL_PX). ABC's are up to a megabyte; this is a few dozen kilobytes.
  */
 materials.get("/materials/images/:asset", requireUser, requireCompany(SALES), async (c) => {

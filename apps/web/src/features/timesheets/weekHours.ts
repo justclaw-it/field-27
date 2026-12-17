@@ -52,7 +52,7 @@ export interface Segment {
   /** A break (drawn striped). */
   rest: boolean;
   running: boolean;
-  /** Left running and stopped by Crewtavo, not yet approved: its end is a guess. */
+  /** Left running and stopped by Field-27, not yet approved: its end is a guess. */
   stopped: boolean;
 }
 
@@ -79,7 +79,7 @@ export interface PersonWeek {
   unpaid: number;
   /** Finished entries not yet approved. */
   pending: number;
-  /** Clocks left running that Crewtavo stopped, not yet approved: their end time needs a look. */
+  /** Clocks left running that Field-27 stopped, not yet approved: their end time needs a look. */
   check: number;
   running: boolean;
 }

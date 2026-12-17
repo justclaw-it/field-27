@@ -2,7 +2,7 @@
  * Quo on its app page: the business's own Quo number for its texts, and that number's replies and
  * calls on clients' timelines (apps/api/src/routes/quo.ts). Not connected: the API key made in Quo,
  * checked by listing the workspace's numbers, then the number to text from. Connected: that number,
- * whether Quo's deliveries get through (the webhook Crewtavo made in Quo, with a test), the two
+ * whether Quo's deliveries get through (the webhook Field-27 made in Quo, with a test), the two
  * switches, and bringing in past texts and calls. When the business has its own Twilio account too,
  * Quo takes its texts over while it's connected, and both pages say so.
  */
@@ -150,7 +150,7 @@ function ConnectForm({ twilio, changing, onSaved, onCancel }: { twilio: boolean;
           <T text="In Quo, open <b>Workspace Settings → API</b> and click <b>Generate API key</b>. A workspace owner or admin can. Name it so you'll know it later, like crewtavo." b={bold} />
         </Step>
         <Step>
-          <span>{t("Copy the key, paste it here and check it. Crewtavo asks Quo for your numbers, at no cost.")}</span>
+          <span>{t("Copy the key, paste it here and check it. Field-27 asks Quo for your numbers, at no cost.")}</span>
           <form className="stack-sm" onSubmit={(e: FormEvent) => { e.preventDefault(); if (key.trim()) check.mutate(); }}>
             <Field label={t("Quo API key")} hint={t("Kept encrypted and never shown again.")}>
               <div className={kit.pasteRow}>
@@ -272,7 +272,7 @@ function NumberSection({ app, quo, onChanged, onChangeKey }: { app: AppRow; quo:
 
 /**
  * Whether Quo's deliveries (replies, texts sent from the Quo app, failures and calls) get through:
- * the webhook Crewtavo made in Quo, what's in its way, and a test that asks Quo for a sample and
+ * the webhook Field-27 made in Quo, what's in its way, and a test that asks Quo for a sample and
  * looks for it every few seconds.
  */
 function DeliveriesSection({ quo }: { quo: QuoState }) {
@@ -334,7 +334,7 @@ function DeliveriesSection({ quo }: { quo: QuoState }) {
       {state === "unreachable" && (
         <div className="callout callout-info" role="note">
           <Icon name="info" size={16} />
-          <div className="grow">{t("Quo only sends replies and calls to a public https address, and this Crewtavo doesn't have one yet. Texts still go out from your Quo number.")}</div>
+          <div className="grow">{t("Quo only sends replies and calls to a public https address, and this Field-27 doesn't have one yet. Texts still go out from your Quo number.")}</div>
         </div>
       )}
       {state === "problem" && (
@@ -351,7 +351,7 @@ function DeliveriesSection({ quo }: { quo: QuoState }) {
         <div className="callout callout-warning" role="alert">
           <Icon name="alert" size={16} />
           <div className={`grow ${kit.calloutBody}`}>
-            <div>{t("This Crewtavo's address changed")}</div>
+            <div>{t("This Field-27's address changed")}</div>
             <span>{t("Quo still sends replies and calls to the old one. Update it in Quo to have them come here.")}</span>
             <div className={kit.actions}><Button size="sm" variant="primary" loading={setUp.isPending} onClick={() => setUp.mutate()}>{t("Update in Quo")}</Button></div>
           </div>
@@ -401,7 +401,7 @@ function DeliveriesSection({ quo }: { quo: QuoState }) {
       <Fold summary={t("The address Quo sends to")}>
         <CodeRow value={quo.webhook.url} name={t("Address for Quo's deliveries")} done={t("Address copied")} />
         <p className={kit.note}>
-          <T text="Crewtavo sets this up in Quo for you, as a webhook named Crewtavo under <b>Settings → Webhooks</b>. Don't add it there yourself: Quo signs what it sends with a key only the webhook Crewtavo made knows." b={bold} />
+          <T text="Field-27 sets this up in Quo for you, as a webhook named Field-27 under <b>Settings → Webhooks</b>. Don't add it there yourself: Quo signs what it sends with a key only the webhook Field-27 made knows." b={bold} />
         </p>
       </Fold>
     </Section>
@@ -433,7 +433,7 @@ function SwitchesSection({ quo }: { quo: QuoState }) {
         checked={quiet}
         disabled={save.isPending}
         onChange={(on) => save.mutate({ quiet: on })}
-        hint={t("Reminders, on-my-way texts and other texts Crewtavo sends by itself go to Quo's Done view, unless the person texted you in the last 3 days, so a question waiting for an answer stays in your inbox. A reply reopens the conversation.")}
+        hint={t("Reminders, on-my-way texts and other texts Field-27 sends by itself go to Quo's Done view, unless the person texted you in the last 3 days, so a question waiting for an answer stays in your inbox. A reply reopens the conversation.")}
       />
       <FormError error={save.error} />
     </Section>

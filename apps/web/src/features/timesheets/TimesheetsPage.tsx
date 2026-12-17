@@ -436,7 +436,7 @@ export function TimesheetsPage() {
                           )}
                           <span className={styles.status}>
                             {r.auto_stopped_at && !r.approved_at ? (
-                              <span className={styles.chip} data-tone="danger" title={t("The clock was left running, so Crewtavo stopped it. Check the end time.")}>{t("Check end time")}</span>
+                              <span className={styles.chip} data-tone="danger" title={t("The clock was left running, so Field-27 stopped it. Check the end time.")}>{t("Check end time")}</span>
                             ) : r.approved_at ? (
                               <span className={styles.chip} data-tone="good">{t("Approved")}</span>
                             ) : r.ended_at ? (

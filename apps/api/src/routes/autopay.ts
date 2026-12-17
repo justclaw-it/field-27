@@ -68,7 +68,7 @@ const settingsBody = z.object({
 /**
  * Save the autopay settings (owners and admins with the invoices area; autopay_set_settings checks
  * the same and bumps terms_version when the words or the timing change). Turning it on needs a key
- * that can save cards, and brings Crewtavo's webhook up to date with the events autopay listens for.
+ * that can save cards, and brings Field-27's webhook up to date with the events autopay listens for.
  */
 autopay.put("/autopay/settings", requireUser, requireCompany(ADMINS, "invoices"), async (c) => {
   const body = await readJson(c, settingsBody);
@@ -159,7 +159,7 @@ autopay.post("/clients/:id/autopay/pause", requireUser, requireCompany(OFFICE, "
 });
 
 /**
- * Take a client's card off: here, and in Stripe when Crewtavo saved it. When it's the card their
+ * Take a client's card off: here, and in Stripe when Field-27 saved it. When it's the card their
  * agreement names, autopay is turned off too (in the office's name).
  */
 autopay.post("/clients/:id/autopay/remove-card", requireUser, requireCompany(OFFICE, "invoices"), async (c) => {

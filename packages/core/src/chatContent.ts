@@ -1,7 +1,7 @@
 /**
  * What a team chat message carries besides its words, shared by the web app and the API: the files
  * it can take (the endings the database allows, private.chat_file_endings() in
- * supabase/migrations/20261129100000_chat_files_and_audio.sql), the links in it and the Crewtavo
+ * supabase/migrations/20261129100000_chat_files_and_audio.sql), the links in it and the Field-27
  * records they name, its own address, and how a search's words are found in it again to mark them.
  */
 import { chatBlocks, type ChatBlock, type ChatInline } from "./chat";
@@ -149,7 +149,7 @@ function hubPayload(token: string): { t?: unknown; id?: unknown; c?: unknown } |
 }
 
 /**
- * The record a link to this Crewtavo names: /quotes/:id, /invoices/:id, /jobs/:id, /clients/:id or
+ * The record a link to this Field-27 names: /quotes/:id, /invoices/:id, /jobs/:id, /clients/:id or
  * /requests/:id at `origin`, or a Client Hub link for a quote, an invoice or a client of `company`.
  * Null for anything else (another site, another screen, another business's link).
  */
@@ -174,7 +174,7 @@ export function chatRecordLink(href: string, origin: string, company?: string): 
   return null;
 }
 
-/** The links under a message that get a card: its first three, leaving out this Crewtavo's own pages that aren't records. */
+/** The links under a message that get a card: its first three, leaving out this Field-27's own pages that aren't records. */
 export function cardLinks(body: string, origin: string, company?: string, max = 3): Array<{ href: string; record: ChatRecordLink | null }> {
   let home: string | null = null;
   try {

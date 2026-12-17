@@ -1,5 +1,5 @@
 /**
- * One Crewtavo instance per business: the app plus its own Supabase services (Auth, REST, Storage)
+ * One Field-27 instance per business: the app plus its own Supabase services (Auth, REST, Storage)
  * and database, in one Railway project or one docker compose file (deploy/README.md).
  *
  * This container is the only public address. It forwards /auth/v1, /rest/v1 and /storage/v1 to the

@@ -1,5 +1,5 @@
 /**
- * Cloudflare, for Settings → Web address: when the owner's domain is on Cloudflare, Crewtavo can
+ * Cloudflare, for Settings → Web address: when the owner's domain is on Cloudflare, Field-27 can
  * add the DNS records Railway asked for, with an API token the owner makes from a pre-filled page
  * (cloudflareTokenUrl in @crewtavo/core). The token is used for this one request and never stored.
  * Records go in as "DNS only": Railway issues the HTTPS certificate itself.
@@ -62,7 +62,7 @@ export async function addCloudflareRecords(env: Where, token: string, zone: stri
   for (const record of todo) {
     await call(env, token.trim(), `/zones/${zoneId}/dns_records`, {
       method: "POST",
-      body: JSON.stringify({ type: record.type, name: record.name, content: record.value, ttl: 1, ...(record.type === "TXT" ? {} : { proxied: false }), comment: "Crewtavo" }),
+      body: JSON.stringify({ type: record.type, name: record.name, content: record.value, ttl: 1, ...(record.type === "TXT" ? {} : { proxied: false }), comment: "Field-27" }),
     });
   }
   return todo.length;

@@ -1,7 +1,7 @@
 /**
  * Time entries and pay: checking an entry before it's saved (Timesheets and AI assistants' time
  * tools), and a pay period's summary for each person, hourly, piece pay and commission (Timesheets → Pay and the
- * pay tools). Crewtavo doesn't pay anyone; the summary is what the business pays through its own
+ * pay tools). Field-27 doesn't pay anyone; the summary is what the business pays through its own
  * payroll.
  */
 import { isUnpaidBreak, type BreakPay } from "./breaks";

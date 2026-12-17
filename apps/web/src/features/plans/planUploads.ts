@@ -67,7 +67,7 @@ export function usePlanUploads(card: string): PlanUpload[] {
  * whether or not the card is still on the screen, so it checks; the island says the outcome either way.
  */
 export interface PlanUploadScreen {
-  /** A file too big for this Crewtavo: the card offers the way to raise the limit. */
+  /** A file too big for this Field-27: the card offers the way to raise the limit. */
   tooLarge?: (error: TooLargeError) => void;
   failed?: (name: string, message: string) => void;
   /** Files refused for space, said once at the end: the first refusal and a title naming them all. */

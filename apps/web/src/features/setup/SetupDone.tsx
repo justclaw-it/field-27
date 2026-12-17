@@ -51,7 +51,7 @@ export function SetupDone({ at, business, owner, currency, presetId, tradeName, 
     meta: { inline: true },
     mutationFn: async (file: File) => {
       const png = await logoPicture(file);
-      if (!png) throw new Error("Crewtavo can't open that picture. Try a PNG, JPEG or SVG.");
+      if (!png) throw new Error("Field-27 can't open that picture. Try a PNG, JPEG or SVG.");
       await api.put("/company/logo", { logo: await base64Of(png) }, companyId ? { companyId } : undefined);
       return URL.createObjectURL(png);
     },

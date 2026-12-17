@@ -471,7 +471,7 @@ describe("autopay on the Client Hub's invoices", () => {
   });
 });
 
-describe("who is signed in to Crewtavo where a Client Hub link is opened", () => {
+describe("who is signed in to Field-27 where a Client Hub link is opened", () => {
   const ME = "7b0b6f0e-5d0c-4c58-9a51-3a4e8f3c2d10";
   const stored = (items: Record<string, string>) => ({ ...items, getItem: (key: string) => items[key] ?? null });
 

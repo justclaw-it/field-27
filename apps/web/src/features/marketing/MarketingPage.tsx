@@ -1,5 +1,5 @@
 /**
- * Marketing (Apps → Crewtavo - Marketing): campaigns (the automated ones, AutomatedCampaigns, and
+ * Marketing (Apps → Field-27 - Marketing): campaigns (the automated ones, AutomatedCampaigns, and
  * one-off emails to client segments, with what each brought in, and postcards), social posts (Social), job showcases
  * (Showcases), promo codes, Google review requests
  * (Reviews) and referral credits and asks (Referrals), and visits to the business's website once

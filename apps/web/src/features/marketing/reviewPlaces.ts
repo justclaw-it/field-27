@@ -2,9 +2,9 @@
  * Google Places API (New), asked from the browser, for How you compare (ReviewCompare.tsx): Text
  * Search to find a business by name, and Place Details for a place's name, rating and number of
  * reviews. Asked with the Google key the map already uses in this browser (the company's from
- * Settings → Maps, else the one this Crewtavo was set up with), which is a browser key: the request
+ * Settings → Maps, else the one this Field-27 was set up with), which is a browser key: the request
  * goes from this page, with the browser's own Referer, so a key limited to the company's web
- * address works as Google means it to. Crewtavo's server takes no part.
+ * address works as Google means it to. Field-27's server takes no part.
  *
  * What Google answers is Google Maps Content, which its terms don't let an application keep
  * (apps/api/src/services/reviewCompare.ts quotes them). So nothing here writes it anywhere: each
@@ -59,7 +59,7 @@ type GoogleError = { error?: { message?: string; status?: string; details?: Arra
 /** Google's refusal as a sentence saying what to fix, or null when it isn't one of the refusals known here. */
 export function placesProblem(status: number, error?: GoogleError["error"]): string | null {
   const text = `${error?.status ?? ""} ${error?.message ?? ""} ${(error?.details ?? []).map((d) => d.reason ?? "").join(" ")}`;
-  const here = typeof location === "undefined" ? "this Crewtavo's address" : location.origin;
+  const here = typeof location === "undefined" ? "this Field-27's address" : location.origin;
   if (/API_KEY_INVALID|API key not valid|API key expired/i.test(text)) return "Google didn't accept the key. Check the Google key in Settings → Maps.";
   if (/REFERRER_BLOCKED|referer|referrer/i.test(text)) return `The Google key is limited to other websites. In Google Cloud, add ${here} to the key's website restrictions.`;
   if (/IP_ADDRESS_BLOCKED|IP address|ANDROID_APP_BLOCKED|IOS_APP_BLOCKED/i.test(text)) return "The Google key is limited to a server or a phone app, so a web page can't use it. In Google Cloud, limit it to websites instead, or use a key that is.";

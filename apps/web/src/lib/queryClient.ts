@@ -78,7 +78,7 @@ export const queryClient = new QueryClient({
       };
       if (handleAuth(error, reload)) return;
       reportUnexpected(error, { query: String(query.queryKey[0]) });
-      // Crewtavo restarting says so once for the whole app (components/shell/RestartBanner.tsx).
+      // Field-27 restarting says so once for the whole app (components/shell/RestartBanner.tsx).
       if (error instanceof ApiError && isRestarting(error.status)) return;
       // A first load that fails shows an error state on the screen. A refresh that fails while
       // data is already showing gets a toast instead, so stale data isn't silently presented as fresh.

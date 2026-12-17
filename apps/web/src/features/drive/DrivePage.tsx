@@ -1,10 +1,10 @@
 /**
- * Crewtavo - Drive: the Files page. Company files is the company's own folders, for what belongs to no
+ * Field-27 - Drive: the Files page. Company files is the company's own folders, for what belongs to no
  * client (forms, price sheets, insurance papers); Clients is every file on each client's properties,
  * requests, quotes and jobs; then Recent, Search and the Trash. Drop files anywhere to add them to the
  * folder on screen (big ones go up in pieces), make folders, open any file in the viewer, rename, move,
  * attach to a client's record, upload a new version, choose whether the crew sees it, and move it to
- * the Trash. Import from Google Drive when this Crewtavo has Google set up.
+ * the Trash. Import from Google Drive when this Field-27 has Google set up.
  *
  * Drive is the office's: owners, admins, office staff and estimators. Every screen is fetched after
  * sign-in, so the viewer's editors and Google's scripts load only when they're used.
@@ -68,7 +68,7 @@ export function DrivePage() {
   return <DriveBrowser />;
 }
 
-/** The Trash, for every file deleted in Crewtavo: open to the whole team, and while Drive isn't installed too. */
+/** The Trash, for every file deleted in Field-27: open to the whole team, and while Drive isn't installed too. */
 export function DriveTrashPage() {
   const session = useSession();
   const inDrive = seesDrive(session) && featureOn(session.company.settings, "drive");
@@ -1032,7 +1032,7 @@ function FileList({ scope, dropping }: { scope: "recent"; dropping: boolean }) {
   else if (!rows.length) {
     body = (
       <DropArea dropping={dropping}>
-        <EmptyState icon="clock" title="No files yet">Files added anywhere in Crewtavo, on a job, a quote or in your company folders, show up here newest first.</EmptyState>
+        <EmptyState icon="clock" title="No files yet">Files added anywhere in Field-27, on a job, a quote or in your company folders, show up here newest first.</EmptyState>
       </DropArea>
     );
   } else {

@@ -1,5 +1,5 @@
 /**
- * Giving someone admin access on Settings → People and Roles takes the giver's own Crewtavo
+ * Giving someone admin access on Settings → People and Roles takes the giver's own Field-27
  * password, so a hijacked session can't make itself a new admin: a role change to an admin-level
  * role (adminLevel in @crewtavo/core), an invite as one, a reset or invite link for someone who has
  * it, and a custom role saved with it. Anything less asks for nothing.
@@ -41,7 +41,7 @@ const render = (element: ReactElement, entries?: Array<string | { pathname: stri
   client.setQueryData(["team-invites", COMPANY], []);
   return renderToStaticMarkup(createElement(QueryClientProvider, { client }, createElement(MemoryRouter, { initialEntries: entries }, element)));
 };
-const asksPassword = (html: string) => /<input[^>]*type="password"[^>]*autoComplete="current-password"[^>]*required=""/.test(html) && html.includes("Your Crewtavo password");
+const asksPassword = (html: string) => /<input[^>]*type="password"[^>]*autoComplete="current-password"[^>]*required=""/.test(html) && html.includes("Your Field-27 password");
 
 describe("which access is admin-level", () => {
   it("is the owner and admin levels, and a custom role on the admin level with apps, settings or the team", () => {

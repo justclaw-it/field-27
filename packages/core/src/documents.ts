@@ -3,7 +3,7 @@
  * on paper. The settings are free-form jsonb, so everything that reads them goes through
  * templateSettings(), which fills in the defaults and drops anything out of shape.
  *
- * A template prints Crewtavo's letterhead (the header style, logo and business details) or the
+ * A template prints Field-27's letterhead (the header style, logo and business details) or the
  * business's own: the top and bottom of its stationery, cut from a PDF or picture of it in the
  * template builder and kept as PNGs in the files bucket (<company>/letterhead/<uuid>.png).
  *
@@ -14,7 +14,7 @@
 
 export type HeaderStyle = "classic" | "centered" | "banner";
 export type Lettering = "modern" | "classic";
-/** Crewtavo's letterhead, or the business's own, uploaded. */
+/** Field-27's letterhead, or the business's own, uploaded. */
 export type LetterheadKind = "built_in" | "custom";
 
 /** A picture cut from the business's own letterhead: where it's kept, and its size in pixels. A type, not an interface, so a template still goes into jsonb as it is. */
@@ -31,9 +31,9 @@ export type LetterheadPicture = {
 };
 
 export interface TemplateSettings {
-  /** Crewtavo's letterhead (header style, logo and details), or the business's own pictures below. */
+  /** Field-27's letterhead (header style, logo and details), or the business's own pictures below. */
   letterhead: LetterheadKind;
-  /** The top of the business's own letterhead, printed in place of Crewtavo's on the first page. Kept when switching back. */
+  /** The top of the business's own letterhead, printed in place of Field-27's on the first page. Kept when switching back. */
   letterhead_header: LetterheadPicture | null;
   /** The bottom of it, printed in place of the footer's words; null keeps the words. Kept when switching back. */
   letterhead_footer: LetterheadPicture | null;
@@ -248,8 +248,8 @@ export function documentColor(template: Pick<TemplateSettings, "color">, company
 }
 
 /**
- * The pictures of the business's own letterhead a document prints: none with Crewtavo's letterhead.
- * With its own, the header picture takes the place of Crewtavo's (which still prints without one, so
+ * The pictures of the business's own letterhead a document prints: none with Field-27's letterhead.
+ * With its own, the header picture takes the place of Field-27's (which still prints without one, so
  * the top of the page is never blank) and the footer picture takes the place of the footer's words.
  */
 export function ownLetterhead(template: Pick<TemplateSettings, "letterhead" | "letterhead_header" | "letterhead_footer">): { header: LetterheadPicture | null; footer: LetterheadPicture | null } {

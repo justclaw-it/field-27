@@ -1,5 +1,5 @@
 /**
- * Railway connected while Crewtavo deployed (services/railway.ts, "Connected while it deployed"):
+ * Railway connected while Field-27 deployed (services/railway.ts, "Connected while it deployed"):
  * crewtavo.com's guided setup hands a project token to POST /api/setup/railway, it waits,
  * encrypted, until the business is created, and becomes that business's Railway connection, so
  * the owner is never sent to Railway a second time. A stand-in answers for Supabase's tables and
@@ -22,7 +22,7 @@ const CO = "00000000-0000-4000-8000-0000000000c1";
 const OWNER = "00000000-0000-4000-8000-0000000000a1";
 
 let n = 0;
-/** A Crewtavo on Railway with its own database address, so nothing is remembered between tests. */
+/** A Field-27 on Railway with its own database address, so nothing is remembered between tests. */
 const railwayEnv = (): Env => ({
   SUPABASE_URL: `http://127.0.0.1:${9100 + ++n}`,
   SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test",
@@ -31,7 +31,7 @@ const railwayEnv = (): Env => ({
   RAILWAY_PROJECT_ID: PROJECT,
   RAILWAY_ENVIRONMENT_ID: ENVIRONMENT,
   RAILWAY_SERVICE_ID: "00000000-0000-4000-8000-00000000a002",
-  RAILWAY_PROJECT_NAME: "Crewtavo",
+  RAILWAY_PROJECT_NAME: "Field-27",
 });
 
 /**
@@ -50,7 +50,7 @@ function world(tables: Record<string, Row[]> = {}, tokenProject = PROJECT) {
       if (sent !== TOKEN && sent !== SECOND) return Response.json({ errors: [{ message: "Not Authorized" }] });
       const { query } = JSON.parse(String(init?.body)) as { query: string };
       if (query.includes("projectToken")) return Response.json({ data: { projectToken: { projectId: tokenProject, environmentId: ENVIRONMENT } } });
-      return Response.json({ data: { project: { name: "Crewtavo", services: { edges: [] } } } });
+      return Response.json({ data: { project: { name: "Field-27", services: { edges: [] } } } });
     }
     if (url.pathname === "/auth/v1/settings") return Response.json({});
     if (url.pathname === "/auth/v1/admin/users") return Response.json({ users: [], aud: "authenticated" });
@@ -86,7 +86,7 @@ const hand = (env: Env, token: unknown = TOKEN) =>
 afterEach(() => vi.unstubAllGlobals());
 
 describe("GET /api/setup, railwayToken", () => {
-  it("wants a token on a new Crewtavo on Railway, and says when one is waiting", async () => {
+  it("wants a token on a new Field-27 on Railway, and says when one is waiting", async () => {
     world();
     expect(await status(railwayEnv())).toBe("wanted");
     world({ app_secrets: [{ name: "railway_setup", ciphertext: "v1.x.y" }] });
@@ -185,7 +185,7 @@ describe("connectFromSetup", () => {
     expect(await status(env)).toBe("used");
   });
 
-  it("does nothing when no token came, as on a Crewtavo deployed from Railway's template page", async () => {
+  it("does nothing when no token came, as on a Field-27 deployed from Railway's template page", async () => {
     const env = railwayEnv();
     const { tables } = world({ companies: [{ id: CO }] });
     expect(await connectFromSetup(env, adminClient(env), CO, OWNER)).toBe(false);

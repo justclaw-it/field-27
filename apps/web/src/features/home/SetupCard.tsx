@@ -1,5 +1,5 @@
 /**
- * Home: the few things that make Crewtavo the business's own, for owners and the office, here rather
+ * Home: the few things that make Field-27 the business's own, for owners and the office, here rather
  * than inside the quotes and invoices being worked on: in any trade, prices, payments, logo, email and
  * texting (so the first quote can go out), team and a first client, then options on a quote, and
  * measuring for work priced by area or length. Each step ticks itself off once it's been done
@@ -48,7 +48,7 @@ const MEASURED_UNIT = new RegExp(`^(${MEASURED_UNITS})$`, "i");
 // The same items, found by the database: a formula, or one of those units in any case with spaces around it.
 const MEASURED_FILTER = `formula.neq."",unit.imatch."^[[:space:]]*(${MEASURED_UNITS})[[:space:]]*$"`;
 
-/** The address Railway gives a new Crewtavo: still on it, their own domain isn't set up yet. */
+/** The address Railway gives a new Field-27: still on it, their own domain isn't set up yet. */
 const RAILWAY_HOST = /\.up\.railway\.app$/i;
 
 /** One price list item: what's needed to tell whether the business made the list its own. */

@@ -1,5 +1,5 @@
 /**
- * Website analytics (Apps → Crewtavo - Website Analytics): the script the business puts on its
+ * Website analytics (Apps → Field-27 - Website Analytics): the script the business puts on its
  * website, the check that looks for it there, and the visit behind a booking request. Counting
  * happens in the database (supabase/migrations/20261020003000_website_analytics.sql); the routes
  * are in routes/analytics.ts.
@@ -50,7 +50,7 @@ export const analyticsSettings = (settings: unknown): AnalyticsSettings =>
  * Old browsers run it too (ES5), and it stays small: it loads on every page.
  */
 export function trackerScript(endpoint: string): string {
-  return `/* Crewtavo website analytics: counts visits without cookies. ${ANALYTICS_DOCS} */
+  return `/* Field-27 website analytics: counts visits without cookies. ${ANALYTICS_DOCS} */
 (function () {
   var w = window, d = document, n = navigator, l = location, h = w.history, me = d.currentScript;
   var site = me && me.getAttribute("data-site"), page = me && me.getAttribute("data-page");
@@ -139,7 +139,7 @@ function reachProblem(error: unknown, url: URL): string {
 /**
  * Read the website's page from the public internet only (lib/publicHttp.ts), following up to five
  * redirects, and look for the script's line in it. A website that can't be read says why; one that
- * turns Crewtavo away (some block anything that isn't a browser) can still count visits.
+ * turns Field-27 away (some block anything that isn't a browser) can still count visits.
  */
 export async function checkWebsite(address: string, scriptUrl: string): Promise<Omit<WebsiteCheck, "at"> & { host: string }> {
   let url = websiteAddress(address);
@@ -148,7 +148,7 @@ export async function checkWebsite(address: string, scriptUrl: string): Promise<
     if (privateHost(url)) return result(false, reachProblem(new PrivateAddressError(url.hostname), url));
     let response: IncomingMessage;
     try {
-      response = await publicGet(url, { Accept: "text/html, */*;q=0.5", "Accept-Encoding": "gzip, br", "User-Agent": "Mozilla/5.0 (compatible; Crewtavo website check)" }, AbortSignal.timeout(15_000));
+      response = await publicGet(url, { Accept: "text/html, */*;q=0.5", "Accept-Encoding": "gzip, br", "User-Agent": "Mozilla/5.0 (compatible; Field-27 website check)" }, AbortSignal.timeout(15_000));
     } catch (error) {
       return result(false, reachProblem(error, url));
     }
@@ -167,7 +167,7 @@ export async function checkWebsite(address: string, scriptUrl: string): Promise<
     if (status < 200 || status > 299) {
       response.destroy();
       return result(false, status === 401 || status === 403 || status === 429 || status === 503
-        ? `Your website didn't let Crewtavo look at it (it answered ${status}). If the line is on it, visits still show up here a minute after someone opens it.`
+        ? `Your website didn't let Field-27 look at it (it answered ${status}). If the line is on it, visits still show up here a minute after someone opens it.`
         : `Your website answered with an error (${status}). Check the address.`);
     }
     try {

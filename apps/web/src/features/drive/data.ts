@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Drive's data: the company's folders (public.drive_folders), the files the Files page lists
+ * Field-27 - Drive's data: the company's folders (public.drive_folders), the files the Files page lists
  * (public.drive_list, drive_clients and drive_versions, read as the signed-in person so row security
  * applies), the Trash (public.drive_trash), and the small rules the page follows. Drive's files are plan
  * files (public.plan_files); supabase/migrations/20261028000300_drive.sql explains the rules.
@@ -81,7 +81,7 @@ export type TrashKind = "file" | "version" | "folder" | "other";
  */
 export type TrashRestore = "back" | "drive" | "download" | "none";
 
-/** Something in the Trash (public.drive_trash): a file with its versions, one version, a folder, or a file from elsewhere in Crewtavo. */
+/** Something in the Trash (public.drive_trash): a file with its versions, one version, a folder, or a file from elsewhere in Field-27. */
 export interface TrashItem {
   kind: TrashKind;
   id: string;

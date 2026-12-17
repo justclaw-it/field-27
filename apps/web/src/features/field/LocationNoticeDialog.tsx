@@ -1,5 +1,5 @@
 /**
- * The notice a worker sees once, before Crewtavo first reads where their phone is: what's saved
+ * The notice a worker sees once, before Field-27 first reads where their phone is: what's saved
  * when they clock in and out, and, with the clock at the property on, that the phone compares its
  * position with the property without saving it. Shown where the clock is (My day, a visit's
  * screen, Timesheets). OK keeps the date (locationNotice.ts); closing it without OK saves nothing,
@@ -69,7 +69,7 @@ export function LocationNotice() {
     void send();
   };
   return (
-    <Dialog open onClose={() => setLater(true)} title={t("Before Crewtavo uses your location")} focusField={false}>
+    <Dialog open onClose={() => setLater(true)} title={t("Before Field-27 uses your location")} focusField={false}>
       <div className="dialog-body stack">
         {has("clock_location") && (
           <p style={{ margin: 0 }}>
@@ -78,7 +78,7 @@ export function LocationNotice() {
         )}
         {has("clock_at_property") && (
           <p style={{ margin: 0 }}>
-            {t("While Crewtavo is open on this phone, it compares where the phone is with the property of your visit, to remind you to start and finish or to move your clock. That's worked out on this phone: your position isn't saved and isn't sent anywhere.")}
+            {t("While Field-27 is open on this phone, it compares where the phone is with the property of your visit, to remind you to start and finish or to move your clock. That's worked out on this phone: your position isn't saved and isn't sent anywhere.")}
           </p>
         )}
         <p style={{ margin: 0 }}>{t("Your phone will ask you to allow location. If you say no, or turn it off later in your phone's settings, your clock still works.")}</p>

@@ -150,8 +150,8 @@ describe("keys", () => {
     expect((await res.json()).error.code).toBe("rate_limited");
   });
 
-  it("aren't a sign-in anywhere else in Crewtavo, so they get no client links", async () => {
-    // The calendar feed is a link that opens Crewtavo on its own; the client Hub's are made the same way.
+  it("aren't a sign-in anywhere else in Field-27, so they get no client links", async () => {
+    // The calendar feed is a link that opens Field-27 on its own; the client Hub's are made the same way.
     const res = await app.request("/api/calendar-feed", { method: "POST", headers: { Authorization: `Bearer ${keys.full}`, "X-Company-Id": CO } }, env);
     expect(res.status).toBe(401);
   });

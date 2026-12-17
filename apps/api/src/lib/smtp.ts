@@ -84,7 +84,7 @@ export const hostKey = (host: string) => host.trim().toLowerCase().replace(/^\[(
 
 /**
  * Where this server's mailboxes may connect. CREWTAVO_SMTP_PRIVATE_HOSTS names the mail servers on a
- * private network that a self-hosted Crewtavo may send through (an office relay at 192.168.1.10, a
+ * private network that a self-hosted Field-27 may send through (an office relay at 192.168.1.10, a
  * mail container on the same Docker network), separated by commas or spaces. Only those exact names
  * and addresses are let through, so the rest of the network stays out of reach of whoever types a
  * server into Settings → Email. It's the server's to set, not the app's: a session that can change
@@ -311,7 +311,7 @@ function explain(step: string, reply: { code: number; text: string }, settings: 
 
 /** A mail server on a private network that whoever runs this server hasn't allowed (smtpReach). */
 export const privateServer = (host: string) =>
-  `${host} is on a private network, and Crewtavo only sends through mail servers on the internet. Use your email provider's server name, like smtp.gmail.com. If it's your own mail server, whoever runs Crewtavo can allow it with the CREWTAVO_SMTP_PRIVATE_HOSTS setting.`;
+  `${host} is on a private network, and Field-27 only sends through mail servers on the internet. Use your email provider's server name, like smtp.gmail.com. If it's your own mail server, whoever runs Field-27 can allow it with the CREWTAVO_SMTP_PRIVATE_HOSTS setting.`;
 
 /**
  * Connect, sign in, and (unless `message` is null, which only checks the sign-in) send one message.

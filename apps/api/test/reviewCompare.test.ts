@@ -161,14 +161,14 @@ describe("the switch", () => {
     await expect(setComparison(env, memoryDb(tables) as never, CO, USER, true)).rejects.toThrow(NO_KEY);
     expect(NO_KEY).toContain("Settings → Maps");
     expect(tables.review_comparisons).toEqual([]);
-    // This Crewtavo's own browser key will do. Its server key won't: that one never leaves the server.
+    // This Field-27's own browser key will do. Its server key won't: that one never leaves the server.
     await expect(setComparison({ ...env, GOOGLE_MAPS_SERVER_KEY: "server-only" }, memoryDb(tables) as never, CO, USER, true)).rejects.toThrow(NO_KEY);
     await setComparison({ ...env, GOOGLE_MAPS_BROWSER_KEY: "AIzaInstance" }, memoryDb(tables) as never, CO, USER, true);
     expect(tables.review_comparisons![0]).toMatchObject({ enabled: true });
   });
 
   it("needs Marketing installed", async () => {
-    await expect(setComparison(env, memoryDb(world({ maps: { google_key: "AIzaBrowser" } })) as never, CO, USER, true)).rejects.toThrow(/Install Marketing - Crewtavo/);
+    await expect(setComparison(env, memoryDb(world({ maps: { google_key: "AIzaBrowser" } })) as never, CO, USER, true)).rejects.toThrow(/Install Marketing - Field-27/);
   });
 
   it("adds the business's own place ID from Google Business Profile, without looking it up", async () => {
@@ -237,7 +237,7 @@ describe("what the server is sent", () => {
     expect(await (await send("PUT", "/reviews/compare/enabled", { enabled: false })).json()).toMatchObject({ enabled: false, can_switch: true });
   });
 
-  it("removes a place by Crewtavo's own id for it", async () => {
+  it("removes a place by Field-27's own id for it", async () => {
     const tables = world(undefined, { review_comparisons: [{ company_id: CO, enabled: true }], review_places: [{ id: "00000000-0000-4000-8000-00000000000b", company_id: CO, place_id: "ChIJ1", is_own: false }] });
     current.db = memoryDb(tables);
     expect((await send("DELETE", "/reviews/compare/places/not-an-id")).status).toBe(404);

@@ -12,7 +12,7 @@
  *     offline-safe tap as the clock card's (clockTaps.ts, fieldActions.setClock), marked as the
  *     geofence's, and carries where the phone was only when the company keeps that.
  *   - What it asks ("You're at 12 Oak St. Start the visit?") waits on the screen (GeofenceCard),
- *     with a buzz, and as a phone notification for someone who allowed Crewtavo's notifications.
+ *     with a buzz, and as a phone notification for someone who allowed Field-27's notifications.
  *   - A clock tap the person makes on a visit while there (the clock card, the crew clock) takes
  *     that visit's clock off the geofence until they leave and come back (core noteTap).
  *   - Not until the person has acknowledged the notice of what this does with their position
@@ -224,7 +224,7 @@ export function actionWords(action: GeofenceAction, place: string): string | nul
   return null;
 }
 
-/** A buzz, and the phone's own notification for someone who allowed Crewtavo's. Neither is promised. */
+/** A buzz, and the phone's own notification for someone who allowed Field-27's. Neither is promised. */
 function buzz(title: string, body: string, visitId: string) {
   try {
     navigator.vibrate?.([200, 100, 200]);

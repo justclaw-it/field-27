@@ -117,7 +117,7 @@ type View = QuoteView | InvoiceView | ClientView;
 async function hubFetch<T>(path: string, body?: unknown, method?: "DELETE"): Promise<T> {
   let res: Response;
   try {
-    // Someone signed in to Crewtavo here is the office looking, which the server doesn't count as the client opening it.
+    // Someone signed in to Field-27 here is the office looking, which the server doesn't count as the client opening it.
     const member = teamMemberHere();
     const headers = { ...(member ? { "X-Team-Member": member } : {}), ...(body === undefined ? {} : { "Content-Type": "application/json" }) };
     res = await fetch(`/api/hub/${path}`, method ? { method, headers } : body === undefined ? { headers } : { method: "POST", headers, body: JSON.stringify(body) });
@@ -228,7 +228,7 @@ export function HubPage() {
     setCountry(d.company);
   }
   // The business's brand color, else the navy its paper prints in without one (Settings → Document
-  // style says the brand color is also the Client Hub's): never Crewtavo's own green.
+  // style says the brand color is also the Client Hub's): never Field-27's own green.
   const brand = documentColor({ color: null }, { branding: d?.company.branding ?? null });
   const onBrand = inkOn(brand);
   const preview = Boolean(d && "preview" in d && d.preview);
@@ -303,7 +303,8 @@ export function HubPage() {
             <footer className="public-foot hub-foot">
               <span><Icon name="lock" size={12} /> Private link{clientName ? ` for ${clientName}` : ""}. Keep it to yourself.</span>
               {d.company.privacy_url && <span><PrivacyLink url={d.company.privacy_url} /></span>}
-              <span className="hub-powered">Powered by <BrandMark size={13} /> <strong>Crewtavo</strong></span>
+              <span>Need help? <a href="mailto:help@two7.design">help@two7.design</a> · Trouble signing in? <a href="mailto:login@two7.design">login@two7.design</a> · <a href="mailto:info@two7.design">info@two7.design</a></span>
+              <span className="hub-powered">Powered by <BrandMark size={13} /> <strong>Field-27</strong> from <a href="https://two7.design" target="_blank" rel="noopener noreferrer">two7.design</a></span>
             </footer>
           </>
         )}
@@ -758,7 +759,7 @@ function RangeHub({ token, data, onChanged, onAsk, onPrint, children }: { token:
             {credits && <span>{credits}</span>}
             {company.privacy_url && <span><PrivacyLink url={company.privacy_url} /></span>}
           </div>
-          <span className={styles.private}>A private link{clientName ? ` for ${clientName}` : ""}. Powered by Crewtavo.</span>
+          <span className={styles.private}>A private link{clientName ? ` for ${clientName}` : ""}. Powered by Field-27.</span>
         </div>
       </footer>
       {children}

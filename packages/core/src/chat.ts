@@ -93,7 +93,7 @@ export const CHAT_MAX_CHARS = 20_000;
 export const userToken = (id: string) => `<@${id}>`;
 export const roleToken = (key: string) => `<@&${key}>`;
 export const EVERYONE_TOKEN = "@everyone";
-/** Tavo, Crewtavo's AI assistant, as a message mentions it; its name reads the same in every language. */
+/** Tavo, Field-27's AI assistant, as a message mentions it; its name reads the same in every language. */
 export const TAVO_TOKEN = "<@tavo>";
 export const TAVO_NAME = "Tavo";
 /** Whether a message asks Tavo to answer it. */

@@ -1,7 +1,7 @@
 /**
  * Settings → Email: send quotes, invoices, reminders, invites and team notifications from the
  * company's own address. Resend comes first (it works on every Railway plan) with a step-by-step
- * guide; Gmail, Zoho and the other mailboxes take an app password and need no DNS changes. Crewtavo
+ * guide; Gmail, Zoho and the other mailboxes take an app password and need no DNS changes. Field-27
  * signs in and sends a test before saving. Connecting, changing or disconnecting it asks for the
  * person's own password, since the owners hear about Stripe changes by this email, and only an owner
  * does it: whoever connects a mailbox can read what goes out through it, sign-in links included.
@@ -165,7 +165,7 @@ export function EmailSettings() {
           {!canChange && <p className={`set-note ${styles.gap}`}>{OWNERS_ONLY}</p>}
           {askDisconnect && (
             <DisconnectWithPassword
-              body={fallback === "server" ? "Emails will go out from the address whoever installed Crewtavo set up." : "Quotes, invoices and invites won't be emailed until you connect a mailbox again. You can still copy their links."}
+              body={fallback === "server" ? "Emails will go out from the address whoever installed Field-27 set up." : "Quotes, invoices and invites won't be emailed until you connect a mailbox again. You can still copy their links."}
               busy={disconnect.isPending}
               error={disconnect.error}
               onDisconnect={(password) => disconnect.mutate(password)}
@@ -190,7 +190,7 @@ export function EmailSettings() {
           <div className="grow">
             {fallback === "dev"
               ? `Test mode: until ${canChange ? "you connect" : "an owner connects"} a mailbox, emails go to the local Mailpit inbox.`
-              : `Until ${canChange ? "you connect" : "an owner connects"} a mailbox, emails go out from the address whoever installed Crewtavo set up.`}
+              : `Until ${canChange ? "you connect" : "an owner connects"} a mailbox, emails go out from the address whoever installed Field-27 set up.`}
           </div>
         </div>
       )}
@@ -215,7 +215,7 @@ function DisconnectWithPassword({ body, busy, error, onDisconnect, onClose }: { 
         }}
       >
         <p className="set-note">{body}</p>
-        <Field label="Your Crewtavo password" hint={PASSWORD_HINT}>
+        <Field label="Your Field-27 password" hint={PASSWORD_HINT}>
           <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} required autoFocus />
         </Field>
         <FormError error={error} />
@@ -257,7 +257,7 @@ function ConnectForm({ existing, onRailway, onSaved, onCancel }: { existing: Mai
   const [security, setSecurity] = useState<"tls" | "starttls" | "">(existing?.security ?? "");
   const [username, setUsername] = useState(existing?.username ?? "");
   const [advanced, setAdvanced] = useState(false);
-  // The person's own Crewtavo password, which saving asks for; cleared once sent.
+  // The person's own Field-27 password, which saving asks for; cleared once sent.
   const [currentPassword, setCurrentPassword] = useState("");
   const keepsPassword = Boolean(existing && existing.preset === presetId);
   const resend = preset?.kind === "resend";
@@ -307,7 +307,7 @@ function ConnectForm({ existing, onRailway, onSaved, onCancel }: { existing: Mai
           <div className={styles.providers}>
             {MAIL_PRESETS.filter((p) => !p.recommended).map((p) => <ProviderButton key={p.id} preset={p} pressed={presetId === p.id} onChoose={choose} />)}
           </div>
-          {onRailway && <p className="set-note">Crewtavo is running on Railway. Railway's trial and Hobby plans block sending from a mailbox, so choose Resend unless you're on Railway Pro.</p>}
+          {onRailway && <p className="set-note">Field-27 is running on Railway. Railway's trial and Hobby plans block sending from a mailbox, so choose Resend unless you're on Railway Pro.</p>}
         </div>
       </Section>
 
@@ -389,7 +389,7 @@ function ConnectForm({ existing, onRailway, onSaved, onCancel }: { existing: Mai
             </>
           )}
 
-          <Field label="Your Crewtavo password" hint={PASSWORD_HINT}>
+          <Field label="Your Field-27 password" hint={PASSWORD_HINT}>
             <input className="input" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required maxLength={200} autoComplete="current-password" />
           </Field>
 

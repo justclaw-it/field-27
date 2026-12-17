@@ -37,7 +37,7 @@ usageReports.get("/usage-reports", requireUser, requireCompany(OWNERS), async (c
     on: settings.enabled !== false,
     server: server.allowed ? "on" : server.reason,
     notice_at: settings.notice_at ?? null,
-    // Where this server's errors go: Crewtavo's tracker, the server's own (CREWTAVO_SENTRY_DSN), or nowhere.
+    // Where this server's errors go: Field-27's tracker, the server's own (CREWTAVO_SENTRY_DSN), or nowhere.
     errors: c.env.CREWTAVO_SENTRY_DSN ? "own" : toCrewtavo(c.env) ? "crewtavo" : "off",
     docs: USAGE_REPORTS_DOCS,
     preview,
@@ -50,7 +50,7 @@ usageReports.post("/usage-reports", requireUser, requireCompany(OWNERS), async (
   if (error) throw dbError(error);
   if (!body.on) {
     dropProblems(c.var.companyId);
-    // Errors stop going to Crewtavo now, not at the next hourly look.
+    // Errors stop going to Field-27 now, not at the next hourly look.
     setOwnersAllowErrorReports(false);
   }
   await refreshErrorReports(adminClient(c.env));

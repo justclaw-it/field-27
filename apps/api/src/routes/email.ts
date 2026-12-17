@@ -47,7 +47,7 @@ const requireEmailOwner = [requireUser, requireCompany(ADMINS), emailOwner] as c
 
 const PRESET_IDS = MAIL_PRESETS.map((p) => p.id) as [string, ...string[]];
 
-/** The person's own Crewtavo password (`password` is the mailbox's). */
+/** The person's own Field-27 password (`password` is the mailbox's). */
 const currentPassword = z.string().min(1).max(200);
 
 const IF_NOT_YOU = "If this wasn't you, sign in, check Settings → Email, and change your password.";
@@ -146,7 +146,7 @@ email.put("/email", ...requireEmailOwner, async (c) => {
     const result = await sendWithMailbox(c.env, settings, secret, {
       to,
       subject: `Email is connected for ${company.name}`,
-      ...renderEmail({ companyName: company.name, logo: logoImage(appUrl(c), c.var.companyId, company.settings), text: `This is a test from Crewtavo.\n\nQuotes, invoices, reminders and team notifications for ${company.name} will now be sent from ${settings.from_email}. Replies go to ${company.email || settings.from_email}.` }),
+      ...renderEmail({ companyName: company.name, logo: logoImage(appUrl(c), c.var.companyId, company.settings), text: `This is a test from Field-27.\n\nQuotes, invoices, reminders and team notifications for ${company.name} will now be sent from ${settings.from_email}. Replies go to ${company.email || settings.from_email}.` }),
       replyTo: company.email ?? undefined,
       fromName: company.name,
     }, smtpReach(c.env));
@@ -187,7 +187,7 @@ email.post("/email/test", ...requireEmailAdmin, async (c) => {
   forgetMailbox(c.var.companyId);
   const result = await sendEmail(
     c.env,
-    { to, subject: `Test email from ${company.name}`, ...renderEmail({ companyName: company.name, logo: logoImage(appUrl(c), c.var.companyId, company.settings), text: "This is a test from Crewtavo. If you can read it, email is working." }), replyTo: company.email ?? undefined, fromName: company.name },
+    { to, subject: `Test email from ${company.name}`, ...renderEmail({ companyName: company.name, logo: logoImage(appUrl(c), c.var.companyId, company.settings), text: "This is a test from Field-27. If you can read it, email is working." }), replyTo: company.email ?? undefined, fromName: company.name },
     c.var.companyId,
   );
   if (!result.sent) throw new HttpError(400, result.reason ?? "The test email wasn't sent.");

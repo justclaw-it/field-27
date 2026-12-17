@@ -156,7 +156,7 @@ const qboQuery = async (ctx: Ctx, entity: string, select: string): Promise<Array
 /**
  * QuickBooks refused an invoice for something on it that isn't there (2500, Invalid Reference Id)
  * or was made inactive (610). If that's `current`, the item lines go under, another is found: an
- * active service item, "Services" before any other, or a new one called Services (Crewtavo services
+ * active service item, "Services" before any other, or a new one called Services (Field-27 services
  * when an inactive item still holds that name) under an income account (the one for services before
  * the one for products) when the company has none. It's saved
  * as settings.default_item_id for every invoice after. Null when `current` is there to use, so the
@@ -174,7 +174,7 @@ async function replaceDefaultItem(ctx: Ctx, current: string): Promise<string | n
     const add = async (Name: string) => (await qbo(ctx, "POST", "item", { Name, Type: "Service", IncomeAccountRef: { value: account.Id } })).Item;
     // An inactive item keeps its name, and QuickBooks won't make another with it (6240, Duplicate Name Exists): ours then says whose it is.
     item = await add("Services").catch((error) => {
-      if (error instanceof QuickBooksFault && error.code === "6240") return add("Crewtavo services");
+      if (error instanceof QuickBooksFault && error.code === "6240") return add("Field-27 services");
       throw error;
     });
   }
@@ -378,7 +378,7 @@ async function pushInvoice(ctx: Ctx, invoiceId: string, update = false): Promise
   // An organization can have adjustments turned off, and Zoho then leaves ours out: the invoice is
   // there without its tax, and a payment in full won't fit. Said, with where to turn them on.
   if (tax > 0 && theirs.total !== undefined && toCents(theirs.total) === beforeTax) {
-    throw new IntegrationError(`Zoho Books left the tax off invoice #${invoice.number}. Crewtavo sends it as an adjustment: turn on Adjustments in Zoho Books (Settings, Preferences, General), then press Try again.`);
+    throw new IntegrationError(`Zoho Books left the tax off invoice #${invoice.number}. Field-27 sends it as an adjustment: turn on Adjustments in Zoho Books (Settings, Preferences, General), then press Try again.`);
   }
   return theirs.invoice_id;
 }

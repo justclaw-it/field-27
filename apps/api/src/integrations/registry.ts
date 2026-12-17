@@ -3,7 +3,7 @@
  *   oauth     - the company signs in to the provider; tokens are stored encrypted (integration_secrets)
  *   api_key   - the company pastes a key (or the deployment provides one in env)
  *   link      - calendars added by their ICS link (calendar_sources; see integrations/calendars.ts)
- *   builtin   - part of Crewtavo, turned on or off for the company (team chat: companies.settings.team_chat;
+ *   builtin   - part of Field-27, turned on or off for the company (team chat: companies.settings.team_chat;
  *               website analytics: companies.settings.website_analytics, routes/analytics.ts; website
  *               forms: companies.settings.website_forms, routes/websiteForms.ts; careers:
  *               companies.settings.careers, the same routes; drive: companies.settings.drive,
@@ -22,8 +22,8 @@
  * on its page): there's no server-wide Meta app. Its sign-in differs from the others' (a GET for the
  * token, no refresh token, a long-lived token and a Page token), so integrations/meta.ts handles it;
  * only the catalog entry and the sign-in page's address are here (services/social.ts posts).
- * Claude and ChatGPT are api_key apps whose key powers Crewtavo's own AI (services/ai.ts); ChatGPT also lets
- * each person sign in with their own ChatGPT plan (integrations/chatgptPlan.ts). Using Crewtavo from inside
+ * Claude and ChatGPT are api_key apps whose key powers Field-27's own AI (services/ai.ts); ChatGPT also lets
+ * each person sign in with their own ChatGPT plan (integrations/chatgptPlan.ts). Using Field-27 from inside
  * either chat app is the MCP connector at /mcp, added in Settings → AI assistants, and no app here.
  */
 import { serviceUrl, type Env } from "../env";
@@ -56,7 +56,7 @@ export interface CatalogEntry {
 export const CATALOG: CatalogEntry[] = [
   {
     id: "team_chat",
-    name: "Team Chat - Crewtavo",
+    name: "Team Chat - Field-27",
     category: "Team",
     description: "Channels for the whole team, each crew and the office, with photos, @mentions and who's online.",
     auth: "builtin",
@@ -65,7 +65,7 @@ export const CATALOG: CatalogEntry[] = [
   },
   {
     id: "website_analytics",
-    name: "Website Analytics - Crewtavo",
+    name: "Website Analytics - Field-27",
     category: "Team",
     description: "See who visits your website, where they came from and which pages bring in booking requests, without cookies.",
     auth: "builtin",
@@ -74,25 +74,25 @@ export const CATALOG: CatalogEntry[] = [
   },
   {
     id: "website_forms",
-    name: "Website Forms - Crewtavo",
+    name: "Website Forms - Field-27",
     category: "Team",
-    description: "Keep your website's own form and point it at Crewtavo: each message lands in Requests and your inbox, like Formspree.",
+    description: "Keep your website's own form and point it at Field-27: each message lands in Requests and your inbox, like Formspree.",
     auth: "builtin",
     docs: "https://crewtavo.com/docs/connections/website-forms/",
     available: () => true,
   },
   {
     id: "careers",
-    name: "Careers - Crewtavo",
+    name: "Careers - Field-27",
     category: "Team",
-    description: "Point the Apply form on your website at Crewtavo: each application, résumé and all, lands in Applicants for the office to work through.",
+    description: "Point the Apply form on your website at Field-27: each application, résumé and all, lands in Applicants for the office to work through.",
     auth: "builtin",
     docs: "https://crewtavo.com/docs/connections/careers/",
     available: () => true,
   },
   {
     id: "drive",
-    name: "Drive - Crewtavo",
+    name: "Drive - Field-27",
     category: "Team",
     description: "Every file in one place: company folders, files on each client and job, Word and PDF editing, versions, a 30-day Trash and import from Google Drive.",
     auth: "builtin",
@@ -101,7 +101,7 @@ export const CATALOG: CatalogEntry[] = [
   },
   {
     id: "marketing",
-    name: "Marketing - Crewtavo",
+    name: "Marketing - Field-27",
     category: "Team",
     description: "Ask happy clients for Google reviews with reminders, and for referrals with a credit on their next invoice, and send email campaigns, automated ones too, with opens, clicks and the work they bring in.",
     auth: "builtin",
@@ -110,7 +110,7 @@ export const CATALOG: CatalogEntry[] = [
   },
   {
     id: "paving",
-    name: "Paving - Crewtavo",
+    name: "Paving - Field-27",
     category: "Team",
     description: "A Paving section for parking lots and driveways: the takeoff, estimate, proposal, schedule and invoice in one place.",
     auth: "builtin",
@@ -119,7 +119,7 @@ export const CATALOG: CatalogEntry[] = [
   },
   {
     id: "roofing",
-    name: "Roofing - Crewtavo",
+    name: "Roofing - Field-27",
     category: "Team",
     description: "A Roofing section for roof estimates: roof tools on the measuring map, Good, Better and Best packages priced by the square, and a price range to send first.",
     auth: "builtin",
@@ -128,7 +128,7 @@ export const CATALOG: CatalogEntry[] = [
   },
   {
     id: "snow",
-    name: "Snow - Crewtavo",
+    name: "Snow - Field-27",
     category: "Team",
     description: "Snow customers with the inches that call for each, and their crews told the day before when the forecast reaches it.",
     auth: "builtin",
@@ -137,7 +137,7 @@ export const CATALOG: CatalogEntry[] = [
   },
   {
     id: "inventory",
-    name: "Inventory - Crewtavo",
+    name: "Inventory - Field-27",
     category: "Team",
     description: "Parts on each truck and in the shop, moved, counted and used on jobs, and ordered from your suppliers.",
     auth: "builtin",
@@ -150,7 +150,7 @@ export const CATALOG: CatalogEntry[] = [
     category: "Marketing",
     description: "Bring your Google reviews into Marketing → Reviews: your rating and trend, replies with a suggestion to start from, and no more review asks to clients who already left one.",
     auth: "oauth",
-    // Google's prerequisites until Crewtavo's own page for it is written (docs/marketing-plan.md).
+    // Google's prerequisites until Field-27's own page for it is written (docs/marketing-plan.md).
     docs: "https://crewtavo.com/docs/connections/google-business-profile/",
     available: (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
     appKeys: true,
@@ -215,7 +215,7 @@ export const CATALOG: CatalogEntry[] = [
     id: "anthropic",
     name: "Claude",
     category: "AI",
-    description: "Power Crewtavo's writing help, SOP answers and receipt reading with your own Anthropic key.",
+    description: "Power Field-27's writing help, SOP answers and receipt reading with your own Anthropic key.",
     auth: "api_key",
     docs: "https://docs.claude.com/",
     available: () => true,
@@ -225,7 +225,7 @@ export const CATALOG: CatalogEntry[] = [
     // Named for what it's for: non-commercial use of Open-Meteo is built in and needs no app.
     name: "Open-Meteo (commercial)",
     category: "Weather",
-    description: "For commercial use: forecasts for weather holds and Snow from Open-Meteo's paid service, with your own key. Non-commercial use is included in Crewtavo.",
+    description: "For commercial use: forecasts for weather holds and Snow from Open-Meteo's paid service, with your own key. Non-commercial use is included in Field-27.",
     auth: "api_key",
     docs: "https://crewtavo.com/docs/",
     available: () => true,
@@ -243,7 +243,7 @@ export const CATALOG: CatalogEntry[] = [
     id: "chatgpt",
     name: "ChatGPT",
     category: "AI",
-    description: "Power Crewtavo's writing help, SOP answers and receipt reading with your own OpenAI key or ChatGPT plan.",
+    description: "Power Field-27's writing help, SOP answers and receipt reading with your own OpenAI key or ChatGPT plan.",
     auth: "api_key",
     docs: "https://platform.openai.com/docs/",
     available: () => true,
@@ -252,7 +252,7 @@ export const CATALOG: CatalogEntry[] = [
     id: "openrouter",
     name: "OpenRouter",
     category: "AI",
-    description: "Pick from hundreds of AI models, from many makers, for Crewtavo's Assistant, with your own OpenRouter key.",
+    description: "Pick from hundreds of AI models, from many makers, for Field-27's Assistant, with your own OpenRouter key.",
     auth: "api_key",
     docs: "https://openrouter.ai/docs",
     available: () => true,
@@ -261,7 +261,7 @@ export const CATALOG: CatalogEntry[] = [
     id: "ollama",
     name: "Ollama",
     category: "AI",
-    description: "Run Crewtavo's Assistant on open models: on Ollama's cloud, or on a computer of your own, where nothing leaves it.",
+    description: "Run Field-27's Assistant on open models: on Ollama's cloud, or on a computer of your own, where nothing leaves it.",
     auth: "api_key",
     docs: "https://docs.ollama.com/",
     available: () => true,
@@ -341,7 +341,7 @@ export const CATALOG: CatalogEntry[] = [
     id: "sveltia",
     name: "Sveltia CMS",
     category: "Website",
-    description: "Edit your website's pages and posts from Crewtavo, in the Sveltia CMS editor your site already has.",
+    description: "Edit your website's pages and posts from Field-27, in the Sveltia CMS editor your site already has.",
     auth: "site",
     docs: "https://crewtavo.com/docs/connections/sveltia-cms/",
     available: () => true,
@@ -451,7 +451,7 @@ export const OAUTH: Partial<Record<Provider, OAuthConfig>> = {
     tokenUrl: (env) => `${serviceUrl(env, "google", "https://oauth2.googleapis.com")}/token`,
     revokeUrl: (env) => `${serviceUrl(env, "google", "https://oauth2.googleapis.com")}/revoke`,
     // As little as the features need: see which calendars there are, read their events, and keep
-    // the one calendar Crewtavo makes for visits. Never change anyone's own events.
+    // the one calendar Field-27 makes for visits. Never change anyone's own events.
     scope: [
       "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
       "https://www.googleapis.com/auth/calendar.events.readonly",

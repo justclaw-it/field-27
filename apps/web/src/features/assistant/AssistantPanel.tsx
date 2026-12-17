@@ -108,7 +108,7 @@ function PanelHello({ context, composer, send }: { context: ChatContext | null; 
             <span>Asks about {context.label}</span>
           </p>
         ) : (
-          <p className={styles.seen}>Ask about anything in Crewtavo. Open a job, client or quote to ask about it.</p>
+          <p className={styles.seen}>Ask about anything in Field-27. Open a job, client or quote to ask about it.</p>
         )}
         {context && (
           <div className={styles.chips}>

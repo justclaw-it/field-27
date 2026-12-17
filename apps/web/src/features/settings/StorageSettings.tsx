@@ -1,8 +1,8 @@
 /**
- * Settings → Storage: how much room this Crewtavo's photos and files take (the Trash included, until
+ * Settings → Storage: how much room this Field-27's photos and files take (the Trash included, until
  * it's emptied) against the company's limit, and what that costs on Railway; the limit itself
  * (Railway's default, none, or a size); who's using it, person by person, with a limit of their own
- * set by owners; limits for everyone with a role; and what each area of Crewtavo holds. From GET
+ * set by owners; limits for everyone with a role; and what each area of Field-27 holds. From GET
  * /api/storage (storage_overview plus Railway's side); limits are saved with storage_set_limit and
  * storage_set_allowance (features/settings/storage.ts).
  *
@@ -82,7 +82,7 @@ function Usage({ o }: { o: StorageReport }) {
   const described = `${companyLine(o)}${trash ? `, ${formatBytes(trash)} of it in the Trash` : ""}`;
   return (
     <Section level={3} title="Space used" action={o.railway?.backend ? <span className={styles.where}>{o.railway.backend === "bucket" ? "In a Railway bucket" : "On a Railway volume"}</span> : undefined}>
-      <p className="set-note">Every photo and file in Crewtavo, the Trash included.</p>
+      <p className="set-note">Every photo and file in Field-27, the Trash included.</p>
       <div className={styles.figure}>
         <span className={styles.big}>{formatBytes(o.used_bytes)}</span>
         <span className={styles.of}>
@@ -159,8 +159,8 @@ export function GbInput({ value, onChange, onFocus, label, disabled, invalid, pl
 function defaultNote(o: StorageReport): string {
   if (!o.default_bytes) {
     return o.railway
-      ? "No limit for now. Crewtavo sets one once it can read where Railway keeps your files."
-      : "Crewtavo doesn't know how much room this server has, so there's no default limit. Choose a size to set one.";
+      ? "No limit for now. Field-27 sets one once it can read where Railway keeps your files."
+      : "Field-27 doesn't know how much room this server has, so there's no default limit. Choose a size to set one.";
   }
   const basis = o.default_basis ? `${formatBytes(o.default_bytes)}: ${o.default_basis}.` : `${formatBytes(o.default_bytes)}.`;
   if (o.railway?.backend === "volume") return `${basis} A volume holds only its size, so this stops a little short of it and leaves time to grow the volume in Railway.`;
@@ -267,9 +267,9 @@ function LimitCard({ o }: { o: StorageReport }) {
                     <DollarInput value={amount} invalid={mode === "dollars" && Boolean(typed && "problem" in typed)} onFocus={() => mode !== "dollars" && pick("dollars")} onChange={(v) => { setAmount(v); save.reset(); }} />
                   </>
                 ) : (
-                  // Set while this Crewtavo ran on Railway: it holds at the size it came to there.
+                  // Set while this Field-27 ran on Railway: it holds at the size it came to there.
                   <span className={p.hint}>
-                    Set as {usd(o.limit_dollars ?? 0)} a month while Crewtavo ran on Railway{o.limit_bytes ? `, which holds files to ${formatBytes(o.limit_bytes)} here` : ""}. Choose Custom to set a size instead.
+                    Set as {usd(o.limit_dollars ?? 0)} a month while Field-27 ran on Railway{o.limit_bytes ? `, which holds files to ${formatBytes(o.limit_bytes)} here` : ""}. Choose Custom to set a size instead.
                   </span>
                 )}
               </span>
@@ -620,7 +620,7 @@ function Areas({ areas }: { areas: NonNullable<StorageReport["by_area"]> }) {
   if (!rows.length) return null;
   return (
     <Section level={3} title="By area">
-      <p className="set-note">What each part of Crewtavo holds.</p>
+      <p className="set-note">What each part of Field-27 holds.</p>
       <ul className={styles.areas}>
         {rows.map((a) => (
           <li key={a.area}>

@@ -1,5 +1,5 @@
 /**
- * Settings → Storage: how much room this Crewtavo's photos and files may take, and who's using it
+ * Settings → Storage: how much room this Field-27's photos and files may take, and who's using it
  * (supabase/migrations/20261028000400_storage_limits.sql, GET /api/storage).
  *
  * A company limit, set by owners and admins, defaults to a bit under what Railway allows
@@ -183,7 +183,7 @@ export function storageLimitFromDollars(dollars: number, pricePerGbMonth: number
   return cap !== null && cap > 0 ? Math.min(bytes, cap) : bytes;
 }
 
-/** The most a limit in dollars can be: far past anything Crewtavo stores ($1.5M a year in a bucket). */
+/** The most a limit in dollars can be: far past anything Field-27 stores ($1.5M a year in a bucket). */
 export const MOST_DOLLARS = 100_000;
 
 // ---------------------------------------------------------------------------------------------

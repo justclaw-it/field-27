@@ -41,7 +41,7 @@ export function ReportStopPage() {
           <Broken title="This link isn't working">{(status.error as Error).message}</Broken>
         ) : status.data?.stopped ? (
           <Done title="You won't get this report anymore">
-            <p className={k.doneText}>{status.data.report} won't be emailed to you. You can still open it in Crewtavo, in Metrics → Saved.</p>
+            <p className={k.doneText}>{status.data.report} won't be emailed to you. You can still open it in Field-27, in Metrics → Saved.</p>
             <Button className={k.soft} loading={change.isPending} onClick={() => change.mutate(true)}>Email it to me again</Button>
             <FormError error={change.error} />
           </Done>

@@ -414,7 +414,7 @@ export const moneyPrefix = (currency?: string | null) => PREFIXES[String(currenc
 
 /**
  * Why a payment can't be recorded against an invoice's balance, or null: it has to be more than
- * zero and not more than what's owed (a refund is a payment of its own, recorded in Crewtavo).
+ * zero and not more than what's owed (a refund is a payment of its own, recorded in Field-27).
  */
 export function paymentProblem(amount: number, balance: number, currency = "USD"): string | null {
   if (!(amount > 0)) return "Enter an amount greater than zero.";

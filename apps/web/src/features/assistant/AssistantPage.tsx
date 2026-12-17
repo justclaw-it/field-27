@@ -1,5 +1,5 @@
 /**
- * Assistant: chatting with Tavo, Crewtavo's AI. Earlier chats down the left (pinned first, then by when),
+ * Assistant: chatting with Tavo, Field-27's AI. Earlier chats down the left (pinned first, then by when),
  * the conversation beside them. A new chat greets the person with the composer in the middle and a
  * few things to try (as Gemini does); on a phone the history is a button away.
  */
@@ -249,7 +249,7 @@ function HistoryRow({ chat, current, onPicked }: { chat: ChatRow; current: boole
   }
 
   const remove = async () => {
-    const ok = await confirm({ title: "Delete this chat?", body: "Its messages go too. Anything it changed in Crewtavo stays changed.", confirmLabel: "Delete", danger: true });
+    const ok = await confirm({ title: "Delete this chat?", body: "Its messages go too. Anything it changed in Field-27 stays changed.", confirmLabel: "Delete", danger: true });
     if (!ok) return;
     try {
       await actions.remove(chat.id);

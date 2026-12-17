@@ -9,7 +9,7 @@
  * keeps refusing phone fields (lib/signInGuard.ts).
  *
  * Only the number or email the office keeps for a sub counts, never the one on the person's profile
- * or account, and only for a sign-in Crewtavo made for that sub, while it and the sub are on, and that
+ * or account, and only for a sign-in Field-27 made for that sub, while it and the sub are on, and that
  * isn't also someone's sign-in elsewhere (public.sub_sign_ins_for_phone and _for_email; `ours` in
  * services/subAccess.ts): whoever has the code gets into the whole account. Someone who subs for two
  * businesses has a sign-in at each, often with the same number and address: one ask then gets a code
@@ -236,7 +236,7 @@ async function withinBudget(env: Env, way: Way): Promise<boolean> {
 
 /**
  * Whether the sign-in page offers codes by text (GET /api/config, features.smsCodes): when this
- * Crewtavo can text at all, through the server's Twilio account or at least one company's own (or its Quo number). It's
+ * Field-27 can text at all, through the server's Twilio account or at least one company's own (or its Quo number). It's
  * the same for everyone, as with codes by email (emailCodesOffered). When it can't be told, they are.
  */
 export async function textCodesOffered(env: Env): Promise<boolean> {
@@ -383,7 +383,7 @@ async function signInLink(env: Env, way: Way, baseUrl: string, login: SubSignIn)
 
 /**
  * Whether the sign-in page offers codes by email (GET /api/config, features.emailCodes): when this
- * Crewtavo can send email at all, through its own sender or at least one company's own mailbox. It's
+ * Field-27 can send email at all, through its own sender or at least one company's own mailbox. It's
  * the same for everyone: whether a particular sub's company can send is never said, and asking answers
  * the same either way. When it can't be told, it's offered.
  */

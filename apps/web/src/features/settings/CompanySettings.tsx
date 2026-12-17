@@ -89,7 +89,7 @@ export function CompanySettings() {
       clock_mode: clockMode(s),
       geofence_mode: geofence(s).mode,
       geofence_radius: String(geofence(s).radius),
-      // Empty: the IRS's standard rate (core mileage.ts), kept up to date with Crewtavo.
+      // Empty: the IRS's standard rate (core mileage.ts), kept up to date with Field-27.
       mileage_reimburse: s.mileage?.reimburse === true ? "1" : "",
       mileage_rate: typeof s.mileage?.rate === "number" ? String(s.mileage.rate) : "",
       complete_jobs: completesWhenVisitsDone(s) ? "1" : "",

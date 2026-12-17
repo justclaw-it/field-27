@@ -66,10 +66,10 @@ export function AssistantAccess() {
   return (
     <div className={cx(kit.form, kit.flushTop)}>
       <div className={kit.rows}>
-        <SwitchLine label="Let my team use AI assistants with Crewtavo" checked={enabled} disabled={save.isPending} onChange={(on) => save.mutate({ enabled: on })} />
+        <SwitchLine label="Let my team use AI assistants with Field-27" checked={enabled} disabled={save.isPending} onChange={(on) => save.mutate({ enabled: on })} />
         <SwitchLine label="Look things up only, whatever each person allows" checked={readOnly} disabled={!enabled || save.isPending} onChange={(on) => save.mutate({ read_only: on })} />
       </div>
-      <p className={kit.note}>Each person signs in with their own Crewtavo account, and an assistant can only see and do what that person's role allows.</p>
+      <p className={kit.note}>Each person signs in with their own Field-27 account, and an assistant can only see and do what that person's role allows.</p>
       <p className={kit.label}>What each role can do with AI</p>
       <TeamAiLimits />
       <p className={kit.note}>{TEAM_LIMITS_NOTE}</p>
@@ -162,7 +162,7 @@ export function TeamAssistants() {
   const askEnd = async (c: TeamConnection) => {
     const mine = c.userId === session.userId;
     const title = `Disconnect ${c.name} from ${mine ? "your" : `${c.person}'s`} sign-in?`;
-    const body = `It stops working with Crewtavo for ${mine ? "you" : c.person}. ${mine ? "You" : "They"} can connect it again, and it starts out only reading.`;
+    const body = `It stops working with Field-27 for ${mine ? "you" : c.person}. ${mine ? "You" : "They"} can connect it again, and it starts out only reading.`;
     if (await confirm({ title, body, confirmLabel: "Disconnect", danger: true })) end.mutate(c);
   };
 
@@ -221,7 +221,7 @@ export function ConnectedAssistants({ card = false }: { card?: boolean }) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
   });
   const askDisconnect = async (c: AssistantConnection) => {
-    const body = "It stops working with Crewtavo. You can connect it again any time, and it starts out only reading.";
+    const body = "It stops working with Field-27. You can connect it again any time, and it starts out only reading.";
     if (await confirm({ title: `Disconnect ${c.name}?`, body, confirmLabel: "Disconnect", danger: true })) remove.mutate(c.clientId);
   };
 
@@ -280,12 +280,12 @@ const LEVELS: Array<{ level: Access["level"]; label: string; hint: string }> = [
 const FULL_WARNING: Record<"full" | "full_no_money", (name: string) => { title: string; body: string; confirmLabel: string }> = {
   full: (name) => ({
     title: `Give ${name} full access?`,
-    body: `${name} will be able to add, change and delete anything you can in Crewtavo: clients, jobs and the schedule, prices, quotes, invoices and payments, people and roles, time and pay, marketing and promo codes, and the business's setup. It still can't change anyone's sign-in or password, connected apps and keys, or its own access, and it can't refund or delete payments. It sends quotes and invoices only to the client and their contacts on file, and invites only crew leads and field crew. Everything it does shows in Recent assistant activity, and you can switch it back to Read only any time.`,
+    body: `${name} will be able to add, change and delete anything you can in Field-27: clients, jobs and the schedule, prices, quotes, invoices and payments, people and roles, time and pay, marketing and promo codes, and the business's setup. It still can't change anyone's sign-in or password, connected apps and keys, or its own access, and it can't refund or delete payments. It sends quotes and invoices only to the client and their contacts on file, and invites only crew leads and field crew. Everything it does shows in Recent assistant activity, and you can switch it back to Read only any time.`,
     confirmLabel: "Give full access",
   }),
   full_no_money: (name) => ({
     title: `Give ${name} full access, without money?`,
-    body: `${name} will be able to add, change and delete anything you can in Crewtavo except money: clients, jobs and the schedule, people and roles (it invites only crew leads and field crew), time, marketing, and the business's setup. It can't change what clients pay (the price list, job prices and billing, extra work, tax, payment terms, the minimum charge, late fees and tips), quotes, invoices, payments, pay, promo codes or parts orders, anyone's sign-in or password, connected apps and keys, or its own access. Everything it does shows in Recent assistant activity, and you can switch it back to Read only any time.`,
+    body: `${name} will be able to add, change and delete anything you can in Field-27 except money: clients, jobs and the schedule, people and roles (it invites only crew leads and field crew), time, marketing, and the business's setup. It can't change what clients pay (the price list, job prices and billing, extra work, tax, payment terms, the minimum charge, late fees and tips), quotes, invoices, payments, pay, promo codes or parts orders, anyone's sign-in or password, connected apps and keys, or its own access. Everything it does shows in Recent assistant activity, and you can switch it back to Read only any time.`,
     confirmLabel: "Give full access",
   }),
 };

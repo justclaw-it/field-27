@@ -1,7 +1,7 @@
 /**
  * The business's own letterhead, for an estimate template (Settings → Document style). The first
  * page of a PDF of its stationery, or a picture of it, is drawn on white, and the paper of a photo
- * or scan is made white too (whitenPaper), so it doesn't print as a gray box; Crewtavo suggests where
+ * or scan is made white too (whitenPaper), so it doesn't print as a gray box; Field-27 suggests where
  * the printed top ends and the printed bottom starts; the person moves those lines if they like;
  * and the two bands are cut into PNGs and uploaded (PUT /api/templates/letterhead, which keeps each
  * for good). Each band is the page's whole width, from its very top or down to its very bottom
@@ -33,7 +33,7 @@ export interface LetterheadPage {
   canvas: HTMLCanvasElement;
   /** Its pixels per inch. */
   dpi: number;
-  /** Where Crewtavo suggests the header ends and the footer starts. */
+  /** Where Field-27 suggests the header ends and the footer starts. */
   bands: LetterheadBands;
   /** A photo that still isn't a clean page with its paper made white (roughPage): a PDF or a scan would print better. */
   rough: boolean;
@@ -243,7 +243,7 @@ export function suggestBands(ink: ArrayLike<number>, width: number, dpi: number)
   };
 }
 
-/** The first page of a PDF, or a picture, drawn on white with its paper made white and the bands Crewtavo suggests. Null when it can't be opened. */
+/** The first page of a PDF, or a picture, drawn on white with its paper made white and the bands Field-27 suggests. Null when it can't be opened. */
 export async function readLetterhead(file: File): Promise<LetterheadPage | null> {
   try {
     const canvas = document.createElement("canvas");

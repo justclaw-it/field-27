@@ -154,7 +154,7 @@ const lastTen = (number: string) => number.replace(/\D/g, "").slice(-10);
  * the client. Those are matched by the number's last 10 digits (recipients.ts phoneMatchKey, the
  * API's phoneKey), which a UK number keeps when "07700 900123" becomes +447700900123. Where the
  * country code changes them, an Irish "087 123 4567" becoming +353871234567, the number goes as
- * typed, as it always did, rather than reach someone whose "stop" Crewtavo couldn't match to them.
+ * typed, as it always did, rather than reach someone whose "stop" Field-27 couldn't match to them.
  */
 export function textedNumber(input: string, country: string | null | undefined): string {
   const done = internationalPhone(input, country);
@@ -163,7 +163,7 @@ export function textedNumber(input: string, country: string | null | undefined):
 
 /**
  * A mobile number as people in `country` write it, for a phone box's example: "07700 900123" in
- * the UK. Null in the US and Canada, and where Crewtavo doesn't know how the country's numbers are
+ * the UK. Null in the US and Canada, and where Field-27 doesn't know how the country's numbers are
  * written: the box keeps its own US example there, "(555) 555-0123".
  */
 export const phoneExample = (country: string | null | undefined): string | null => DIALING[(country ?? "").trim().toUpperCase()]?.example ?? null;

@@ -1,7 +1,7 @@
 /**
  * Telling people how to stop texts. Twilio's messaging policy: "The initial message that you send
  * to a recipient needs to include the following language: 'Reply STOP to unsubscribe,' or the
- * equivalent using another standard opt-out keyword". So the first text Crewtavo writes to a number
+ * equivalent using another standard opt-out keyword". So the first text Field-27 writes to a number
  * for a company ends with "Reply STOP to opt out." (core addStopLine), and so does every
  * promotional one (a text a business added to Re-engage past clients or Win back lost quotes).
  *
@@ -39,7 +39,7 @@ export async function noteTold(admin: Db, companyId: string, to: string): Promis
 }
 
 /**
- * Sends a text Crewtavo wrote to `to` through `send`, with the line that says how to stop when
+ * Sends a text Field-27 wrote to `to` through `send`, with the line that says how to stop when
  * it's the first the number gets from the company, or always for a promotional one. Returns how
  * the send went.
  */

@@ -60,7 +60,7 @@ describe("files storage", () => {
     expect(html).not.toContain("Move files to a bucket");
   });
 
-  it("lists a step to do in Railway, with the variables to paste, and Carry on when Crewtavo can't see it done", () => {
+  it("lists a step to do in Railway, with the variables to paste, and Carry on when Field-27 can't see it done", () => {
     const watching = page({
       ...ON_VOLUME,
       move: { ...MOVE, step: "switching", byHand: { title: "Switch storage to the bucket in Railway", steps: ["Open the storage service in Railway."], lines: ["STORAGE_BACKEND=s3", "STORAGE_S3_BUCKET=${{files.BUCKET}}"], link: "https://railway.com/x", watching: true } },
@@ -77,7 +77,7 @@ describe("files storage", () => {
   });
 
   it("says when a move stopped, and why", () => {
-    const html = page({ ...ON_VOLUME, move: { ...MOVE, step: "failed", error: "1 file didn't copy to the bucket, so Crewtavo didn't switch over.", problems: ["plans/0b1c.pdf: the bucket answered 500"] } });
+    const html = page({ ...ON_VOLUME, move: { ...MOVE, step: "failed", error: "1 file didn't copy to the bucket, so Field-27 didn't switch over.", problems: ["plans/0b1c.pdf: the bucket answered 500"] } });
     expect(html).toContain("Files didn&#x27;t move to the bucket");
     expect(html).toContain("plans/0b1c.pdf: the bucket answered 500");
     expect(html).toContain("Try again");

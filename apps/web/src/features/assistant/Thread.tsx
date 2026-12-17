@@ -1,5 +1,5 @@
 /**
- * A chat's messages: the person's in a soft bubble on the right, Crewtavo's answers with its mark
+ * A chat's messages: the person's in a soft bubble on the right, Field-27's answers with its mark
  * on the left and no bubble. An answer shows what it looked at (folded), its words, the changes it
  * wants an OK for, and, under the last one, asking again and the tries it has had (2 / 2).
  */
@@ -22,7 +22,7 @@ export interface ThreadActions {
   show: (answer: ChatMessage) => void;
 }
 
-/** A link to a screen in Crewtavo opens it here, without reloading the app; ⌘-click still opens a tab. */
+/** A link to a screen in Field-27 opens it here, without reloading the app; ⌘-click still opens a tab. */
 function useAppLinks() {
   const navigate = useNavigate();
   return (e: MouseEvent) => {
@@ -250,7 +250,7 @@ function Approval({ changes, busy, onDecide }: { changes: ChatChange[]; busy: bo
           )}
           <div className={styles.changeBody}>
             <div className={styles.changeTitle}>{change.label}</div>
-            {/* Its own words for the change, shown as its words: what will happen is the title and the lines under it, which Crewtavo wrote. */}
+            {/* Its own words for the change, shown as its words: what will happen is the title and the lines under it, which Field-27 wrote. */}
             {change.summary && <div className={styles.changeSummary}>“{change.summary}”</div>}
             {change.details.length > 0 && (
               <dl className={styles.lines}>
@@ -288,7 +288,7 @@ function Long({ text }: { text: string }) {
 }
 
 function Settled({ change }: { change: ChatChange }) {
-  // What it was (Crewtavo's name for it), then its own words for it.
+  // What it was (Field-27's name for it), then its own words for it.
   const what = change.summary ? `${change.label}: “${change.summary}”` : change.label;
   if (change.state === "done")
     return (

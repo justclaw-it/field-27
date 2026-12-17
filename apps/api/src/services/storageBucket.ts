@@ -1,5 +1,5 @@
 /**
- * Settings → Hosting → Files storage: moving this Crewtavo's photos and files from the storage
+ * Settings → Hosting → Files storage: moving this Field-27's photos and files from the storage
  * service's Railway volume into a Railway bucket with one press, and back again.
  *
  * A bucket costs a tenth of a volume per GB and never fills up, but Railway's Limited Trial has no
@@ -19,7 +19,7 @@
  * Every step is saved (the integrations row "railway_storage"), so the page shows how far along it
  * is and a restart carries on from there. The volume is never changed: it keeps every file from
  * before the move, so moving back is the switch the other way plus copying back what was added
- * since. Anything Railway doesn't let Crewtavo do becomes steps to do in Railway (StorageByHand).
+ * since. Anything Railway doesn't let Field-27 do becomes steps to do in Railway (StorageByHand).
  *
  * Where Storage keeps each file (supabase/storage v1.82.1, the version the template runs):
  *  - storage.objects has a row per file: bucket_id, name, version, and metadata, which is what the
@@ -38,20 +38,20 @@
  *    the same key, with ContentType, CacheControl and ContentEncoding as the object's own headers
  *    (the same defaults on read). A single PUT's ETag is the MD5 too.
  * So a file PUT at that key with Content-Type = metadata.mimetype, Cache-Control =
- * metadata.cacheControl (and Content-Encoding, which Crewtavo never uses, so such a file is left
+ * metadata.cacheControl (and Content-Encoding, which Field-27 never uses, so such a file is left
  * for a person rather than copied) reads back through Storage exactly as it did, and its row,
  * version and owner don't change. Storage picks one backend as it starts
  * (src/storage/backend/index.ts), so there's no per-file fallback; and the file backend's folder is
  * STORAGE_S3_BUCKET when that's set, so moving back sets it to the volume's folder again.
  *
  * Moving back writes files through Storage (nothing else reaches the volume), so each file copied
- * back gets a new version; its name, owner and contents stay. Crewtavo never writes over a stored
+ * back gets a new version; its name, owner and contents stay. Field-27 never writes over a stored
  * file (every upload has a new name and x-upsert false), so that can't overwrite a newer upload;
  * it still checks the row is there at the same version right before writing. Deleting carries on
  * meanwhile, and Storage's write makes a new row when it finds none (it has no "only replace"), so
  * a file deleted while its copy streamed would come back: the row is checked again after the write
  * (Storage keeps a row's id when it writes over it, so a new id is the copy's own row) and such a
- * copy is taken out again, or kept on the move's record (strays) until Storage lets Crewtavo.
+ * copy is taken out again, or kept on the move's record (strays) until Storage lets Field-27.
  *
  * Moving back finishes only once storage's settings in Railway say the volume too: a move whose
  * undo couldn't reach Railway can leave them saying the bucket while storage still reads the volume,
@@ -96,7 +96,7 @@ import { forgetStorageFacts, keepStorageDefault, onRailway } from "./storageUsag
 
 /** The integrations row a move's progress is kept on (one per company; never shown on the Apps page). */
 const PROVIDER = "railway_storage";
-/** Storage's bucket for Crewtavo's files, where the markers go. */
+/** Storage's bucket for Field-27's files, where the markers go. */
 const FILES = "files";
 /** The two files that tell which place Storage reads from. Never copied either way. */
 const MARKERS = "crewtavo-storage-check/";
@@ -110,9 +110,9 @@ const PAGE = 1000;
 /** A move saves at least this often, so a move that stops saving is known to have died with its server. */
 const HEARTBEAT_MS = 20_000;
 const STALE_MS = 2 * 60_000;
-/** How long uploads may wait while Crewtavo restarts storage itself. */
+/** How long uploads may wait while Field-27 restarts storage itself. */
 const PAUSE_MS = 5 * 60_000;
-/** How long to wait for storage to come back reading from the new place: after Crewtavo restarts it, and after asking the owner to. */
+/** How long to wait for storage to come back reading from the new place: after Field-27 restarts it, and after asking the owner to. */
 const SWITCH_WAIT_MS = 15 * 60_000;
 const HAND_WAIT_MS = 3 * 60 * 60_000;
 /** Railway's reads for the page are kept this long; the move's own progress is always read fresh. */
@@ -136,7 +136,7 @@ let pausedUntil = 0;
  * True while a move restarts storage to read from the other place (a few minutes at most): the
  * gateway answers uploads, copies and moves with STORAGE_PAUSED meanwhile (lib/gateway.ts,
  * storesFile), so none land in the place being left. Opening files, signing links, listing and
- * deleting carry on. Crewtavo's own copying talks to Storage directly and isn't held up.
+ * deleting carry on. Field-27's own copying talks to Storage directly and isn't held up.
  */
 export const storageWritesPaused = (now = Date.now()) => pausedUntil > now;
 export const STORAGE_PAUSED = "Files are moving to new storage. Try again in a minute.";
@@ -158,7 +158,7 @@ interface Instance {
 function instanceOf(env: Env): Instance | string {
   const vars = env as InstanceEnv;
   const stack = stackServices(vars as unknown as Record<string, string | undefined>);
-  if (!stack) return "Moving files needs Crewtavo's own storage service, and this Crewtavo uses another one.";
+  if (!stack) return "Moving files needs Field-27's own storage service, and this Field-27 uses another one.";
   const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY ?? (vars.JWT_SECRET ? apiKey(vars.JWT_SECRET, "service_role") : undefined);
   const dbUrl = vars.SUPABASE_DB_URL || vars.DATABASE_URL;
   if (!dbUrl || !serviceKey) return "Moving files needs the database's address (SUPABASE_DB_URL), which the Railway template sets on the crewtavo service. Put it back there, then try again.";
@@ -176,7 +176,7 @@ interface Layout {
   folder: string | null;
   /** The S3 bucket storage is set to (STORAGE_S3_BUCKET), on the bucket. */
   s3Bucket: string | null;
-  /** Storage serving several projects keeps files differently; Crewtavo's never does. */
+  /** Storage serving several projects keeps files differently; Field-27's never does. */
   shared: boolean;
 }
 
@@ -298,7 +298,7 @@ class BucketStore {
 
 // ---------------------------------------------------------------------------------------------
 // Storage itself, at its private address with the service key (not through the gateway, so the
-// pause during a switch doesn't hold Crewtavo's own copying up)
+// pause during a switch doesn't hold Field-27's own copying up)
 // ---------------------------------------------------------------------------------------------
 
 class StorageApi {
@@ -374,7 +374,7 @@ function database(url: string) {
 
 const isMarker = (o: Pick<StoredObject, "bucket" | "name">) => o.bucket === FILES && o.name.startsWith(MARKERS);
 
-/** The current file at each name (not a versioned bucket's older versions or delete markers, which Crewtavo never makes), changed since `since` when given, in pages. */
+/** The current file at each name (not a versioned bucket's older versions or delete markers, which Field-27 never makes), changed since `since` when given, in pages. */
 async function* storedObjects(sql: postgres.Sql, since: string | null): AsyncGenerator<StoredObject[]> {
   let after = "00000000-0000-0000-0000-000000000000";
   for (;;) {
@@ -422,15 +422,15 @@ interface MoveRecord extends StorageMove {
   folder: string | null;
   /** From when (database time) files may be only in the bucket: moving back copies what changed since. */
   since: string | null;
-  /** The storage variables Crewtavo changed, as they were, to put back if the switch doesn't take. */
+  /** The storage variables Field-27 changed, as they were, to put back if the switch doesn't take. */
   undo: Record<string, string> | null;
   /** Keys whose file was already missing where it was copied from (so they aren't counted as left behind). */
   skipped: string[];
-  /** Copies moving back wrote after their file was deleted, which Storage didn't let Crewtavo take out yet: tried again on the next run. */
+  /** Copies moving back wrote after their file was deleted, which Storage didn't let Field-27 take out yet: tried again on the next run. */
   strays?: Stray[];
 }
 
-/** A row Storage made for a copy written after its file was deleted (Crewtavo never reuses a name, so it's the copy's own). */
+/** A row Storage made for a copy written after its file was deleted (Field-27 never reuses a name, so it's the copy's own). */
 interface Stray {
   bucket: string;
   name: string;
@@ -483,16 +483,16 @@ const parked = (r: MoveRecord) => r.step === "by_hand";
 
 /** A plain sentence for the page: the move stops with it. */
 class Stop extends Error {}
-/** Crewtavo has no Railway access any more (removed, or Login with Railway lapsed). */
+/** Field-27 has no Railway access any more (removed, or Login with Railway lapsed). */
 class NoAccess extends Stop {}
-const NO_ACCESS = "Crewtavo lost its Railway connection. Connect Railway again in Settings → Hosting, then try again.";
+const NO_ACCESS = "Field-27 lost its Railway connection. Connect Railway again in Settings → Hosting, then try again.";
 /** The move waits for the owner (by hand): saved, and nothing more to do now. */
 class Parked extends Error {}
 /** Another server took the move over. */
 class LostLease extends Error {}
 /** Storage didn't come back reading from the new place in time. */
 class TimedOut extends Error {}
-/** A copy written after its file was deleted that Storage didn't let Crewtavo take out; the message says so, for the page. */
+/** A copy written after its file was deleted that Storage didn't let Field-27 take out; the message says so, for the page. */
 class Unremoved extends Error {}
 
 const refused = (error: unknown) => error instanceof RailwayError && error.denied;
@@ -553,10 +553,10 @@ class Move {
     beat.unref?.();
     try {
       const storageId = await this.railway((access) => serviceIdByName(this.env, access, "storage"));
-      if (!storageId) throw new Stop("Crewtavo can't find the storage service in this Railway project, so files have to be moved by hand.");
+      if (!storageId) throw new Stop("Field-27 can't find the storage service in this Railway project, so files have to be moved by hand.");
       this.storageId = storageId;
       this.layout = layoutOf(await this.railway((access) => serviceVariables(this.env, access, storageId)));
-      if (this.layout.shared) throw new Stop("This storage service serves several projects, so Crewtavo can't move its files.");
+      if (this.layout.shared) throw new Stop("This storage service serves several projects, so Field-27 can't move its files.");
       this.sql = database(this.instance.dbUrl);
       // Copies a move back couldn't take out last time go first.
       for (const stray of [...this.strays.values()]) await this.takeOutStray(stray);
@@ -590,7 +590,7 @@ class Move {
         if (!reads) {
           const back = await this.undo();
           throw new Stop(
-            `Storage didn't answer for 15 minutes, so Crewtavo didn't switch over${back ? "" : "; put storage's settings back in Railway (see below)"}. Try again once storage is running.`,
+            `Storage didn't answer for 15 minutes, so Field-27 didn't switch over${back ? "" : "; put storage's settings back in Railway (see below)"}. Try again once storage is running.`,
           );
         }
         if (reads === "volume") {
@@ -602,7 +602,7 @@ class Move {
       return this.checkBucket();
     }
     if (this.layout.backend === "bucket") throw new Stop("Files are already in a bucket.");
-    if (!this.layout.folder) throw new Stop("Crewtavo can't tell which folder on the volume storage keeps files in (GLOBAL_S3_BUCKET isn't set on it), so files have to be moved by hand.");
+    if (!this.layout.folder) throw new Stop("Field-27 can't tell which folder on the volume storage keeps files in (GLOBAL_S3_BUCKET isn't set on it), so files have to be moved by hand.");
     await this.update({ step: "bucket", folder: this.layout.folder });
     const bucket = await findOrMakeBucket(this.env, (call) => this.railway(call), this.storageId, r.bucket, CARRY_ON);
     if (!("id" in bucket)) return this.park(bucket);
@@ -617,11 +617,11 @@ class Move {
 
   /** The bucket's S3 keys: a new bucket can take a minute before Railway has them. */
   private async bucketStore(bucket: RailwayBucket | null): Promise<BucketStore> {
-    if (!bucket) throw new Stop("Crewtavo lost track of which bucket it was moving files to. Try again.");
+    if (!bucket) throw new Stop("Field-27 lost track of which bucket it was moving files to. Try again.");
     for (let attempt = 1; ; attempt++) {
       const credentials = await this.railway((access) => bucketCredentials(this.env, access, bucket.id)).catch((error) => {
         if (refused(error)) {
-          throw new Stop("Railway didn't let Crewtavo read the bucket's keys, which it needs to copy files into it. Log in with Railway again as someone who can change this project (Remove access, then Log in with Railway), then try again.");
+          throw new Stop("Railway didn't let Field-27 read the bucket's keys, which it needs to copy files into it. Log in with Railway again as someone who can change this project (Remove access, then Log in with Railway), then try again.");
         }
         throw error;
       });
@@ -722,7 +722,7 @@ class Move {
     const encoding = res.headers.get("content-encoding");
     if (o.contentEncoding || (encoding && encoding !== "identity")) {
       await drain(res);
-      return { ok: false, kind: "failed", why: "it's stored compressed, which Crewtavo doesn't copy" };
+      return { ok: false, kind: "failed", why: "it's stored compressed, which Field-27 doesn't copy" };
     }
     if (!Number.isSafeInteger(length) || length < 0) {
       await drain(res);
@@ -757,7 +757,7 @@ class Move {
     }
     if (short.length) {
       await this.progress({ problems: short.slice(0, 5) }, true);
-      throw new Stop(`${plural(short.length, "file")} didn't copy to the bucket, so Crewtavo didn't switch over. Your files are all still on the volume, working as before. Try again in a few minutes.`);
+      throw new Stop(`${plural(short.length, "file")} didn't copy to the bucket, so Field-27 didn't switch over. Your files are all still on the volume, working as before. Try again in a few minutes.`);
     }
   }
 
@@ -802,7 +802,7 @@ class Move {
       if (this.layout.backend === "volume") throw new Stop("Files are already on the volume.");
       if (!(await this.railway((access) => hasVolume(this.env, access, this.storageId)))) throw new Stop(NO_VOLUME);
       const folder = r.folder ?? this.layout.folder;
-      if (!folder) throw new Stop("Crewtavo can't tell which folder on the volume storage kept files in, so this has to be done by hand.");
+      if (!folder) throw new Stop("Field-27 can't tell which folder on the volume storage kept files in, so this has to be done by hand.");
       const bucket = r.bucket ?? (await this.bucketInUse());
       await this.update({ step: "preparing", folder, bucket });
       this.store = await this.bucketStore(bucket);
@@ -823,7 +823,7 @@ class Move {
       const credentials = await this.railway((access) => bucketCredentials(this.env, access, bucket.id)).catch((error) => (error instanceof NoAccess ? Promise.reject(error) : null));
       if (credentials && credentials.bucketName === this.layout.s3Bucket) return bucket;
     }
-    throw new Stop("Crewtavo can't find the bucket storage uses in this Railway project, so this has to be done by hand.");
+    throw new Stop("Field-27 can't find the bucket storage uses in this Railway project, so this has to be done by hand.");
   }
 
   /** Copies back what the volume doesn't have: files added or changed since the move to the bucket, or every file when that isn't known. */
@@ -889,7 +889,7 @@ class Move {
     const encoding = res.headers.get("content-encoding");
     if (o.contentEncoding || (encoding && encoding !== "identity") || !Number.isSafeInteger(length)) {
       await drain(res);
-      return { ok: false, kind: "failed", why: "it's stored in a way Crewtavo doesn't copy" };
+      return { ok: false, kind: "failed", why: "it's stored in a way Field-27 doesn't copy" };
     }
     // Still the same file (not deleted or changed while this ran)?
     const before = await this.current(o);
@@ -915,14 +915,14 @@ class Move {
   /**
    * The row at `o`'s name now, or null when the file was deleted. A row with another id is a copy
    * written after the delete (Storage keeps a row's id when a write replaces its file, and makes a
-   * new row when it finds none; Crewtavo never reuses a name), which is taken out again, so a
+   * new row when it finds none; Field-27 never reuses a name), which is taken out again, so a
    * deleted file never comes back.
    */
   private async current(o: StoredObject): Promise<{ id: string; version: string | null } | null> {
     const row = await this.rowAt(o.bucket, o.name);
     if (!row || row.id === o.id) return row;
     const stray = { bucket: o.bucket, name: o.name, id: row.id };
-    if (!(await this.takeOut(stray))) throw new Unremoved("it was deleted while it copied back, and Storage didn't let Crewtavo take the copy out yet");
+    if (!(await this.takeOut(stray))) throw new Unremoved("it was deleted while it copied back, and Storage didn't let Field-27 take the copy out yet");
     return null;
   }
 
@@ -954,7 +954,7 @@ class Move {
       this.problems.delete(problem);
       return;
     }
-    this.problems.set(problem, `${shortName(stray)}: it was deleted while it copied back, and Storage didn't let Crewtavo take the copy out yet`);
+    this.problems.set(problem, `${shortName(stray)}: it was deleted while it copied back, and Storage didn't let Field-27 take the copy out yet`);
   }
 
   private async checkVolume() {
@@ -965,7 +965,7 @@ class Move {
     if (this.strays.size) {
       const one = this.strays.size === 1;
       throw new Stop(
-        `Storage is back on the volume, but ${plural(this.strays.size, "file")} deleted while files moved back ${one ? "is" : "are"} still there: Storage didn't let Crewtavo take ${one ? "it" : "them"} out. Press Finish moving back to try again.`,
+        `Storage is back on the volume, but ${plural(this.strays.size, "file")} deleted while files moved back ${one ? "is" : "are"} still there: Storage didn't let Field-27 take ${one ? "it" : "them"} out. Press Finish moving back to try again.`,
       );
     }
     // Never done while storage's settings would take it back to the bucket at its next restart.
@@ -1037,7 +1037,7 @@ class Move {
     await this.update({ undo: r.undo ?? undo });
     if (target === "bucket" && !(await this.bucketSettingsTaken())) {
       await this.undo();
-      throw new Stop("Railway didn't give storage the bucket's settings, so Crewtavo didn't switch over. Your files are all still on the volume. Try again in a few minutes.");
+      throw new Stop("Railway didn't give storage the bucket's settings, so Field-27 didn't switch over. Your files are all still on the volume. Try again in a few minutes.");
     }
     try {
       await this.railway((access) => redeploy(this.env, access, this.storageId));
@@ -1049,7 +1049,7 @@ class Move {
         steps: [
           "Open the storage service in Railway.",
           "Press Deploy (or open Deployments and Redeploy the latest one). Storage is back in about a minute.",
-          "Crewtavo notices when it is, and carries on by itself.",
+          "Field-27 notices when it is, and carries on by itself.",
         ],
         link: railwayPage(this.env, { id: this.storageId, tab: "deployments" }),
         watching: true,
@@ -1061,7 +1061,7 @@ class Move {
       if (!(error instanceof TimedOut)) throw error;
       const back = await this.undo();
       throw new Stop(
-        `Storage didn't start reading from the ${target === "bucket" ? "bucket" : "volume"} within 15 minutes, so ${back ? "Crewtavo put its settings back" : "put storage's settings back in Railway (see below)"}. ${
+        `Storage didn't start reading from the ${target === "bucket" ? "bucket" : "volume"} within 15 minutes, so ${back ? "Field-27 put its settings back" : "put storage's settings back in Railway (see below)"}. ${
           target === "bucket" ? "Your files are all still on the volume." : "Your files are all still in the bucket."
         } Try again later.`,
       );
@@ -1121,7 +1121,7 @@ class Move {
   /**
    * Makes storage's settings in Railway say `target`, where it reads from already, without restarting
    * it: otherwise its next restart (Raise upload limit, say, or Railway's own) takes it back to the
-   * other place, which doesn't have what was added since. When Crewtavo can't, the owner gets the
+   * other place, which doesn't have what was added since. When Field-27 can't, the owner gets the
    * lines, and the move stops until they're right (moving back doesn't finish before).
    */
   private async settle(target: StorageBackend) {
@@ -1164,7 +1164,7 @@ class Move {
       },
     });
     throw new Stop(
-      `Storage reads files from ${place} now, but ${seen ? `its settings in Railway still say ${other}, and Crewtavo couldn't change them` : "Crewtavo couldn't check its settings in Railway"}. Make sure they say ${place}, as below: until they do, storage would go back to ${other} the next time it restarts.`,
+      `Storage reads files from ${place} now, but ${seen ? `its settings in Railway still say ${other}, and Field-27 couldn't change them` : "Field-27 couldn't check its settings in Railway"}. Make sure they say ${place}, as below: until they do, storage would go back to ${other} the next time it restarts.`,
     );
   }
 
@@ -1177,7 +1177,7 @@ class Move {
       if (!(error instanceof TimedOut)) throw error;
       const back = this.record.undo ? await this.undo() : true;
       throw new Stop(
-        `Crewtavo stopped waiting for the change in Railway after 3 hours${back ? "" : "; put storage's variables back as they were"}. If you've made it since, press ${target === "bucket" ? "Move files" : "Move back"} again to carry on.`,
+        `Field-27 stopped waiting for the change in Railway after 3 hours${back ? "" : "; put storage's variables back as they were"}. If you've made it since, press ${target === "bucket" ? "Move files" : "Move back"} again to carry on.`,
       );
     }
     return this.switched();
@@ -1190,13 +1190,13 @@ class Move {
             "Open the storage service in Railway, then Variables, then Raw Editor.",
             "Add the lines below (they point storage at the bucket), and press Update Variables.",
             "Press Deploy. Storage restarts, which takes about a minute.",
-            "Crewtavo notices the switch, copies anything added meanwhile and checks the files. You can leave this page.",
+            "Field-27 notices the switch, copies anything added meanwhile and checks the files. You can leave this page.",
           ]
         : [
             "Open the storage service in Railway, then Variables.",
             `Change STORAGE_BACKEND to file, and STORAGE_S3_BUCKET to ${this.record.folder} (the volume's folder, where storage looks for files).`,
             "Press Deploy. Storage restarts, which takes about a minute.",
-            "Crewtavo notices the switch and copies back the files added since the move. You can leave this page.",
+            "Field-27 notices the switch and copies back the files added since the move. You can leave this page.",
           ];
     return { title: target === "bucket" ? "Switch storage to the bucket in Railway" : "Switch storage back to the volume in Railway", steps, lines: Object.entries(variables).map(([k, v]) => `${k}=${v}`), link: railwayPage(this.env, { id: this.storageId, tab: "variables" }), watching: true };
   }
@@ -1217,7 +1217,7 @@ class Move {
 
   /**
    * Puts storage's variables back as they were before this move changed them, and restarts it.
-   * False when that didn't happen (Railway refused, or Crewtavo lost its access to Railway): the
+   * False when that didn't happen (Railway refused, or Field-27 lost its access to Railway): the
    * owner gets the lines to put back by hand, since storage would otherwise switch at its next
    * restart without the last copies.
    */
@@ -1316,17 +1316,17 @@ class Move {
         );
       }
     }
-    const text = `Crewtavo tells where files are kept by this file (on the ${on}). Leave it here.\n`;
+    const text = `Field-27 tells where files are kept by this file (on the ${on}). Leave it here.\n`;
     const res = await this.storage.write(FILES, name, text, { length: new TextEncoder().encode(text).length, type: "text/plain", cache: "no-cache", replace: there });
     const status = res.status;
     await drain(res);
-    if (!res.ok) throw new Stop(`Storage didn't take Crewtavo's check file (${status}), so it can't tell when storage has switched over. Try again in a few minutes.`);
+    if (!res.ok) throw new Stop(`Storage didn't take Field-27's check file (${status}), so it can't tell when storage has switched over. Try again in a few minutes.`);
   }
 
   // --- helpers -----------------------------------------------------------------------------------
 
   /**
-   * A call to Railway with Crewtavo's access as it is now, not as it was when the move began: Login
+   * A call to Railway with Field-27's access as it is now, not as it was when the move began: Login
    * with Railway's token lasts an hour and copying can take longer, so it's read again for every
    * call (railwayAccess refreshes it as it's about to run out). Refused with a token that something
    * else has replaced meanwhile (the daily task refreshing it, say), the call goes once more with the
@@ -1503,7 +1503,7 @@ type RailwayCall = <T>(call: (access: RailwayAccess) => Promise<T>) => Promise<T
 /**
  * The bucket a last move used (moving again after moving back), else one named FILES_BUCKET (made
  * by hand, say), else a new one put in this environment near storage; or the steps to do in
- * Railway when it doesn't let Crewtavo make or deploy it, ending with `then`.
+ * Railway when it doesn't let Field-27 make or deploy it, ending with `then`.
  */
 async function findOrMakeBucket(env: Env, railway: RailwayCall, storageId: string, known: RailwayBucket | null, then: string): Promise<RailwayBucket | StorageByHand> {
   const buckets = await railway((access) => projectBuckets(env, access)).catch((error) => (refused(error) ? null : Promise.reject(error)));
@@ -1603,9 +1603,9 @@ async function railwayView(env: Env, access: RailwayAccess, companyId: string, k
     volume: volume ? { usedGb: Math.round(volume.usedMb / 10) / 100, sizeGb: Math.round(volume.sizeMb / 10) / 100 } : null,
     unavailable:
       storageId === null
-        ? "Crewtavo can't find the storage service in this Railway project, so files have to be moved by hand."
+        ? "Field-27 can't find the storage service in this Railway project, so files have to be moved by hand."
         : layout?.shared
-          ? "This storage service serves several projects, so Crewtavo can't move its files."
+          ? "This storage service serves several projects, so Field-27 can't move its files."
           : null,
   };
   views.set(companyId, { at: Date.now(), view });
@@ -1643,7 +1643,7 @@ export async function startStorageMove(env: Env, admin: Db, companyId: string, d
   const instance = instanceOf(env);
   if (typeof instance === "string") throw new HttpError(400, instance);
   const access = await railwayAccess(env, admin, companyId);
-  if (!access) throw new HttpError(400, "Connect Crewtavo to Railway first, in Settings → Hosting. Then try again.");
+  if (!access) throw new HttpError(400, "Connect Field-27 to Railway first, in Settings → Hosting. Then try again.");
   const previous = await readRecord(admin, companyId);
   const going = previous && storageMoving(previous) ? previous : null;
   if (going && (running.has(companyId) || (!parked(going) && !stale(going)))) throw new HttpError(409, "Files are already moving. Settings → Hosting shows how far along it is.");
@@ -1664,7 +1664,7 @@ export async function startStorageMove(env: Env, admin: Db, companyId: string, d
   let layout: Layout | null = null;
   if (!going) {
     const storageId = await serviceIdByName(env, access, "storage").catch(rethrowPlain);
-    if (!storageId) throw new HttpError(400, "Crewtavo can't find the storage service in this Railway project, so files have to be moved by hand.");
+    if (!storageId) throw new HttpError(400, "Field-27 can't find the storage service in this Railway project, so files have to be moved by hand.");
     layout = layoutOf(await serviceVariables(env, access, storageId).catch(rethrowPlain));
     if (direction === "to_bucket" && layout.backend === "bucket") throw new HttpError(409, "Files are already in a bucket.");
     if (direction === "to_volume" && layout.backend === "volume") throw new HttpError(409, "Files are already on the volume.");
@@ -1713,20 +1713,20 @@ export async function startStorageMove(env: Env, admin: Db, companyId: string, d
  * Installing Drive (routes/drive.ts) on Railway: Drive's files go in a bucket, never the volume,
  * which stops every upload once it's full. So this makes the bucket with the company's Railway
  * connection and starts moving files into it, as Settings → Hosting does; when it can't, it throws
- * what to do instead, and Drive isn't installed. Off Railway, or with storage that isn't Crewtavo's
+ * what to do instead, and Drive isn't installed. Off Railway, or with storage that isn't Field-27's
  * own (no JWT_SECRET), there's no volume to leave.
  */
 export async function bucketForDrive(env: Env, admin: Db, companyId: string): Promise<void> {
   if (!onRailway(env) || !stackServices(env as unknown as Record<string, string | undefined>)) return;
   const access = await railwayAccess(env, admin, companyId);
-  if (!access) throw new HttpError(400, "Drive keeps photos and files in a Railway bucket, which Crewtavo makes with your Railway account. Connect Railway in Settings → Hosting, then press Install again.");
+  if (!access) throw new HttpError(400, "Drive keeps photos and files in a Railway bucket, which Field-27 makes with your Railway account. Connect Railway in Settings → Hosting, then press Install again.");
   const record = await readRecord(admin, companyId);
   if (record && storageMoving(record) && !parked(record)) {
     if (record.direction === "to_bucket") return;
     throw new HttpError(409, "Files are moving back to the volume. Once that's finished (Settings → Hosting shows how far along it is), press Install again.");
   }
   const storageId = await serviceIdByName(env, access, "storage").catch(rethrowPlain);
-  if (!storageId) throw new HttpError(400, "Crewtavo can't find the storage service in this Railway project, so it can't make Drive's bucket. It's named storage in the template: put the name back in Railway, then press Install again.");
+  if (!storageId) throw new HttpError(400, "Field-27 can't find the storage service in this Railway project, so it can't make Drive's bucket. It's named storage in the template: put the name back in Railway, then press Install again.");
   if (layoutOf(await serviceVariables(env, access, storageId).catch(rethrowPlain)).backend === "bucket") return;
   const instance = instanceOf(env);
   if (typeof instance === "string") throw new HttpError(400, instance);

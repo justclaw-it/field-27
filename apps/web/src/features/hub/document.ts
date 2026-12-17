@@ -45,7 +45,7 @@ function browserStorage(): Storage | null {
 }
 
 /**
- * Who is signed in to Crewtavo in this browser (their user id, where Supabase keeps the sign-in), or
+ * Who is signed in to Field-27 in this browser (their user id, where Supabase keeps the sign-in), or
  * null in a client's. The Hub sends it with what it asks for (X-Team-Member), so someone in the
  * office opening a client's link to look at it isn't taken for the client: "Opened 2h ago" and the
  * rules that follow an open are about the client (the server's opened, routes/public.ts).

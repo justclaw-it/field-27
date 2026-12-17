@@ -271,14 +271,14 @@ export function subSettings(settings: unknown): SubSettings {
 // ---------------------------------------------------------------------------------------------
 
 /**
- * The address every sign-in Crewtavo makes for a sub is on (signing in needs an email): one on the
- * .invalid domain, which Crewtavo never sends to (isPlaceholderEmail). The sub's real email stays on
+ * The address every sign-in Field-27 makes for a sub is on (signing in needs an email): one on the
+ * .invalid domain, which Field-27 never sends to (isPlaceholderEmail). The sub's real email stays on
  * the office's record, where codes, links and notices go (apps/api/src/services/subAccess.ts).
  */
 export const subLoginEmail = (subId: string) => `sub-${subId.toLowerCase()}@subs.invalid`;
 
 /**
- * The mark on an account Crewtavo made as a sub's sign-in (in its app_metadata, which only the
+ * The mark on an account Field-27 made as a sub's sign-in (in its app_metadata, which only the
  * server can set): "<company id>:<sub id>". Only such an account is sent sign-in links; someone's own
  * account never is, since whoever opens a link gets into all of it.
  */
@@ -319,13 +319,13 @@ export function subAccessText(access: { state: SubAccessState; last_sign_in_at?:
 export function signInLinkMessages(m: { companyName: string; subName: string; contactName?: string | null; link: string }) {
   return {
     subject: `Your sign-in for ${m.companyName}`,
-    text: `Hi ${greetingName(m.contactName || m.subName)},\n\nHere's your link to sign in to ${m.companyName} on Crewtavo, where you'll see the jobs you're on with us and send us your paperwork:\n\n${m.link}\n\nIt works once, within a day. On your phone, open it in your browser and you'll stay signed in there.\n\nThanks,\n${m.companyName}`,
+    text: `Hi ${greetingName(m.contactName || m.subName)},\n\nHere's your link to sign in to ${m.companyName} on Field-27, where you'll see the jobs you're on with us and send us your paperwork:\n\n${m.link}\n\nIt works once, within a day. On your phone, open it in your browser and you'll stay signed in there.\n\nThanks,\n${m.companyName}`,
     sms: `${m.companyName}: here's your link to sign in and see your jobs with us. It works once, within a day: ${m.link}`,
   };
 }
 
 /**
- * A link that opens the office's own Messages app with the text filled in, for when Crewtavo can't
+ * A link that opens the office's own Messages app with the text filled in, for when Field-27 can't
  * text (no Twilio). The "?&" form works on both iPhone and Android.
  */
 export const smsLink = (phone: string, body: string) => `sms:${phone.replace(/[^0-9+]/g, "")}?&body=${encodeURIComponent(body)}`;
@@ -344,7 +344,7 @@ export const SIGN_IN_CODE_TRIES = 5;
  * where the phone's notification shows it and offers to fill it in.
  */
 export const signInCodeText = (code: string, companyName: string) =>
-  `${code} is your sign-in code for ${companyName} on Crewtavo. It runs out in ${SIGN_IN_CODE_MINUTES} minutes. If you didn't ask for it, ignore this text.`;
+  `${code} is your sign-in code for ${companyName} on Field-27. It runs out in ${SIGN_IN_CODE_MINUTES} minutes. If you didn't ask for it, ignore this text.`;
 
 /**
  * The email with a code for signing in (Get a sign-in code by email on the sign-in page, for when
@@ -354,6 +354,6 @@ export const signInCodeText = (code: string, companyName: string) =>
 export function signInCodeEmail(m: { code: string; companyName: string; name?: string | null }) {
   return {
     subject: `Your sign-in code for ${m.companyName}`,
-    text: `Hi ${greetingName(m.name)},\n\nHere's your code to sign in to ${m.companyName} on Crewtavo:\n\n${m.code}\n\nIt runs out in ${SIGN_IN_CODE_MINUTES} minutes. If you didn't ask for it, ignore this email.\n\nThanks,\n${m.companyName}`,
+    text: `Hi ${greetingName(m.name)},\n\nHere's your code to sign in to ${m.companyName} on Field-27:\n\n${m.code}\n\nIt runs out in ${SIGN_IN_CODE_MINUTES} minutes. If you didn't ask for it, ignore this email.\n\nThanks,\n${m.companyName}`,
   };
 }

@@ -1,6 +1,6 @@
 /**
  * Settings → Document style: how a business's estimates, proposals and invoices look, in every
- * trade. The letterhead (Crewtavo's in a style, color and lettering, or the business's own, uploaded),
+ * trade. The letterhead (Field-27's in a style, color and lettering, or the business's own, uploaded),
  * the license and insurer, the contract (the terms printed above the signatures, and which of the
  * business's contract sections every estimate and every invoice prints, from Settings → Contract
  * terms), the signature lines and the footer, with a live preview of the pages (letter size, or A4
@@ -206,7 +206,7 @@ function TemplateEditor({ row, rows, onSelect }: { row: TemplateRow | null; rows
   const name = row?.name ?? "Standard";
   const isDefault = row ? row.is_default : true;
   const own = ownLetterhead(t);
-  // Crewtavo's header prints at the top unless the business's own letterhead has a top.
+  // Field-27's header prints at the top unless the business's own letterhead has a top.
   const builtInTop = !own.header;
   const sections = library.data ?? NO_SECTIONS;
   // Sections deleted from the library since don't print, so they don't count.
@@ -280,7 +280,7 @@ function TemplateEditor({ row, rows, onSelect }: { row: TemplateRow | null; rows
               {/* The fold's own heading says it: the name is for the switch. */}
               <span className="sr-only" id="letterhead-kind">Letterhead</span>
               <div className="segmented" role="group" aria-labelledby="letterhead-kind" style={{ justifySelf: "start" }}>
-                <button type="button" aria-pressed={t.letterhead === "built_in"} onClick={() => set("letterhead", "built_in")}>Crewtavo's</button>
+                <button type="button" aria-pressed={t.letterhead === "built_in"} onClick={() => set("letterhead", "built_in")}>Field-27's</button>
                 <button type="button" aria-pressed={t.letterhead === "custom"} onClick={() => set("letterhead", "custom")}>Your own</button>
               </div>
             </div>
@@ -292,7 +292,7 @@ function TemplateEditor({ row, rows, onSelect }: { row: TemplateRow | null; rows
                 onChange={(pictures) => setT((prev) => ({ ...prev, letterhead: "custom", letterhead_header: pictures.header, letterhead_footer: pictures.footer }))}
               />
             )}
-            {own.footer && builtInTop && <p className={styles.note}>Your letterhead has no top, so Crewtavo's header prints at the top of the first page, in the style below.</p>}
+            {own.footer && builtInTop && <p className={styles.note}>Your letterhead has no top, so Field-27's header prints at the top of the first page, in the style below.</p>}
 
             {builtInTop && (
               <>
@@ -478,7 +478,7 @@ function TemplateEditor({ row, rows, onSelect }: { row: TemplateRow | null; rows
 
 /**
  * The Letterhead fold's line: whose letterhead prints, its color and lettering. With the business's
- * own letterhead that has no top, Crewtavo's header still prints there, so it says which style.
+ * own letterhead that has no top, Field-27's header still prints there, so it says which style.
  */
 export function letterheadSummary(t: Pick<Template, "letterhead" | "letterhead_header" | "letterhead_footer" | "header" | "font">, colorName: string): string {
   const own = ownLetterhead(t);

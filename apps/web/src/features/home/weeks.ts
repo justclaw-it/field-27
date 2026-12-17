@@ -13,7 +13,7 @@ export interface Week {
 /**
  * What came in each of the last `weeks` weeks, Monday to Sunday in the company's time zone, ending
  * with this week so far. `today` is the company's local date. Weeks before the first money came in
- * are left off, so a business new to Crewtavo starts at its first week rather than a row of empty bars.
+ * are left off, so a business new to Field-27 starts at its first week rather than a row of empty bars.
  */
 export function collectedByWeek(payments: Array<{ amount: number | string; received_at: string }>, today: string, tz: string, weeks = 6): Week[] {
   const monday = addDays(today, -((new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7));

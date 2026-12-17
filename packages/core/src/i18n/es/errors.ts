@@ -132,7 +132,7 @@ export const ERRORS: PatternTable = [
 
   // Tavo, the AI assistant, asked in Team chat or its own chat (routes/assistant.ts, routes/chatTavo.ts, services/ai.ts)
   ["AI assistants are turned off for this company. An owner or admin can turn them on under Settings → AI assistants.", "Los asistentes de IA están apagados en esta empresa. El dueño o un administrador los puede encender en Configuración → Asistentes de IA."],
-  ["Crewtavo's AI isn't turned on for your role. An owner or admin can turn it on under Settings → AI assistants.", "La IA de Crewtavo no está encendida para tu rol. El dueño o un administrador la puede encender en Configuración → Asistentes de IA."],
+  ["Field-27's AI isn't turned on for your role. An owner or admin can turn it on under Settings → AI assistants.", "La IA de Field-27 no está encendida para tu rol. El dueño o un administrador la puede encender en Configuración → Asistentes de IA."],
   ["There's no AI to answer yet. An owner or admin can add Claude, ChatGPT, OpenRouter or Ollama on the Apps page.", "Todavía no hay una IA que responda. El dueño o un administrador puede agregar Claude, ChatGPT, OpenRouter u Ollama en la página de Apps."],
   ["None of the models chosen for your team is available right now. An owner or admin can choose others under Settings → AI assistants.", "Ninguno de los modelos elegidos para tu equipo está disponible ahora. El dueño o un administrador puede elegir otros en Configuración → Asistentes de IA."],
   ["That model isn't available here anymore. Pick another.", "Ese modelo ya no está disponible aquí. Elige otro."],
@@ -155,5 +155,5 @@ export const ERRORS: PatternTable = [
   // Why someone can't be ticked for a text in the Send dialog, and why a text wasn't sent (services/textsOff.ts).
   ["Texts off", "Mensajes de texto desactivados"],
   ["{name} asked not to be texted, so texts to them are off. Send it by email instead.", "{name} pidió no recibir mensajes de texto, así que están desactivados. Envíalo por correo."],
-  ["{phone} asked not to be texted, so Crewtavo can't text it.", "{phone} pidió no recibir mensajes de texto, así que Crewtavo no puede enviarle."],
+  ["{phone} asked not to be texted, so Field-27 can't text it.", "{phone} pidió no recibir mensajes de texto, así que Field-27 no puede enviarle."],
 ];

@@ -98,7 +98,7 @@ export async function checkRecord(lookup: Lookup, record: WantedRecord, zone: st
     if (value ? found.includes(value) : found.length) return result("ok", found);
     if (found.length) return result("wrong", found, `There's a different TXT value for ${host}. Replace it with the value above.`);
   } else if (found.length) {
-    // Self-hosted: any address will do; the new address answering as Crewtavo is the real test.
+    // Self-hosted: any address will do; the new address answering as Field-27 is the real test.
     return result("ok", found);
   }
 

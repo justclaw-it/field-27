@@ -365,7 +365,7 @@ export function barMoney(n: number, symbol = currencySymbol()): string {
 
 /**
  * The quiet line at the foot of the list, from the real setting (companies.settings.subs.remind_subs)
- * and how this Crewtavo can reach them (an email or a text, as it's set up).
+ * and how this Field-27 can reach them (an email or a text, as it's set up).
  */
 export function reminderLine(on: boolean, reach: { email: boolean; sms: boolean }): string {
   if (!on) return "Subs don’t get reminders when their insurance is about to run out. You still do";

@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Paving and Crewtavo - Roofing as apps: the sidebar's Paving and Roofing follow the app
+ * Field-27 - Paving and Field-27 - Roofing as apps: the sidebar's Paving and Roofing follow the app
  * (companies.settings.paving_app and .roofing_app), never the trade, so a business can have both;
  * Settings → Packages goes where the packages are; and both are listed in Apps.
  */
@@ -53,8 +53,8 @@ describe("Settings → Packages", () => {
 
 describe("Paving and Roofing in Apps", () => {
   it("say what each adds and open its section", () => {
-    expect(APP_INFO.paving).toMatchObject({ developer: "Crewtavo", open: "/paving" });
-    expect(APP_INFO.roofing).toMatchObject({ developer: "Crewtavo", open: "/roofing" });
+    expect(APP_INFO.paving).toMatchObject({ developer: "Field-27", open: "/paving" });
+    expect(APP_INFO.roofing).toMatchObject({ developer: "Field-27", open: "/roofing" });
     for (const info of [APP_INFO.paving!, APP_INFO.roofing!]) {
       expect(info.about).toContain("only picks your starter prices and terms");
       expect(info.access.at(-1)).toMatch(/^Uninstalling hides/);
@@ -79,7 +79,7 @@ describe("Inventory in the menu", () => {
   });
 
   it("is listed in Apps, opening Inventory", () => {
-    expect(APP_INFO.inventory).toMatchObject({ developer: "Crewtavo", open: "/inventory" });
+    expect(APP_INFO.inventory).toMatchObject({ developer: "Field-27", open: "/inventory" });
     expect(APP_INFO.inventory!.access.at(-1)).toMatch(/^Uninstalling hides/);
   });
 });

@@ -93,12 +93,12 @@ export function mayChange(access: AssistantAccess, area: AssistantArea, deleting
 
 /**
  * How far AI may go for each role, set by an owner or admin (Settings → AI assistants, or from the
- * permission menu in Crewtavo's own chat): companies.settings.assistants.roles. People choose up to
+ * permission menu in Field-27's own chat): companies.settings.assistants.roles. People choose up to
  * it, in a chat or for an assistant they connect, and never past their own role.
  *
- *   off       no AI: not Crewtavo's chat, and no assistant connected from outside
+ *   off       no AI: not Field-27's chat, and no assistant connected from outside
  *   read      look things up only
- *   ask       in Crewtavo's chat every change waits for the person's OK; an assistant connected from
+ *   ask       in Field-27's chat every change waits for the person's OK; an assistant connected from
  *             outside can't wait for one, so it only looks things up
  *   changes   changes on its own, but money and deleting wait for an OK in the chat, and an
  *             assistant connected from outside doesn't touch them
@@ -160,7 +160,7 @@ const AREA_NOUNS: Record<AssistantArea, string> = {
 
 /** What "Full access, no money" says to a change it can't make. The database says the same (hooks.before_request). */
 export const MONEY_REFUSAL =
-  "This assistant can't change money: prices, quotes, invoices, payments, pay, promo codes or parts orders. To let it, give it Full access in Crewtavo, under Settings → AI assistants.";
+  "This assistant can't change money: prices, quotes, invoices, payments, pay, promo codes or parts orders. To let it, give it Full access in Field-27, under Settings → AI assistants.";
 
 /** Why an assistant can't make a change, and where to allow it. The database says the same (hooks.before_request). */
 export function assistantRefusal(area: AssistantArea, deleting = false, access: AssistantAccess = READ_ONLY_ACCESS): string {
@@ -168,8 +168,8 @@ export function assistantRefusal(area: AssistantArea, deleting = false, access: 
     return MONEY_REFUSAL;
   }
   return deleting && access.level === "areas"
-    ? "This assistant can't delete things. Only an assistant with full access can, in Crewtavo, under Settings → AI assistants."
-    : `This assistant can't change ${AREA_NOUNS[area]}. To let it, choose what it can change in Crewtavo, under Settings → AI assistants.`;
+    ? "This assistant can't delete things. Only an assistant with full access can, in Field-27, under Settings → AI assistants."
+    : `This assistant can't change ${AREA_NOUNS[area]}. To let it, choose what it can change in Field-27, under Settings → AI assistants.`;
 }
 
 /** "Read only", "Can change: Price list and job prices, Crews", "Full access", "Full access, no money". */
@@ -288,7 +288,7 @@ export const ASSISTANT_TOOL_LABELS: Record<string, string> = {
   receive_purchase_order: "Received parts on an order",
   // Setup
   search_sops: "Searched the knowledge base",
-  read_crewtavo_docs: "Read Crewtavo's help",
+  read_crewtavo_docs: "Read Field-27's help",
   equipment_maintenance: "Checked equipment maintenance",
   equipment_paperwork: "Checked tags and inspection",
   get_company_settings: "Looked at company settings",

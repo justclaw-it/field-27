@@ -2,7 +2,7 @@
  * The business's own fields on clients, properties, jobs, quotes and invoices (Settings → Custom
  * fields). Assistants list them here, read their values in each record's tools (custom_fields, by
  * key) and set them through those tools' custom_fields, checked the way the screens check them
- * (packages/core/src/customFields.ts). The fields themselves are made in Crewtavo.
+ * (packages/core/src/customFields.ts). The fields themselves are made in Field-27.
  */
 import { CUSTOM_FIELD_RECORDS, customValues, mergeCustomValues, type CustomFieldRecord, type CustomValue } from "@crewtavo/core";
 import { z } from "zod";

@@ -1,7 +1,7 @@
 /**
  * Part and shelf labels as a PDF, made on the phone or computer that prints them: sheets of
  * address-label stickers, each with a QR code and the part's or place's name. The QR code is a
- * link (scan.ts), so Crewtavo's scanner finds the part or opens the place, and so does the phone's
+ * link (scan.ts), so Field-27's scanner finds the part or opens the place, and so does the phone's
  * own camera. Letter sheets are laid out as Avery 5160 (30 a sheet, 1 × 2⅝ in) and A4 as Avery
  * L7160 (21 a sheet, 38.1 × 63.5 mm), and the same sizes from other brands.
  *
@@ -176,7 +176,7 @@ export function labelsPdf(labels: readonly Label[], paper: Paper, skip = 0): Uin
     `<< /Type /Pages /Kids [${pages.map((_, i) => `${6 + i * 2} 0 R`).join(" ")}] /Count ${pages.length} >>`,
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
-    "<< /Producer (Crewtavo) >>",
+    "<< /Producer (Field-27) >>",
   ];
   pages.forEach((content, i) => {
     objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(sheet.width)} ${n(sheet.height)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${7 + i * 2} 0 R >>`);

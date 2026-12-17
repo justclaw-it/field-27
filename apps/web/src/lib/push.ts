@@ -1,6 +1,6 @@
 /**
  * The service worker (public/sw.js) and push notifications on this device. Push works in Chrome,
- * Edge, Firefox and Safari; on an iPhone, only after Crewtavo is added to the Home Screen.
+ * Edge, Firefox and Safari; on an iPhone, only after Field-27 is added to the Home Screen.
  */
 import { api } from "./api";
 import { isIos, isStandalone } from "./install";
@@ -46,7 +46,7 @@ export async function pushState(): Promise<PushState> {
 /** Ask permission, subscribe, and tell the server about this device. */
 export async function enablePush(): Promise<void> {
   const permission = await Notification.requestPermission();
-  if (permission !== "granted") throw new Error(permission === "denied" ? t("Notifications are blocked for Crewtavo in this browser's settings.") : t("Notifications weren't allowed."));
+  if (permission !== "granted") throw new Error(permission === "denied" ? t("Notifications are blocked for Field-27 in this browser's settings.") : t("Notifications weren't allowed."));
   const registration = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/sw.js"));
   await navigator.serviceWorker.ready;
   const { publicKey } = await api.get<{ publicKey: string }>("/push/key");

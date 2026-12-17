@@ -28,7 +28,7 @@ export function ProfileSettings() {
   const session = useSession();
   // People who sign estimates for the business keep their signature here.
   const signs = hasRole(session, "admin", "office", "estimator") && can(session, "sales");
-  // A sub has no schedule color or calendar feed. On a sign-in Crewtavo made for them, they sign in
+  // A sub has no schedule color or calendar feed. On a sign-in Field-27 made for them, they sign in
   // with a link or a code and stay signed in (no password); someone's own account keeps its password.
   const sub = isSub(session);
   const madeForSub = sub && session.subcontractor?.own_sign_in !== false;

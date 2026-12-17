@@ -14,7 +14,7 @@
  *            right key.
  *
  * Lob also checks US addresses on their own (POST /v1/us_verifications), billed per lookup on a live
- * key. Crewtavo doesn't call it: Lob checks each card's address as it's made, and a card it can't
+ * key. Field-27 doesn't call it: Lob checks each card's address as it's made, and a card it can't
  * deliver comes back refused with the reason, which the campaign shows for that client.
  */
 import type { MailingAddress, PostcardSize } from "@crewtavo/core/postcards";

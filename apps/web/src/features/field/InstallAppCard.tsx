@@ -1,5 +1,5 @@
 /**
- * Crewtavo as an app on the crew's phones (lib/install.ts): on their Home and My day, an install
+ * Field-27 as an app on the crew's phones (lib/install.ts): on their Home and My day, an install
  * button where the browser offers one (Android), or how to add it in Safari on an iPhone. The × puts
  * it away for good on this phone. The office gets the button in Settings only.
  */
@@ -25,13 +25,13 @@ export function InstallAppCard() {
       <Icon name={hint === "ios" ? "share" : "apps"} size={16} />
       {hint === "ios" ? (
         <div className="grow">
-          <div>{t("Add Crewtavo to your Home Screen")}</div>
+          <div>{t("Add Field-27 to your Home Screen")}</div>
           <T text="Tap Share {icon}, then <b>Add to Home Screen</b>. It opens like any other app." icon={<span style={{ verticalAlign: "-2px" }}><Icon name="share" size={14} /></span>} b={(s) => <strong>{s}</strong>} />
           {signIn && <> {signIn}</>}
         </div>
       ) : (
         <div className="grow">
-          <div>{t("Get the Crewtavo app")}</div>
+          <div>{t("Get the Field-27 app")}</div>
           {t("It opens from your home screen like any other app.")}
           {/* Outlined: the green button on My day is the visit to do now. */}
           <div className="field-ask-acts"><InstallAppButton size="sm" variant="secondary" /></div>

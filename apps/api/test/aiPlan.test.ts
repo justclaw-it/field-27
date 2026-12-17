@@ -1,6 +1,6 @@
 /**
  * Whose asks a ChatGPT plan pays for (services/ai.ts): only what the person who connected it asks
- * for themselves. Everyone else's asks, and what Crewtavo does by itself, stay on the company's
+ * for themselves. Everyone else's asks, and what Field-27 does by itself, stay on the company's
  * key; and when the plan can't take an ask it goes on to that key, with what stopped the plan kept
  * on the connection. OpenAI and Anthropic are a stubbed fetch built to their documentation
  * (fixtures/openaiSignIn.ts), and the database is kept in memory.
@@ -81,7 +81,7 @@ describe("whose asks a ChatGPT plan pays for", () => {
     expect(ai.calls[0]!.json).toEqual({ model: "gpt-6.1-sol", instructions: "You edit short messages.", input: [{ role: "user", content: "we r coming tmrw" }], store: false, stream: true, reasoning: { effort: "low" } });
   });
 
-  it("is never another person's ask, and never what Crewtavo does by itself: those use the company's key", async () => {
+  it("is never another person's ask, and never what Field-27 does by itself: those use the company's key", async () => {
     expect(await ask(OLIVE)).toBe("From the company's key.");
     expect(await ask(null)).toBe("From the company's key.");
     expect(await read("image/jpeg", null)).toBe("From the company's key.");

@@ -1,8 +1,8 @@
 /**
  * The pages a business's clients open (the Client Hub, a booking form, an unsubscribe link, a
  * referral page, a job showcase, a guide shared by link) are treated as theirs everywhere: light theme and English
- * whatever the device last ran Crewtavo in (so `lang` is right for a screen reader: WCAG 3.1.1), no
- * "Install Crewtavo", and left alone by the crew's service worker. Each of those is its own list of
+ * whatever the device last ran Field-27 in (so `lang` is right for a screen reader: WCAG 3.1.1), no
+ * "Install Field-27", and left alone by the crew's service worker. Each of those is its own list of
  * paths, in a file that can't import the others, so this holds every list to the routes.
  */
 import { readFileSync } from "node:fs";

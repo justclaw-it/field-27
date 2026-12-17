@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Marketing (Apps → Crewtavo - Marketing, docs/marketing-plan.md): its switch, and how
+ * Field-27 - Marketing (Apps → Field-27 - Marketing, docs/marketing-plan.md): its switch, and how
  * review asks go, Jobber's way. Shared by the API (services/reviews.ts sends asks and reminders, the
  * Twilio webhook reads STOP) and Marketing → Reviews, which edits the two starter rules
  * (review_after_job and review_recurring) so the rules stay the one place asking is set.
@@ -163,7 +163,7 @@ export interface Reach {
   textsOff: boolean;
   /** The company has email connected (its own mailbox, or the server's). */
   emailReady: boolean;
-  /** This Crewtavo can text (Twilio is set up). */
+  /** This Field-27 can text (Twilio is set up). */
   smsReady: boolean;
 }
 
@@ -182,9 +182,9 @@ export interface AskPlan {
 /** "Ana asked not to be texted, so texts to them are off." Whether they texted STOP or told the office. */
 export const textsOffReason = (name: string) => `${name} asked not to be texted, so texts to them are off.`;
 export const EMAIL_NOT_CONNECTED = "Email isn't connected yet, so review asks can't go by email. An admin can connect it in Settings → Email.";
-export const TEXTS_NOT_SET_UP = "Texting isn't set up on this Crewtavo, so review asks can't go by text.";
+export const TEXTS_NOT_SET_UP = "Texting isn't set up on this Field-27, so review asks can't go by text.";
 
-/** A client who texted STOP, or asked the office to stop texts, gets no texts from Crewtavo. */
+/** A client who texted STOP, or asked the office to stop texts, gets no texts from Field-27. */
 export const textsOff = (client: { sms_opt_out_at?: string | null } | null | undefined) => Boolean(client?.sms_opt_out_at);
 
 /**
@@ -250,7 +250,7 @@ export function notAsked(client: AskClient): string | null {
   return null;
 }
 
-/** What askChannels needs to know about a client, with what this Crewtavo can send. */
+/** What askChannels needs to know about a client, with what this Field-27 can send. */
 export const reachOf = (client: AskClient, ready: { email: boolean; sms: boolean }): Reach => ({
   name: client.display_name,
   hasEmail: isEmailAddress(client.email),
@@ -682,7 +682,7 @@ export function textConsentLine(source: string | null | undefined, on: string | 
     case "website_form": return `They gave this number on your website's form${when}.`;
     case "hub": return `They gave this number in their Client Hub${when}.`;
     case "office": return contact ? `Ticked for texts by the office${when}.` : `Number entered by the office${when}. Text them only if they agreed to it.`;
-    default: return contact ? "Ticked for texts before Crewtavo kept who agreed." : "No record of where this number came from. Text them only if they agreed to it.";
+    default: return contact ? "Ticked for texts before Field-27 kept who agreed." : "No record of where this number came from. Text them only if they agreed to it.";
   }
 }
 
@@ -716,7 +716,7 @@ export const STOP_HOW_LABELS: Record<StopHow, string> = { phone: "By phone", ema
 /**
  * A stop Twilio has too: the person texted the keyword, or Twilio refused a text because they had
  * (sms_stops.source; a row from before sources were kept is one of those). Only their START lifts
- * it. One the office set, or that came from words that ask to stop, is Crewtavo's alone.
+ * it. One the office set, or that came from words that ask to stop, is Field-27's alone.
  */
 export const twilioHasStop = (source: string | null | undefined) => source == null || source === "keyword" || source === "carrier";
 
@@ -929,7 +929,7 @@ export interface CreditReferral {
   reward_kind: string;
   reward_value: Amount;
   reward_amount: Amount;
-  /** What was given outside Crewtavo (Mark given). */
+  /** What was given outside Field-27 (Mark given). */
   given_amount: Amount;
   no_reward_reason: string | null;
   auto_apply: boolean;
@@ -964,7 +964,7 @@ function onInvoices(credits: readonly CreditOnInvoice[]): CreditPart[] {
 /**
  * The detail under a referral on Marketing → Referrals: what the credit is and where it went.
  * "$50 credit on invoice #1042", "$30 of $50 on invoice #1042, $20 to go", "$50 of $80 given
- * outside Crewtavo, $30 to go", "No credit: they referred themselves". The pill beside it says the
+ * outside Field-27, $30 to go", "No credit: they referred themselves". The pill beside it says the
  * state, in StatusPill's words.
  */
 export function creditLine(referral: CreditReferral, credits: readonly CreditOnInvoice[], currency = "USD"): CreditPart[] {
@@ -973,7 +973,7 @@ export function creditLine(referral: CreditReferral, credits: readonly CreditOnI
   const given = cents(referral.given_amount);
   const applied = credits.reduce((sum, c) => sum + cents(c.amount), 0);
   const left = Math.max(Math.round((amount - given - applied) * 100) / 100, 0);
-  const givenPart = given > 0 ? [`, ${money(given)} given outside Crewtavo`] : [];
+  const givenPart = given > 0 ? [`, ${money(given)} given outside Field-27`] : [];
   switch (referral.reward_status) {
     case "pending":
       if (referral.reward_kind === "percent") return [`${percentWords(cents(referral.reward_value))} of their first job, worked out when they pay their first invoice`];
@@ -981,15 +981,15 @@ export function creditLine(referral: CreditReferral, credits: readonly CreditOnI
     case "earned": {
       const rest = `${money(left)} ${referral.auto_apply ? "to go" : "kept off invoices"}`;
       if (applied) return [`${money(applied)} of ${money(amount)} `, ...onInvoices(credits), ...givenPart, `, ${rest}`];
-      if (given) return [`${money(given)} of ${money(amount)} given outside Crewtavo, ${rest}`];
+      if (given) return [`${money(given)} of ${money(amount)} given outside Field-27, ${rest}`];
       return [`${money(amount)} credit, ${referral.auto_apply ? "goes on their next invoice" : "kept off invoices"}`];
     }
     case "applied":
       if (given) return [`${money(applied)} `, ...onInvoices(credits), ...givenPart];
       return [`${money(amount)} credit `, ...onInvoices(credits)];
     case "issued":
-      if (!applied) return [`${money(given || amount)} credit, given outside Crewtavo`];
-      return [`${money(applied)} `, ...onInvoices(credits), `, ${money(given)} given outside Crewtavo`];
+      if (!applied) return [`${money(given || amount)} credit, given outside Field-27`];
+      return [`${money(applied)} `, ...onInvoices(credits), `, ${money(given)} given outside Field-27`];
     default:
       return [`No credit: ${NO_CREDIT[referral.no_reward_reason ?? ""] ?? "none was set"}`];
   }

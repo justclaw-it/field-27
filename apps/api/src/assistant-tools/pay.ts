@@ -1,6 +1,6 @@
 /**
  * Pay: each person's approved hours and pay for a period, their pay rates, and marking them paid
- * once the business has paid them through its own payroll or bank (services/pay.ts; Crewtavo moves
+ * once the business has paid them through its own payroll or bank (services/pay.ts; Field-27 moves
  * no money). Office and up with job costs; pay rates and paid marks are money, so "Full access, no
  * money" doesn't change them.
  */

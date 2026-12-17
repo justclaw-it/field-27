@@ -1,5 +1,5 @@
 /**
- * The one-time notice of what Crewtavo collects about where a worker is
+ * The one-time notice of what Field-27 collects about where a worker is
  * (features/field/locationNotice.ts): which notices apply, that the phone's position isn't read
  * before they're acknowledged, and that the date is kept on the phone and sent when there's signal.
  */

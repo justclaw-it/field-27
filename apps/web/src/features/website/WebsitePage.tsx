@@ -1,8 +1,8 @@
 /**
- * Website: the business's own website editor (Sveltia CMS, installed from Apps) inside Crewtavo.
+ * Website: the business's own website editor (Sveltia CMS, installed from Apps) inside Field-27.
  * It's the site's own /admin page in a frame, so it works as it does on its own: people sign in to
  * it with GitHub (its sign-in window reports back to the frame) or a token, and it saves to the
- * site's repository. Crewtavo never sees that sign-in. It's light or dark with the device, as in a
+ * site's repository. Field-27 never sees that sign-in. It's light or dark with the device, as in a
  * tab of its own (browsers don't pass a frame's color-scheme on). A site that won't be shown inside
  * another one opens in a tab instead.
  */
@@ -78,7 +78,7 @@ function Editor({ site }: { site: WebsiteSite }) {
           // Copying and pasting in the editor, and its own full-screen buttons.
           allow="clipboard-read; clipboard-write; fullscreen"
           // Everything the editor does in a tab of its own (its sign-in window, which isn't
-          // sandboxed itself, its storage, dialogs and downloads), except taking over Crewtavo's tab.
+          // sandboxed itself, its storage, dialogs and downloads), except taking over Field-27's tab.
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-storage-access-by-user-activation"
           onLoad={() => setLoaded(true)}
         />
@@ -98,7 +98,7 @@ function OpensInTab({ site, canInstall }: { site: WebsiteSite; canInstall: boole
         title={`${name} opens in its own tab`}
         action={<a className="btn btn-primary" href={site.admin_url} target="_blank" rel="noreferrer">Open {site.cms ? CMS_NAMES[site.cms] : "the editor"} <Icon name="external" size={14} /></a>}
       >
-        Your website doesn't let other sites show it, so its editor can't open inside Crewtavo.
+        Your website doesn't let other sites show it, so its editor can't open inside Field-27.
         {canInstall && <> <Link to="/apps/sveltia">See how to change that</Link>.</>}
       </EmptyState>
     </div>

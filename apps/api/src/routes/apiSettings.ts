@@ -6,7 +6,7 @@
  * A key's whole value and an endpoint's secret are shown once, in the answer that made them; after
  * that only a key's start and an endpoint's sealed secret are kept (lib/apiKeys.ts, services/webhooks.ts).
  * Making a key or pointing events at an address asks for the person's password: either one lets
- * records leave Crewtavo for as long as it lasts, so a leftover session or an unlocked phone shouldn't
+ * records leave Field-27 for as long as it lasts, so a leftover session or an unlocked phone shouldn't
  * do it quietly. No AI assistant gets here (noAssistants): keys and connected apps are people's to make.
  */
 import { ADMINS, API_AREAS, API_KEYS_MAX, WEBHOOK_ENDPOINTS_MAX, WEBHOOK_EVENT_TYPES, toApiKeyAccess } from "@crewtavo/core";

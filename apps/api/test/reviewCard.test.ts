@@ -1,6 +1,6 @@
 /**
  * The review card (lib/reviewCard.ts): a 1080 × 1080 JPEG drawn with resvg's WebAssembly and the
- * vendored Figtree, gold stars, the brand colour or Crewtavo's, the logo on a white plate or the
+ * vendored Figtree, gold stars, the brand colour or Field-27's, the logo on a white plate or the
  * business's name, and a long review cut with an ellipsis. Also that core's Figtree widths, which
  * fit the words, are the font's own (its hmtx table, read here).
  */
@@ -35,7 +35,7 @@ function darkLogo(): { png: Uint8Array; width: number; height: number } {
 }
 
 describe("the review card", () => {
-  it("is a 1080 × 1080 JPEG with gold stars on Crewtavo's colour", async () => {
+  it("is a 1080 × 1080 JPEG with gold stars on Field-27's colour", async () => {
     const jpeg = await renderReviewCard({ ...base, colors: cardColors(null) });
     expect([jpeg[0], jpeg[1], jpeg[2]]).toEqual([0xff, 0xd8, 0xff]);
     const image = decode(jpeg, { useTArray: true, formatAsRGBA: true });

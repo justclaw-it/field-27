@@ -1,5 +1,5 @@
 /**
- * Applicants (Apps → Crewtavo - Careers): the people who applied through the business's careers form,
+ * Applicants (Apps → Field-27 - Careers): the people who applied through the business's careers form,
  * or that the office added, with their résumés (supabase/migrations/20261028000100_careers.sql).
  * Only owners, admins and office staff with the hiring area see them; the database holds to that.
  */

@@ -4,7 +4,7 @@
  * Two kinds of thing, kept apart on purpose:
  *
  *   Saved      The switch and the list of places, each by Google's ID for it and whether it's the
- *              business itself. That's all Crewtavo's server is ever sent or keeps (the four calls
+ *              business itself. That's all Field-27's server is ever sent or keeps (the four calls
  *              below), because a place ID is all Google's terms let an application keep.
  *   Readings   What Google just said about each place (reviewPlaces.ts): its name, rating, number
  *              of reviews and Maps link. They live in the card's own memory while it's on the
@@ -18,7 +18,7 @@ import { MAX_COMPETITORS, ranked, standing, type ComparedPlace, type Standing } 
 import { api, ApiError } from "@/lib/api";
 import { checkPlacesKey, PlacesProblem, type FoundPlace, type LivePlace, type Provider } from "./reviewPlaces";
 
-/** A place on the card as Crewtavo keeps it: Google's ID for it, and whether it's the business itself. */
+/** A place on the card as Field-27 keeps it: Google's ID for it, and whether it's the business itself. */
 export interface SavedPlace {
   id: string;
   place_id: string;
@@ -32,7 +32,7 @@ export interface CompareState {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Crewtavo's server: the switch and the place IDs. Nothing Google said goes in any of these.
+// Field-27's server: the switch and the place IDs. Nothing Google said goes in any of these.
 // ---------------------------------------------------------------------------------------------
 
 export const loadComparison = () => api.get<CompareState>("/reviews/compare");

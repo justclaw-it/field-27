@@ -540,7 +540,7 @@ function RecentRequests() {
 
 /**
  * Asking a client by hand: right away, whatever the time and however lately they were asked, unless
- * they opted out or are archived. The channels this Crewtavo can't send by aren't offered.
+ * they opted out or are archived. The channels this Field-27 can't send by aren't offered.
  */
 function AskNow() {
   const session = useSession();
@@ -622,7 +622,7 @@ function AskNow() {
                 {waitsUntil && waitsUntil > new Date() ? `, so automatic asks wait until ${formatDate(waitsUntil)}.` : "."}
               </p>
             )}
-            {!ready.sms && <p className={styles.note}>Texting isn't set up on this Crewtavo.</p>}
+            {!ready.sms && <p className={styles.note}>Texting isn't set up on this Field-27.</p>}
             {!ready.email && <p className={styles.note}>Email isn't connected yet.<ConnectEmailHint /></p>}
             {!settings.review_url && <p className={styles.warnLine}>Save your Google review link first.</p>}
             {refusal && <p className={styles.warnLine}>{refusal}</p>}

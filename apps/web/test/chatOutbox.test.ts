@@ -58,7 +58,7 @@ const kept = () => idb.current.rows("crewtavo-chat", "outbox") as Array<{ id: st
 const photo = () => new Blob([new Uint8Array(1_500)], { type: "image/jpeg" });
 
 const closeApp: Array<() => void> = [];
-/** Crewtavo opened on the phone, its modules loaded fresh, with or without signal. */
+/** Field-27 opened on the phone, its modules loaded fresh, with or without signal. */
 async function openApp(signal: boolean) {
   closeApp.splice(0).forEach((stop) => stop());
   vi.resetModules();

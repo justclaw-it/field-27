@@ -1,9 +1,9 @@
 /**
- * Setting Crewtavo up, as one count from its first screen to its last: the steps in their groups
+ * Setting Field-27 up, as one count from its first screen to its last: the steps in their groups
  * (You, Your business, Your server) across each screen's top, "About 4 min left", and the road ahead
  * on the owner's first screen. A new instance (one business) starts with its owner's account and key
  * file; on Railway it ends with connecting Railway and, if they like, a web address
- * (features/setup/RailwaySetupPage.tsx). A Crewtavo that crewtavo.com's guided setup deployed is
+ * (features/setup/RailwaySetupPage.tsx). A Field-27 that crewtavo.com's guided setup deployed is
  * connected to Railway already (railwayHanded), so it has no Connect Railway step.
  */
 import { useQuery } from "@tanstack/react-query";
@@ -17,19 +17,19 @@ export const SETUP_STEPS: Record<SetupStep, { title: string; text: string }> = {
   name: { title: "Name your business", text: "It goes on your quotes, invoices and client page." },
   trade: { title: "Pick your trade", text: "Services, checklists and forms to start from." },
   terms: { title: "Agree to the terms", text: "The short version, the full terms a click away." },
-  railway: { title: "Connect Railway", text: "So Crewtavo shows what it costs and warns you in time." },
+  railway: { title: "Connect Railway", text: "So Field-27 shows what it costs and warns you in time." },
   address: { title: "Your web address", text: "If you'd like one now. It can wait." },
 };
 
 /** The steps in the groups the bars are drawn in, each with what it's for on the owner's first screen. */
 export const SETUP_GROUPS: { label: string; steps: SetupStep[]; text: string }[] = [
   { label: "You", steps: ["owner", "keys"], text: "Your account, then a spare key in case you ever forget your password." },
-  { label: "Your business", steps: ["name", "trade", "terms"], text: "Its name, your trade and the terms. Crewtavo fills in services, prices and forms to start from." },
-  { label: "Your server", steps: ["railway", "address"], text: "Connect Railway so Crewtavo can warn you before it stops. Your own web address can wait." },
+  { label: "Your business", steps: ["name", "trade", "terms"], text: "Its name, your trade and the terms. Field-27 fills in services, prices and forms to start from." },
+  { label: "Your server", steps: ["railway", "address"], text: "Connect Railway so Field-27 can warn you before it stops. Your own web address can wait." },
 ];
 
-/** "Your server" when Railway was connected while Crewtavo deployed: there's only the address left. */
-const SERVER_CONNECTED = "Railway is already connected, so Crewtavo can warn you before it stops. Pick your web address and save your link.";
+/** "Your server" when Railway was connected while Field-27 deployed: there's only the address left. */
+const SERVER_CONNECTED = "Railway is already connected, so Field-27 can warn you before it stops. Pick your web address and save your link.";
 
 /** This setup's groups with the steps it has; a group none of whose steps are here is left out. */
 export function setupGroups(steps: SetupStep[]) {
@@ -52,7 +52,7 @@ export function minutesLeft(steps: SetupStep[], from: SetupStep | null): number 
 export const groupMinutes = (steps: SetupStep[]) => Math.max(1, Math.round(steps.reduce((sum, s) => sum + MINUTES[s], 0)));
 
 /**
- * GET /api/setup: whether this Crewtavo has started, and what setting it up still takes. Anyone can
+ * GET /api/setup: whether this Field-27 has started, and what setting it up still takes. Anyone can
  * ask, so it only says whether each piece is in place.
  */
 export interface SetupStatus {
@@ -63,8 +63,8 @@ export interface SetupStatus {
   needsOwner: boolean;
   /**
    * On Railway, the project token crewtavo.com's guided setup hands over while it deploys: `wanted`
-   * while this Crewtavo would take one, `held` while one waits for the business, `used` once the
-   * business was connected with it. Absent from a Crewtavo older than the hand-over.
+   * while this Field-27 would take one, `held` while one waits for the business, `used` once the
+   * business was connected with it. Absent from a Field-27 older than the hand-over.
    */
   railwayToken?: "wanted" | "held" | "used" | null;
 }
@@ -91,7 +91,7 @@ export function setupSteps(config: Pick<AppConfig, "singleCompany" | "platform">
 export const stepAfterTerms = (steps: SetupStep[]): SetupStep | null => steps[steps.indexOf("terms") + 1] ?? null;
 
 /**
- * Whether Railway was connected while this Crewtavo deployed. It's the answer the owner's first
+ * Whether Railway was connected while this Field-27 deployed. It's the answer the owner's first
  * screen waited for (SetupPage's useSetupStatus keeps it under the same key), so nothing new is
  * asked there, and it's the same from the first screen to the last: `held` becomes `used`. It's
  * asked once more when the business is made (OnboardingPage), in case the token couldn't be used.

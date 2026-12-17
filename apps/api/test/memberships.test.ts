@@ -135,7 +135,7 @@ describe("putting a client on a plan", () => {
     expect((await res.json()).visits).toBe(0);
   });
 
-  it("refuses a schedule Crewtavo can't repeat before asking the database", async () => {
+  it("refuses a schedule Field-27 can't repeat before asking the database", async () => {
     const res = await office("/memberships", { ...ENROLL, rule: "every so often" });
     expect(res.status).toBe(400);
     expect(world.db.rpcs).toEqual([]);

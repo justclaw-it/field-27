@@ -1,6 +1,6 @@
 /**
  * The migration runner (scripts/migrate.mjs) on a database that's in use:
- *  - a database that holds migrations this build has no file for was updated by a newer Crewtavo
+ *  - a database that holds migrations this build has no file for was updated by a newer Field-27
  *    (the owner set the image back, or Railway rolled back). The runner says so and carries on;
  *  - a migration waits ten seconds at most for a table, and a file that couldn't get one (or lost a
  *    deadlock to the app) is tried again a few times. Past that the problem is "busy", which the
@@ -93,7 +93,7 @@ it("says nothing more than usual about a database it knows", async () => {
   expect(warn).not.toHaveBeenCalled();
 });
 
-it("says when a newer Crewtavo has already updated the database, and carries on", async () => {
+it("says when a newer Field-27 has already updated the database, and carries on", async () => {
   pg.applied = [...versions, "29990101000100", "29990101000200"];
   expect(await migrate()).toEqual({ ok: true, firstInstall: false, applied: 0, problem: "newer_database", detail: "2 newer migrations, up to 29990101000200" });
   expect(warn).toHaveBeenCalledTimes(1);

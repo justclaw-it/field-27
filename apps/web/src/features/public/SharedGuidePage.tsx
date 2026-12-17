@@ -1,6 +1,6 @@
 /**
  * A guide shared by link (/g/:token; apps/api/src/routes/guideShares.ts), for people outside the
- * team: under the business's logo and colour (never Crewtavo's green), with no account, in the look
+ * team: under the business's logo and colour (never Field-27's green), with no account, in the look
  * clients get (Client-Desktop, Client-Phone.dc.html; the client kit's header and colors): the
  * business at the top, the guide on a rounded sheet, and its contents beside it (folded above it on a
  * phone). A link for anyone opens straight
@@ -65,7 +65,7 @@ function keepReader(reader: Reader | null) {
 /**
  * The guide's HTML as an outside reader gets it: cleaned, its sections named, its stored pictures
  * pointed at where this page loads them from (one the page wasn't given is left out), and links to
- * screens in Crewtavo (another guide, a job) turned into plain words, since they'd only lead to a
+ * screens in Field-27 (another guide, a job) turned into plain words, since they'd only lead to a
  * sign-in page.
  */
 export function sharedGuideHtml(html: string, pictures: Record<string, string>) {
@@ -86,7 +86,7 @@ export function sharedGuideHtml(html: string, pictures: Record<string, string>) 
     img.setAttribute("loading", "lazy");
     img.setAttribute("decoding", "async");
   }
-  // The "#" beside a heading copies a link to it in Crewtavo; here the contents list does the going.
+  // The "#" beside a heading copies a link to it in Field-27; here the contents list does the going.
   for (const anchor of Array.from(root.querySelectorAll("a.heading-anchor"))) anchor.remove();
   for (const link of Array.from(root.querySelectorAll("a[href]"))) {
     if (!isAppPath(link.getAttribute("href") ?? "")) continue;

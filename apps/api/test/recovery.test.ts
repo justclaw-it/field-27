@@ -315,7 +315,7 @@ describe("the team's record of reset links and new spare keys", () => {
     ]);
   });
 
-  it("isn't for someone who reaches parts of Crewtavo the admin making it can't, which the link would hand over", async () => {
+  it("isn't for someone who reaches parts of Field-27 the admin making it can't, which the link would hand over", async () => {
     const pat = { role: "admin", role_id: PEOPLE_ONLY };
     const activity = supabase({ pat, sam: "office" });
     const res = await app.request(`/api/team/${SAM}/password-link`, { method: "POST", headers }, base);

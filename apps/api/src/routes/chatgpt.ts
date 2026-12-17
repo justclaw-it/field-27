@@ -1,9 +1,9 @@
 /**
- * Crewtavo's own AI, where it's set up (Apps → Claude and Apps → ChatGPT; services/ai.ts decides
+ * Field-27's own AI, where it's set up (Apps → Claude and Apps → ChatGPT; services/ai.ts decides
  * which service answers each ask):
  *
  *   PUT  /ai/service            a company with both a Claude key and an OpenAI key chooses which
- *                               one Crewtavo's AI uses.
+ *                               one Field-27's AI uses.
  *   PUT  /apps/chatgpt/model    the model the company's OpenAI key uses, among the ones OpenAI
  *                               lists for it.
  *   POST /apps/chatgpt/models   asks OpenAI for that list again.
@@ -44,7 +44,7 @@ import { companyAi, mayUsePlan, teamPlans, type OpenAiSettings } from "../servic
 export const chatgpt = new Hono<AppEnv>();
 
 /**
- * Which of the company's two keys Crewtavo's AI uses. Only a choice between keys that are there:
+ * Which of the company's two keys Field-27's AI uses. Only a choice between keys that are there:
  * with one key, that one is used whatever was chosen before.
  */
 chatgpt.put("/ai/service", requireUser, requireCompany(ADMINS, "apps"), async (c) => {

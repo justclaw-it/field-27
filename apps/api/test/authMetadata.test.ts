@@ -1,7 +1,7 @@
 /**
  * The sign-in server's discovery document, as AI assistants' connectors read it (lib/authMetadata.ts):
  * an instance's Supabase Auth has no issuer, so its own has an empty one and bare-path endpoints, and
- * lists openid though it can't sign ID tokens with an HS256 key. Crewtavo serves it fixed, at every
+ * lists openid though it can't sign ID tokens with an HS256 key. Field-27 serves it fixed, at every
  * address connectors look, and a sign-in that asks for openid anyway goes ahead without it.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";

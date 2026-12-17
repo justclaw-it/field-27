@@ -515,7 +515,7 @@ export async function startCampaign(env: Env, db: Db, companyId: string, id: str
   const channels = channelsOf(campaign);
   const emails = channels.includes("email");
   const texting = channels.includes("sms");
-  if (texting && assistant) throw new HttpError(403, "An AI assistant doesn't send text campaigns. Send it from Crewtavo.");
+  if (texting && assistant) throw new HttpError(403, "An AI assistant doesn't send text campaigns. Send it from Field-27.");
   if (emails) {
     await requireCampaignEmail(env, companyId);
     await requireSenderAddress(db, companyId);
@@ -537,7 +537,7 @@ export async function startCampaign(env: Env, db: Db, companyId: string, id: str
     throw new HttpError(
       400,
       matched.length
-        ? "Everyone in this audience has an email an AI assistant put on file, so an assistant doesn't send to them. Send it from Crewtavo instead."
+        ? "Everyone in this audience has an email an AI assistant put on file, so an assistant doesn't send to them. Send it from Field-27 instead."
         : texting && !emails
           ? "No one in this audience can be texted. Texts go to clients who agreed in writing to marketing texts, with a mobile number, who haven't texted STOP."
           : "No one matches this audience. Clients need an email address and must not have unsubscribed.",
@@ -594,7 +594,7 @@ export async function startCampaign(env: Env, db: Db, companyId: string, id: str
     emails: audience.length,
     texts: textAudience.length,
     ...(quiet ? { texts_wait_until: quiet } : {}),
-    ...(leftOut ? { left_out: leftOut, note: `${leftOut} ${leftOut === 1 ? "client has an email" : "clients have emails"} an AI assistant put on file, so ${leftOut === 1 ? "it isn't" : "they aren't"} sent this. Send to them from Crewtavo.` } : {}),
+    ...(leftOut ? { left_out: leftOut, note: `${leftOut} ${leftOut === 1 ? "client has an email" : "clients have emails"} an AI assistant put on file, so ${leftOut === 1 ? "it isn't" : "they aren't"} sent this. Send to them from Field-27.` } : {}),
   };
 }
 

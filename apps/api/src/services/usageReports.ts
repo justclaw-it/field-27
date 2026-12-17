@@ -9,7 +9,7 @@
  * Off for the whole server with CREWTAVO_USAGE_REPORTS=off, and never sent from the demo or a
  * development copy (usageReportsAllowed).
  *
- * The same choices decide whether the server's errors go to Crewtavo's own error tracker
+ * The same choices decide whether the server's errors go to Field-27's own error tracker
  * (lib/monitoring.ts): refreshErrorReports reads them at start, every hour and as an owner changes
  * them, and errors go only while every business here lets them (errorReportsOn).
  */
@@ -128,8 +128,8 @@ async function tellOwners(admin: Db, companyId: string) {
     company_id: companyId,
     user_id: o.user_id,
     kind: "usage_reports",
-    title: "Crewtavo now sends anonymous usage and error reports",
-    body: "Once a day, which parts of Crewtavo you use and where people hit problems, as counts; and errors as they happen, with emails, phone numbers and your web address taken out. Never your clients' details, amounts or messages. It starts in a week; you can see it or turn it off in Settings → Your data.",
+    title: "Field-27 now sends anonymous usage and error reports",
+    body: "Once a day, which parts of Field-27 you use and where people hit problems, as counts; and errors as they happen, with emails, phone numbers and your web address taken out. Never your clients' details, amounts or messages. It starts in a week; you can see it or turn it off in Settings → Your data.",
     link: "/settings?tab=data",
   }));
   const { error } = await admin.from("notifications").insert(rows);
@@ -163,7 +163,7 @@ export async function sendUsageReports(env: Env, admin: Db, now = new Date()): P
     const report = await collectUsageReport(env, admin, company, id, takeProblems(company.id, companies.length === 1), now);
     const ok = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "User-Agent": `Crewtavo/${report.version}` },
+      headers: { "Content-Type": "application/json", "User-Agent": `Field-27/${report.version}` },
       body: JSON.stringify(report),
       signal: AbortSignal.timeout(10_000),
     }).then((res) => res.ok, () => false);
@@ -177,7 +177,7 @@ export async function sendUsageReports(env: Env, admin: Db, now = new Date()): P
 }
 
 /**
- * Whether this server's errors may go to Crewtavo, as its businesses' owners chose (errorReportsOn),
+ * Whether this server's errors may go to Field-27, as its businesses' owners chose (errorReportsOn),
  * for lib/monitoring.ts. When they can't be read, what it was stays.
  */
 export async function refreshErrorReports(admin: Db, now = new Date()) {

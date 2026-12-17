@@ -1,5 +1,5 @@
 /**
- * /api/v1: Crewtavo's API for a business's own tools (Zapier, Make, n8n, a script), with a key an
+ * /api/v1: Field-27's API for a business's own tools (Zapier, Make, n8n, a script), with a key an
  * owner or admin made in Settings → API and webhooks (lib/apiKeys.ts). A documented, versioned subset,
  * not the app's own routes: list, get and add clients, requests, quotes, jobs, visits, invoices and
  * payments (docs/api.md). Lists come a page at a time and can be narrowed to what changed since a time.
@@ -7,7 +7,7 @@
  * A key reads everything here and adds only where it may (packages/core/src/api.ts). Adding is done
  * by the database's api_create_* functions with the server's key, which keep to the key's company
  * and make the app's own checks (20261211120000_api_keys_and_webhooks.sql). Nothing here makes a link
- * that opens Crewtavo without signing in (Client Hub, quote or invoice pages): a key never gets one,
+ * that opens Field-27 without signing in (Client Hub, quote or invoice pages): a key never gets one,
  * as an AI assistant never does (lib/noAssistants.ts).
  *
  * Errors are {"error": {"code", "message"}}, with the HTTP status a client library expects.
@@ -46,9 +46,9 @@ apiV1.onError((error, c) => {
   if (error instanceof HTTPException) return apiError(c, error.status, error.message);
   console.error(error);
   reportError(error, { route: c.req.routePath, method: c.req.method, api: API_VERSION });
-  return apiError(c, 500, "Something went wrong on Crewtavo's side. Try again.");
+  return apiError(c, 500, "Something went wrong on Field-27's side. Try again.");
 });
-apiV1.notFound((c) => apiError(c, 404, "There's nothing at that address in Crewtavo's API. See the API reference for what there is."));
+apiV1.notFound((c) => apiError(c, 404, "There's nothing at that address in Field-27's API. See the API reference for what there is."));
 
 // Every route here takes a key, and only a key.
 apiV1.use("/v1/*", requireApiKey);
@@ -203,8 +203,8 @@ const SCHEMAS: Record<ApiResource, z.ZodType> = {
       title: text(200).min(3),
       details: text(4000).optional(),
     })
-    .refine((b) => Boolean(b.client_id) !== Boolean(b.client), "Give either client_id, for a client already in Crewtavo, or client, to add one.")
-    .refine((b) => !(b.client && b.property_id), "property_id is for a client already in Crewtavo. A new client brings its property in client.property."),
+    .refine((b) => Boolean(b.client_id) !== Boolean(b.client), "Give either client_id, for a client already in Field-27, or client, to add one.")
+    .refine((b) => !(b.client && b.property_id), "property_id is for a client already in Field-27. A new client brings its property in client.property."),
   quotes: z.object({
     id: ownId,
     client_id: z.uuid(),

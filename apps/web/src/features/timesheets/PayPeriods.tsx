@@ -7,7 +7,7 @@
  * the rates: Commissions.tsx) and the mileage paid back with it (business trips in their own cars,
  * where the business pays mileage back: Settings → Company → Time clock), each drawn only where it
  * comes to something. Then marking them paid once the business has paid them through its own payroll
- * or bank, and the periods paid before. Crewtavo moves no money. The same work as AI assistants' pay
+ * or bank, and the periods paid before. Field-27 moves no money. The same work as AI assistants' pay
  * tools (apps/api/src/services/pay.ts).
  */
 import { breakPay, SHORT_BREAK_MINUTES, type BreakPay } from "@crewtavo/core/breaks";
@@ -342,7 +342,7 @@ export function PayPeriods({ header, team, onOpenWeek }: { header: (actions: Rea
                 {d.people.some((p) => (p.already_paid_hours ?? 0) > 0) && " Hours already paid with another period aren't counted again."}
                 {d.mileage_rate != null && ` Business trips in their own cars are paid back on top, at ${perUnit(d.mileage_rate)} a${unit === "mi" ? " mile" : " kilometre"}; trips in a company truck aren't.`}
                 {(d.mileage_carried ?? 0) > 0 && ` ${t("{distance} of the mileage is from trips logged for days that had already been paid, so this period pays them back.", { distance: distanceLabel(d.mileage_carried!, unit) })}`}
-                {" "}Crewtavo moves no money: mark the period paid once you&apos;ve paid everyone.
+                {" "}Field-27 moves no money: mark the period paid once you&apos;ve paid everyone.
               </p>
             </section>
           </>
@@ -395,7 +395,7 @@ function MarkPaidDialog({ summary, people, onClose, onSaved }: { summary: Summar
     },
   });
   return (
-    <Dialog open onClose={onClose} title="Mark paid" description={`${people.length} ${people.length === 1 ? "person" : "people"}, ${formatMoney(total)}. Record this after you've paid them: Crewtavo doesn't send money. Their time, piece pay${trips ? ", commission and trips" : " and commission"} in this period are then locked.`}>
+    <Dialog open onClose={onClose} title="Mark paid" description={`${people.length} ${people.length === 1 ? "person" : "people"}, ${formatMoney(total)}. Record this after you've paid them: Field-27 doesn't send money. Their time, piece pay${trips ? ", commission and trips" : " and commission"} in this period are then locked.`}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }}>
         <Field label="How they were paid">
           <Select className="select" value={method} onChange={(e) => setMethod(e.target.value as typeof method)}>

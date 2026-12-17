@@ -27,7 +27,7 @@ export type LimitSource = "person" | "role" | null;
 
 /** One person's files that are still in use (the Trash doesn't count toward a person's limit). */
 export interface StoragePerson {
-  /** Null for files no one in particular added (from a public form or a one-time link): "Uploaded by Crewtavo". */
+  /** Null for files no one in particular added (from a public form or a one-time link): "Uploaded by Field-27". */
   user_id: string | null;
   name: string;
   /** Null for someone no longer on the team who still has files here. */
@@ -70,7 +70,7 @@ export interface StorageRailway {
   pricePerGbMonth: number | null;
 }
 
-/** GET /api/storage: the overview, plus Railway's side (null when this Crewtavo isn't on Railway or can't read it). */
+/** GET /api/storage: the overview, plus Railway's side (null when this Field-27 isn't on Railway or can't read it). */
 export interface StorageReport extends StorageOverview {
   railway: StorageRailway | null;
   /** Owners and admins: what files may cost a month, when the limit is set that way. */
@@ -207,7 +207,7 @@ const AREAS: Record<string, string> = {
   other: "Other files",
 };
 
-/** A folder's name for people: "Visit photos"; one Crewtavo doesn't know by its own name. */
+/** A folder's name for people: "Visit photos"; one Field-27 doesn't know by its own name. */
 export function areaLabel(area: string): string {
   const known = AREAS[area];
   if (known) return known;

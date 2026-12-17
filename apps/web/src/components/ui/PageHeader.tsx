@@ -2,12 +2,12 @@ import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
 
-/** Sets the browser tab title, e.g. "Quotes · Crewtavo". */
+/** Sets the browser tab title, e.g. "Quotes · Field-27". */
 export function useDocumentTitle(title: string | null | undefined) {
   useEffect(() => {
     if (!title) return;
     const previous = document.title;
-    document.title = `${title} · Crewtavo`;
+    document.title = `${title} · Field-27`;
     return () => {
       document.title = previous;
     };

@@ -11,7 +11,7 @@ export const CUSTOM_FIELD_RECORDS = ["client", "property", "job", "quote", "invo
 export type CustomFieldRecord = (typeof CUSTOM_FIELD_RECORDS)[number];
 export const CUSTOM_FIELD_TYPES = ["text", "number", "date", "choice", "yes_no"] as const;
 export type CustomFieldType = (typeof CUSTOM_FIELD_TYPES)[number];
-/** Keys Crewtavo keeps for itself: the client import's old-system ID. Never a field, never shown. */
+/** Keys Field-27 keeps for itself: the client import's old-system ID. Never a field, never shown. */
 export const RESERVED_FIELD_KEYS: readonly string[] = ["source_id"];
 export const CUSTOM_FIELD_LIMITS = { label: 80, text: 1000, choices: 50, choice: 80 } as const;
 

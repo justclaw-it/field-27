@@ -1,7 +1,7 @@
 /**
  * Settings → Web address (services/address.ts): moving an instance to the owner's own address.
  *   GET    /api/address                  where things stand, with live DNS checks
- *   POST   /api/address/check            what Crewtavo can tell about an address before starting
+ *   POST   /api/address/check            what Field-27 can tell about an address before starting
  *   POST   /api/address/start            start setting up an address (password)
  *   POST   /api/address/finish           check again now (and switch over if it's ready)
  *   DELETE /api/address                  stop setting it up
@@ -9,7 +9,7 @@
  *   GET    /.well-known/crewtavo-instance  this instance's fingerprint (lib/address.ts)
  * Only owners and admins, and only in an instance (one business per deployment); only the owner
  * chooses a new address. Railway access,
- * which lets Crewtavo add the address and switch over by itself, is routes/railway.ts. The address
+ * which lets Field-27 add the address and switch over by itself, is routes/railway.ts. The address
  * is where every reset, invite and client link points, so choosing one asks for the person's
  * password, as connecting Railway does: a session left open somewhere can't move it.
  */
@@ -31,7 +31,7 @@ export const address = new Hono<AppEnv>();
 export const addressWellKnown = new Hono<AppEnv>();
 
 const instanceOnly = createMiddleware<AppEnv>(async (c, next) => {
-  if (c.env.CREWTAVO_SINGLE_COMPANY !== "1") throw new HttpError(404, "A web address is set for a whole Crewtavo instance, so it isn't available here.");
+  if (c.env.CREWTAVO_SINGLE_COMPANY !== "1") throw new HttpError(404, "A web address is set for a whole Field-27 instance, so it isn't available here.");
   await next();
 });
 const admins = [instanceOnly, requireUser, requireCompany(ADMINS, "settings")] as const;
@@ -45,9 +45,9 @@ function plain(error: unknown): never {
 const domainBody = z.object({ domain: z.string().trim().min(1).max(300) });
 
 /** Choosing the address as anyone but the owner. */
-export const OWNER_CHOOSES = "Only the owner can choose Crewtavo's web address, since every link it sends points there, the owner's own password resets included.";
+export const OWNER_CHOOSES = "Only the owner can choose Field-27's web address, since every link it sends points there, the owner's own password resets included.";
 /** Choosing the address without the password. */
-export const ADDRESS_PASSWORD = "Enter your password to change Crewtavo's web address.";
+export const ADDRESS_PASSWORD = "Enter your password to change Field-27's web address.";
 /** Connecting Railway, which switches the address by itself, without the password. */
 export const RAILWAY_PASSWORD = "Enter your password to connect Railway.";
 /** The password a request carries, if any (checked by confirmAddressChange). */
@@ -55,7 +55,7 @@ export const passwordField = z.string().max(200).optional();
 
 /**
  * The person's own password (lib/auth.ts confirmPassword), before anything that can move where
- * Crewtavo's links point: choosing an address here, and giving Crewtavo Railway access
+ * Field-27's links point: choosing an address here, and giving Field-27 Railway access
  * (routes/railway.ts), which switches over by itself. One count of tries for both.
  */
 export async function confirmAddressChange(c: Context<AppEnv>, given: string | undefined, missing = ADDRESS_PASSWORD) {

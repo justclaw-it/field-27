@@ -1,12 +1,12 @@
 /**
- * The one-time notice of what Crewtavo collects about where a worker is, and whether this phone
+ * The one-time notice of what Field-27 collects about where a worker is, and whether this phone
  * may read its position yet. Two things are said, each acknowledged once per person and company
  * (worker_notices, with the date: supabase/migrations/20261113001810_location_notice.sql):
  *
  *   clock_location      Where they are is saved when they clock in and out (the company keeps
  *                       that unless it turned it off: Settings → Company → Time clock).
  *   clock_at_property   With the clock at the property on, the phone compares its position with
- *                       the property while Crewtavo is open, without saving it.
+ *                       the property while Field-27 is open, without saving it.
  *
  * Until the notice is acknowledged the phone's position isn't read for either: a clock tap goes
  * through with no place (`NOT_YET`), and the clock at the property stays off. Nobody's clock ever

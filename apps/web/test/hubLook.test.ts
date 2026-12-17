@@ -1,5 +1,5 @@
 /**
- * The Client Hub's look: the business's own color, never Crewtavo's green, and buttons that can't be
+ * The Client Hub's look: the business's own color, never Field-27's green, and buttons that can't be
  * pressed yet looking it (the shared .btn:disabled rule must still win inside the Hub).
  */
 import { readFileSync } from "node:fs";
@@ -10,7 +10,7 @@ const css = readFileSync(new URL("../src/styles/features.css", import.meta.url),
 const hub = css.slice(css.indexOf("Customer portal (Client Hub)"), css.indexOf("/* ---------- Jobs and equipment"));
 
 describe("the Client Hub's colors", () => {
-  it("falls back to the navy the paper prints in, not Crewtavo's green, for a business with no brand color", () => {
+  it("falls back to the navy the paper prints in, not Field-27's green, for a business with no brand color", () => {
     expect(page).toContain("const brand = documentColor({ color: null }, { branding: d?.company.branding ?? null });");
     expect(page).not.toContain('"#3b7d23"');
   });

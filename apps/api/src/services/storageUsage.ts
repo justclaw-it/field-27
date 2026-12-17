@@ -7,7 +7,7 @@
  *    storage move finishes, and written with storage_set_default (the server's alone), which keeps
  *    every other setting as it is. Off Railway, or once Railway isn't connected, there's no default
  *    (one Railway gave earlier no longer says anything true); the same when Railway answers but
- *    what it says gives no default (a plan Crewtavo doesn't know). Only while Railway can't be
+ *    what it says gives no default (a plan Field-27 doesn't know). Only while Railway can't be
  *    reached for a moment does the last default stay.
  *  - what a GB costs where files are now, and the most a monthly amount can buy there
  *    (storage_set_rate, alongside the default), so a limit set in dollars on Railway
@@ -32,7 +32,7 @@ import type { Db } from "../lib/supabase";
 import { projectDetails, RailwayError, serviceVariables, volumeSizes, type RailwayAccess } from "../integrations/railway";
 import { railwayAccess } from "./railway";
 
-/** Where this Crewtavo's files live on Railway, for the default limit and what it costs. */
+/** Where this Field-27's files live on Railway, for the default limit and what it costs. */
 export interface RailwayStorage {
   backend: StorageBackend | null;
   plan: RailwayPlan | null;
@@ -64,7 +64,7 @@ const planOf = (plan: string | null | undefined): RailwayPlan | null => {
 /**
  * The storage service's backend, plan and volume, from Railway: only the parts the hint doesn't
  * have. `answered`: Railway gave every part the default needs, so a part that's missing is missing
- * (no storage service, a plan Crewtavo doesn't know), not just unread for now (Railway refused or
+ * (no storage service, a plan Field-27 doesn't know), not just unread for now (Railway refused or
  * didn't answer, here or in the caller's own read: a null in the hint).
  */
 async function readFacts(env: Env, access: RailwayAccess, hint: StorageFactsHint): Promise<Omit<RailwayStorage, "pricePerGbMonth"> & { answered: boolean }> {
@@ -130,7 +130,7 @@ export function forgetStorageFacts(companyId?: string) {
 }
 
 /**
- * Reads where this Crewtavo's files live from Railway (what the hint doesn't already say) and keeps
+ * Reads where this Field-27's files live from Railway (what the hint doesn't already say) and keeps
  * the company's default limit to match. Null when it isn't on Railway or Railway isn't connected,
  * and then there's no default limit: one Railway gave before is cleared. Never throws: Settings and
  * the tasks carry on without it.
@@ -177,7 +177,7 @@ export async function keepStorageDefault(
         // The gateway reads the limit again at the next upload (uploads still arriving stay counted).
         else forgetStorageReadings();
       } else if (answered) {
-        // Railway answered, and what it said gives no default (a plan Crewtavo doesn't know, say).
+        // Railway answered, and what it said gives no default (a plan Field-27 doesn't know, say).
         await clearDefault(admin, companyId);
       }
       // Otherwise Railway couldn't be reached just now: the last default stays until it can.
@@ -237,7 +237,7 @@ const keyOf = (share: number) => String(Math.round(share * 100));
 export function storageWarning(share: number, used: number, limit: number): { title: string; body: string } {
   const full = used >= limit;
   const percent = Math.floor((used / limit) * 100);
-  const title = full ? "Crewtavo's storage is full" : share >= 0.95 ? `Crewtavo's storage is almost full (${percent}%)` : `Crewtavo's storage is ${percent}% full`;
+  const title = full ? "Field-27's storage is full" : share >= 0.95 ? `Field-27's storage is almost full (${percent}%)` : `Field-27's storage is ${percent}% full`;
   const refused = full
     ? "New files in Drive, plans, guides and chat are being turned away until there's room."
     : "When it's full, nobody can add files to Drive, plans, guides or chat.";

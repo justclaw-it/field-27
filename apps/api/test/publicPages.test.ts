@@ -3,7 +3,7 @@
  * the public use: the booking form, the referral page, the unsubscribe page and a website form's
  * own pages each get it when it's set, as a plain web address, and nothing when it isn't. And the
  * referral page tells the friend when the person recommending gets a credit. Those three pages also
- * get the business's brand color and logo, so they wear its look rather than Crewtavo's.
+ * get the business's brand color and logo, so they wear its look rather than Field-27's.
  * PostgREST is a stand-in answering over fetch.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";

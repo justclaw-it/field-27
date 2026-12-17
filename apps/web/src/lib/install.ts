@@ -1,8 +1,8 @@
 /**
- * Installing Crewtavo as an app on this device. Chrome and Edge (on Android, and on computers) offer
+ * Installing Field-27 as an app on this device. Chrome and Edge (on Android, and on computers) offer
  * an install prompt, which we hold on to and open from our own button. Safari on an iPhone or iPad
  * has no prompt: the crew get a tip instead (Share, then Add to Home Screen). Nothing shows once
- * Crewtavo runs as an installed app, nor on the pages clients see. The crew can put the tip away for
+ * Field-27 runs as an installed app, nor on the pages clients see. The crew can put the tip away for
  * good on this device; Settings keeps the button. Once installed, the app doesn't zoom.
  */
 import { useSyncExternalStore } from "react";
@@ -15,7 +15,7 @@ interface InstallPrompt extends Event {
 
 export type InstallHint = "prompt" | "ios" | null;
 
-/** Pages clients see (their hub, booking forms, referral and unsubscribe links, a job showcase): never about installing Crewtavo. */
+/** Pages clients see (their hub, booking forms, referral and unsubscribe links, a job showcase): never about installing Field-27. */
 const CLIENT_FACING = /^\/(hub|book|u|refer|s|g)(\/|$)/;
 const DISMISSED = "crewtavo.install-tip.dismissed";
 
@@ -29,7 +29,7 @@ interface Device {
 export const isIos = (device: Device = navigator) =>
   /iPad|iPhone|iPod/.test(device.userAgent) || (device.platform === "MacIntel" && device.maxTouchPoints > 1);
 
-/** Safari itself, the only browser on an iPhone that can add Crewtavo to the Home Screen with the tip's steps (not Chrome, Firefox or an app's built-in browser). */
+/** Safari itself, the only browser on an iPhone that can add Field-27 to the Home Screen with the tip's steps (not Chrome, Firefox or an app's built-in browser). */
 export const isIosSafari = (device: Device = navigator) =>
   isIos(device) && /Version\/[\d.]+.*Safari\//.test(device.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|YaBrowser|DuckDuckGo|FBAN|FBAV|Instagram|Line\//.test(device.userAgent);
 
@@ -74,7 +74,7 @@ function subscribe(listener: () => void) {
 }
 
 /**
- * Listen for the browser's install prompt and for Crewtavo being installed. Call once, early (the
+ * Listen for the browser's install prompt and for Field-27 being installed. Call once, early (the
  * prompt can come before the screens load). Holding the prompt also keeps the browser's own install
  * banner away, the pages clients see included.
  */
@@ -101,7 +101,7 @@ export function currentInstallHint(): InstallHint {
 
 export const useInstallHint = () => useSyncExternalStore(subscribe, currentInstallHint);
 
-/** Open the browser's install prompt. True when the person installed Crewtavo. */
+/** Open the browser's install prompt. True when the person installed Field-27. */
 export async function installApp(): Promise<boolean> {
   const prompt = held;
   if (!prompt) return false;

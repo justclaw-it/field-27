@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { bugReportUrl, deviceName } from "../src/lib/problemReport";
+import { bugReportUrl, deviceName, SUPPORT_EMAIL } from "../src/lib/problemReport";
 
+// Field-27: problem reports are an email to Two7 Design support, not a public GitHub issue.
 const CHROME_WINDOWS = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const SAFARI_IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
 
-const fields = (url: string) => Object.fromEntries(new URL(url).searchParams);
+function mail(url: string) {
+  expect(url.startsWith(`mailto:${SUPPORT_EMAIL}?`)).toBe(true);
+  const q = new URLSearchParams(url.slice(url.indexOf("?") + 1));
+  return { subject: q.get("subject") ?? "", body: q.get("body") ?? "" };
+}
 
-describe("reporting a problem on GitHub", () => {
+describe("reporting a problem to Two7 Design support", () => {
   it("names the browser and the device in a few words", () => {
     expect(deviceName(CHROME_WINDOWS)).toBe("Chrome on Windows");
     expect(deviceName(SAFARI_IPHONE)).toBe("Safari on iPhone");
@@ -14,10 +19,15 @@ describe("reporting a problem on GitHub", () => {
     expect(deviceName("curl/8.0")).toBe("");
   });
 
+  it("goes to mike@two7.design", () => {
+    expect(SUPPORT_EMAIL).toBe("mike@two7.design");
+  });
+
   it("from Help, fills in the version and the device", () => {
-    const url = bugReportUrl({ version: "0.5.75" }, CHROME_WINDOWS);
-    expect(url.startsWith("https://github.com/jviars/crewtavo/issues/new?")).toBe(true);
-    expect(fields(url)).toEqual({ template: "bug_report.yml", version: "0.5.75", device: "Chrome on Windows" });
+    const m = mail(bugReportUrl({ version: "0.5.75" }, CHROME_WINDOWS));
+    expect(m.subject).toBe("Field-27 problem report");
+    expect(m.body).toContain("Version: 0.5.75");
+    expect(m.body).toContain("Device: Chrome on Windows");
   });
 
   it("from the error screen, fills in what it said, with the screen's ids and personal details taken out", () => {
@@ -30,19 +40,18 @@ describe("reporting a problem on GitHub", () => {
       },
       SAFARI_IPHONE,
     );
-    const f = fields(url);
-    expect(f.title).toBe("Something went wrong on /clients/:id");
-    expect(f.what).toContain('Crewtavo showed "Something went wrong" on the /clients/:id screen.');
-    expect(f.logs).toContain("Screen: /clients/:id");
-    expect(f.logs).toContain("Time: 2026-12-10T15:04:05.000Z");
-    expect(f.logs).toContain("TypeError: can't read 'name' of undefined");
-    for (const secret of ["helen@example.com", "540-555-0199", "eyJhbGci", "8b3e6c1d"]) expect(url).not.toContain(encodeURIComponent(secret).slice(0, 8));
-    expect(f.device).toBe("Safari on iPhone");
+    const m = mail(url);
+    expect(m.subject).toBe("Something went wrong on /clients/:id");
+    expect(m.body).toContain('Field-27 showed "Something went wrong" on the /clients/:id screen.');
+    expect(m.body).toContain("Screen: /clients/:id");
+    expect(m.body).toContain("Time: 2026-12-10T15:04:05.000Z");
+    expect(m.body).toContain("TypeError: can't read 'name' of undefined");
+    expect(m.body).toContain("Device: Safari on iPhone");
+    for (const secret of ["helen@example.com", "540-555-0199", "eyJhbGci", "8b3e6c1d"]) expect(m.body).not.toContain(secret);
   });
 
-  it("keeps a long error short enough for GitHub's address", () => {
-    const url = bugReportUrl({ pathname: "/jobs", error: "x".repeat(10_000) }, CHROME_WINDOWS);
-    expect(fields(url).logs!.length).toBeLessThanOrEqual(3010);
-    expect(url.length).toBeLessThan(8000);
+  it("keeps a long error short enough for a mail link", () => {
+    const m = mail(bugReportUrl({ pathname: "/jobs", error: "x".repeat(10_000) }, CHROME_WINDOWS));
+    expect(m.body.length).toBeLessThanOrEqual(3200);
   });
 });

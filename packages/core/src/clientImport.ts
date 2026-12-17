@@ -2,7 +2,7 @@
  * Bringing clients and their properties in from somewhere else: a spreadsheet in the browser
  * (Clients → Import; Jobber's Clients and Properties exports and most other tools') or rows an AI
  * assistant read from one (the import_clients tool). Both group rows into clients and match them
- * against the clients already in Crewtavo the same way:
+ * against the clients already in Field-27 the same way:
  *   - rows with the same client ID from the old system, email, or name are one client;
  *   - a client already here is found by that old-system ID (kept in custom_fields.source_id), then
  *     by email, then by name when the row has no email; it isn't duplicated, it gets any new
@@ -16,7 +16,7 @@ import { checkCustomValue, fieldForHeader, mergeCustomValues, type CustomFieldDe
 export const CLIENT_STATUSES = ["lead", "active", "archived"] as const;
 export type ClientStatus = (typeof CLIENT_STATUSES)[number];
 
-/** A spreadsheet's status, in Crewtavo's words: Active, Inactive, Archived, Lead, Prospect... Null when it isn't one. */
+/** A spreadsheet's status, in Field-27's words: Active, Inactive, Archived, Lead, Prospect... Null when it isn't one. */
 export function clientStatus(value: string | null | undefined): ClientStatus | null {
   const v = (value ?? "").trim().toLowerCase();
   if (!v) return null;

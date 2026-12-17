@@ -1,5 +1,5 @@
 /**
- * Texts to someone who asked for them to stop: Crewtavo doesn't send them. Two records hold it:
+ * Texts to someone who asked for them to stop: Field-27 doesn't send them. Two records hold it:
  *
  * - clients.sms_opt_out_at, for a client's own phone, as it always was. It's what the office sees
  *   on the client ("Texts off"), and what review asks and automations go by.
@@ -8,7 +8,7 @@
  *   it, whoever it's kept under.
  *
  * A number gets there four ways (sms_stops.source): the person texted STOP ("keyword"), Twilio
- * refused a text because they had ("carrier": a STOP Crewtavo never saw), they texted words that
+ * refused a text because they had ("carrier": a STOP Field-27 never saw), they texted words that
  * plainly ask to stop ("phrase", core asksToStopTexts), or someone in the office turned texts off
  * because the person asked by phone, email or in person ("office", setTexts below). Each change is
  * kept in sms_stop_changes with who or what made it.
@@ -158,11 +158,11 @@ export async function numberOptedOut(admin: Db, companyId: string, to: string): 
 export const textsOffRefusal = (name: string) => `${textsOffReason(name)} Send it by email instead.`;
 
 /** Why a text to any other stopped number isn't sent, when someone sends it by hand. */
-export const numberStoppedRefusal = (to: string) => `${to} asked not to be texted, so Crewtavo can't text it.`;
+export const numberStoppedRefusal = (to: string) => `${to} asked not to be texted, so Field-27 can't text it.`;
 
 /**
  * A number someone typed on a public form: kept on the client as where it came from, when it's
- * the number on their record. On Crewtavo's own forms (a booking form, a referral page) it's typed
+ * the number on their record. On Field-27's own forms (a booking form, a referral page) it's typed
  * under the line that says the business may text it (core textDisclosure); a form on the
  * business's own website is its own to word. A form's word outranks "entered by the office"; an earlier form's is kept, as
  * the first time they agreed. Never stops the request it came with.

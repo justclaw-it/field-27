@@ -32,7 +32,7 @@ export interface BackupEntry {
 
 /** What Settings → Your data shows before the owner types their password. */
 export interface BackupStatus {
-  /** False where this Crewtavo can't make backups; `unavailable` says why. */
+  /** False where this Field-27 can't make backups; `unavailable` says why. */
   available: boolean;
   unavailable: string | null;
   running: boolean;

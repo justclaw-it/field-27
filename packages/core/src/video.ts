@@ -12,7 +12,7 @@ export interface VideoEmbed {
   title: string;
 }
 
-// Core builds without DOM or Node types; every runtime Crewtavo runs in has URL.
+// Core builds without DOM or Node types; every runtime Field-27 runs in has URL.
 interface Params { get(name: string): string | null }
 interface Link { protocol: string; hostname: string; pathname: string; hash: string; searchParams: Params }
 declare const URL: new (input: string) => Link;

@@ -3,7 +3,7 @@
  * their own paperwork. The office texts or emails them a one-time link (or copies it), sees whether
  * they've used it, and can take it away. There's no password: the link signs them in and they stay
  * signed in on their phone. A link works once, within a day, and making a new one stops the last one
- * working, so the office is told before it makes another. Someone with their own Crewtavo account
+ * working, so the office is told before it makes another. Someone with their own Field-27 account
  * gets access but no link (`shared`). On a new phone they get a code by text or email to what's on
  * their record, or a new link (newPhone.ts). Two switches set what their sign-in shows: the client's
  * phone and email, and a clock for their hours. On the sub's page (Sub-Page.dc.html) it reads as a
@@ -125,7 +125,7 @@ export function SubAccessCard({ sub }: { sub: Sub }) {
           {!sub.active ? (
             <li><Icon name="archive" size={16} /><span>Turned off: they can't sign in. Turn them back on to give them a sign-in.</span></li>
           ) : a?.shared ? (
-            <li><Icon name="user" size={16} /><span>They already have their own Crewtavo sign-in, so there's no link to send. They sign in as they usually do, and {session.company.name} is there.</span></li>
+            <li><Icon name="user" size={16} /><span>They already have their own Field-27 sign-in, so there's no link to send. They sign in as they usually do, and {session.company.name} is there.</span></li>
           ) : (
             <li>
               <Icon name="check" size={16} />

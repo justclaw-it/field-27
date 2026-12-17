@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Marketing on its Apps page, once it's installed: who has it, and its four tabs as rows,
+ * Field-27 - Marketing on its Apps page, once it's installed: who has it, and its four tabs as rows,
  * each saying what's set up there. Installing and uninstalling it is
  * features/marketing/useMarketingSwitch.ts. An admin who connects apps without the marketing area
  * manages it here but can't open Marketing, so the tabs aren't links for them: the page says who has

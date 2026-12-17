@@ -9,7 +9,7 @@
  * A calendar can also come from an uploaded file (an export). It's read once, for the next year,
  * and only changes when it's uploaded again.
  *
- * With Google Calendar connected, visits can also go onto a calendar Crewtavo makes in that
+ * With Google Calendar connected, visits can also go onto a calendar Field-27 makes in that
  * account: the outbox (see the calendar_sync migration) brings each change across.
  */
 import type { IncomingMessage } from "node:http";
@@ -101,7 +101,7 @@ export async function fetchIcs(link: string | URL): Promise<string> {
   let url = typeof link === "string" ? normalizeLink(link) : link;
   for (let hop = 0; hop < 5; hop++) {
     if (privateHost(url)) throw new CalendarError(PRIVATE);
-    const headers: Record<string, string> = { Accept: "text/calendar, text/plain;q=0.9, */*;q=0.5", "Accept-Encoding": "gzip, br", "User-Agent": "Crewtavo calendar sync" };
+    const headers: Record<string, string> = { Accept: "text/calendar, text/plain;q=0.9, */*;q=0.5", "Accept-Encoding": "gzip, br", "User-Agent": "Field-27 calendar sync" };
     const target = new URL(url);
     // A link with a name and password in it (some self-hosted calendars) signs in with them.
     if (target.username || target.password) {
@@ -167,7 +167,7 @@ async function gcal(env: Env, admin: Db, companyId: string, method: "GET" | "POS
     const message = String(json.error?.message ?? response.statusText ?? "");
     const reasons = JSON.stringify([json.error?.errors, json.error?.details]);
     if (response.status === 403 && /insufficient|ACCESS_TOKEN_SCOPE/i.test(`${message} ${reasons}`)) {
-      // Connected before Crewtavo asked for these permissions (or they were unticked at sign-in).
+      // Connected before Field-27 asked for these permissions (or they were unticked at sign-in).
       await noteFailedWrite(
         admin.from("integrations").update({ status: "error", last_error: "Reconnect Google Calendar to allow reading calendars and adding visits." }).eq("company_id", companyId).eq("provider", "google_calendar"),
         "ask for Google Calendar to be reconnected",
@@ -187,7 +187,7 @@ export interface GoogleCalendar {
   primary: boolean;
 }
 
-/** The calendars in the connected account that we can read, except the one Crewtavo writes visits to. */
+/** The calendars in the connected account that we can read, except the one Field-27 writes visits to. */
 export async function listGoogleCalendars(env: Env, admin: Db, companyId: string, skip?: string | null): Promise<GoogleCalendar[]> {
   const calendars: GoogleCalendar[] = [];
   let page: string | undefined;
@@ -443,13 +443,13 @@ export async function syncDueCalendars(env: Env, admin: Db) {
 /** Google event IDs allow 0-9 and a-v; a visit's UUID in hex fits, so each visit has a fixed event ID. */
 export const googleEventId = (visitId: string) => `ctv${visitId.replace(/-/g, "").toLowerCase()}`;
 
-/** Make the "<Company> (Crewtavo)" calendar in the connected account. Returns its ID. */
+/** Make the "<Company> (Field-27)" calendar in the connected account. Returns its ID. */
 export async function createVisitsCalendar(env: Env, admin: Db, companyId: string): Promise<{ id: string; name: string }> {
   const { data: company } = await admin.from("companies").select("name, timezone").eq("id", companyId).single();
-  const name = clip(`${company?.name ?? "Crewtavo"} visits`, 80);
+  const name = clip(`${company?.name ?? "Field-27"} visits`, 80);
   const created = (await gcal(env, admin, companyId, "POST", "/calendars", {
     summary: name,
-    description: "Visits from Crewtavo, kept up to date as the schedule changes. Changes made here aren't copied back.",
+    description: "Visits from Field-27, kept up to date as the schedule changes. Changes made here aren't copied back.",
     timeZone: company?.timezone ?? "UTC",
   }))!;
   return { id: String(created.id), name };
@@ -473,7 +473,7 @@ export async function deleteVisitsCalendar(env: Env, admin: Db, companyId: strin
   }
 }
 
-/** Put one visit on (or take it off) the visits calendar, so Google matches Crewtavo. */
+/** Put one visit on (or take it off) the visits calendar, so Google matches Field-27. */
 export async function pushVisit(env: Env, admin: Db, companyId: string, calendarId: string, visitId: string) {
   const cal = `/calendars/${encodeURIComponent(calendarId)}/events`;
   const eventId = googleEventId(visitId);
@@ -505,7 +505,7 @@ export async function pushVisit(env: Env, admin: Db, companyId: string, calendar
   const body = {
     summary: visit.status === "completed" ? `✓ ${visit.title}` : visit.title,
     location: place ? [place.line1, place.city, [place.region, place.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ") : undefined,
-    description: [job?.client?.display_name, job ? `Job #${job.number}` : null, crew ? `Crew: ${crew.name}` : null, visit.notes, link ? `Open in Crewtavo: ${link}` : null]
+    description: [job?.client?.display_name, job ? `Job #${job.number}` : null, crew ? `Crew: ${crew.name}` : null, visit.notes, link ? `Open in Field-27: ${link}` : null]
       .filter(Boolean)
       .join("\n"),
     start: timed ? { dateTime: visit.starts_at } : { date: visit.scheduled_on },
@@ -515,7 +515,7 @@ export async function pushVisit(env: Env, admin: Db, companyId: string, calendar
     // The calendar is a mirror of the schedule; reminders for every visit would be noise.
     reminders: { useDefault: false, overrides: [] },
     extendedProperties: { private: { crewtavo_visit: visit.id } },
-    ...(link ? { source: { title: "Crewtavo", url: link } } : {}),
+    ...(link ? { source: { title: "Field-27", url: link } } : {}),
   };
 
   try {

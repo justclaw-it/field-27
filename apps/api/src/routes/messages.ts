@@ -172,7 +172,7 @@ messages.post("/webhooks/twilio", async (c) => {
 });
 
 /**
- * Twilio's report on a text Crewtavo sent for this company (the StatusCallback it was given with
+ * Twilio's report on a text Field-27 sent for this company (the StatusCallback it was given with
  * the text, lib/twilio.ts twilioStatusUrl): delivered, or not and why, marked on the message
  * (services/twilioStatus.ts). Signed like an incoming text, by the company's own account or the
  * server's. Twilio wants a 200 and reads nothing from it, so a text with no message gets one too.

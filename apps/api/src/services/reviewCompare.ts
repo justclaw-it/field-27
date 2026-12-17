@@ -22,7 +22,7 @@
  *
  * How you compare (Marketing → Reviews): the business's Google rating and review count next to up
  * to five competitors'. The browser asks Google itself, with the Google key the map already uses
- * there (the company's from Settings → Maps, else this Crewtavo's GOOGLE_MAPS_BROWSER_KEY), when
+ * there (the company's from Settings → Maps, else this Field-27's GOOGLE_MAPS_BROWSER_KEY), when
  * someone presses Compare now, shows the answers, and keeps them nowhere
  * (apps/web/src/features/marketing/reviewPlaces.ts, ReviewCompare.tsx). A browser key is for
  * browsers: this server has no Places client, and sends no request in a website's name.
@@ -59,7 +59,7 @@ export async function comparisonState(admin: Db, companyId: string) {
   };
 }
 
-/** Whether there's a Google key a browser can ask with: the company's own, or this Crewtavo's browser key. */
+/** Whether there's a Google key a browser can ask with: the company's own, or this Field-27's browser key. */
 const hasBrowserKey = (env: Env, settings: unknown) => Boolean(((settings as { maps?: MapSettings } | null)?.maps?.google_key ?? "").trim() || env.GOOGLE_MAPS_BROWSER_KEY);
 
 /**
@@ -75,7 +75,7 @@ export async function setComparison(env: Env, admin: Db, companyId: string, user
   }
   const { data: company, error: failed } = await admin.from("companies").select("settings").eq("id", companyId).maybeSingle();
   if (failed || !company) throw new HttpError(404, "Company not found.");
-  if (!marketingOn(company.settings as Record<string, unknown> | null)) throw new HttpError(409, "Install Marketing - Crewtavo first.");
+  if (!marketingOn(company.settings as Record<string, unknown> | null)) throw new HttpError(409, "Install Marketing - Field-27 first.");
   if (!hasBrowserKey(env, company.settings)) throw new HttpError(400, NO_KEY);
   const { error } = await admin.from("review_comparisons").upsert({ company_id: companyId, enabled: true, enabled_by: userId });
   if (error) throw dbError(error);

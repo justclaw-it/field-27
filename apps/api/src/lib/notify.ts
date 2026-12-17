@@ -263,7 +263,7 @@ const SENDING_WARNING = {
   sms: {
     title: "Texts aren't going out",
     lead: "The last few texts didn't go.",
-    fix: "Reminders and other texts won't reach anyone until it's fixed. Check the Twilio account, and the Twilio keys this Crewtavo was set up with.",
+    fix: "Reminders and other texts won't reach anyone until it's fixed. Check the Twilio account, and the Twilio keys this Field-27 was set up with.",
   },
 };
 /** The same for a company on its own Twilio account, which it fixes itself on the Apps page. */
@@ -421,7 +421,7 @@ export function resendProblem(status: number, message: string): string {
 
 /** Development transport: Mailpit's HTTP send API. */
 async function mailpit(env: Env, message: EmailMessage & { from?: string }): Promise<SendResult> {
-  const fromMatch = (message.from || `${message.fromName ?? "Crewtavo"} <noreply@crewtavo.local>`).match(/^(.*)<(.+)>$/);
+  const fromMatch = (message.from || `${message.fromName ?? "Field-27"} <noreply@crewtavo.local>`).match(/^(.*)<(.+)>$/);
   const response = await fetch(`${env.MAILPIT_URL!.replace(/\/$/, "")}/api/v1/send`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -484,7 +484,7 @@ export interface SmsMessage {
   /**
    * Someone wrote it themselves (Messages): on Quo it's sent as them when they're on the number
    * (by their sign-in email), and the conversation stays open in Quo's inbox. Anything else
-   * Crewtavo sends by itself goes to Quo's Done view, unless the company turned that off.
+   * Field-27 sends by itself goes to Quo's Done view, unless the company turned that off.
    */
   by?: { userId: string } | null;
   /**
@@ -498,7 +498,7 @@ export interface SmsMessage {
 }
 
 /**
- * Quo's refusals, said the way the rest of Crewtavo reads a text that wasn't sent (sendProblem,
+ * Quo's refusals, said the way the rest of Field-27 reads a text that wasn't sent (sendProblem,
  * services/textsOff.ts): a number that opted out as Twilio's 21610, one that isn't a number or
  * can't get texts as Twilio's 21211 and 21612, and a key Quo no longer takes as a 401.
  */
@@ -531,7 +531,7 @@ async function quoTextOut(env: Env, account: QuoAccount, message: SmsMessage): P
   const quiet = !message.by && account.settings.quiet !== false && !(await textedLately(env, account.companyId, to));
   const sent = await postQuoText(env, account, { to, body: message.body.slice(0, 1600), quiet, senderUserId });
   if (sent.ok) {
-    // Before anything else: Quo reports every text the number sends, and this one is Crewtavo's.
+    // Before anything else: Quo reports every text the number sends, and this one is Field-27's.
     // With it, whether a message is about to be saved for the report to land on (quoKeptMark).
     const mark = message.kept ? quoKeptMark(sent.id) : null;
     const { error } = await adminClient(env)
@@ -555,7 +555,7 @@ async function quoTextOut(env: Env, account: QuoAccount, message: SmsMessage): P
   };
 }
 
-/** How far back a text from a number keeps Crewtavo's own texts to it in Quo's inbox. */
+/** How far back a text from a number keeps Field-27's own texts to it in Quo's inbox. */
 const LATELY_MS = 3 * 86_400_000;
 
 /** The number texted the company in the last few days (or that can't be told). */

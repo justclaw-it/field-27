@@ -1,7 +1,7 @@
 /**
  * Guides (the knowledge base's SOPs). An assistant writes them in Markdown, which becomes the HTML
  * the guide editor makes (markdownToGuide in packages/core). Every saved change is kept as a
- * revision, as when someone edits one in Crewtavo.
+ * revision, as when someone edits one in Field-27.
  */
 import { markdownToGuide, STAFF, type Role } from "@crewtavo/core";
 import { z } from "zod";
@@ -69,7 +69,7 @@ export const guideTools = {
         body_text: text,
         ...(a.category !== undefined && { category_id: a.category ? await categoryId(ctx, a.category) : null }),
         ...(status && { status }),
-        // Its levels are the whole list: team roles (audience_roles, set in Crewtavo) are cleared with it.
+        // Its levels are the whole list: team roles (audience_roles, set in Field-27) are cleared with it.
         ...(a.required !== undefined && { required: a.required, audience: a.required && a.audience?.length ? a.audience : null, audience_roles: null }),
         ...(a.tags && { tags: a.tags }),
       };

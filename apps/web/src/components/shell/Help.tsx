@@ -1,5 +1,5 @@
 /**
- * The ? beside the bell. Crewtavo has no support desk, so this is where people help themselves:
+ * The ? beside the bell. Field-27 has no support desk, so this is where people help themselves:
  * ask Claude or ChatGPT with the docs page for this screen attached (the same prompt as the Ask
  * buttons on crewtavo.com/docs), open the docs, the company's own guides, or connect an assistant.
  * Owners and admins, who run the server, also get a bug report on GitHub with the version filled in.
@@ -79,7 +79,7 @@ export function docsPage(pathname: string, search: string, sub = false): string 
 /** What Ask Claude and Ask ChatGPT send: the docs page (or the index of them all) and the question. */
 export function askUrl(ai: "claude" | "chatgpt", page: string | null, question: string): string {
   const docs = page ? `${DOCS}${page}.md` : "https://crewtavo.com/llms.txt";
-  const q = encodeURIComponent(`Read ${docs} and help me with this question about Crewtavo: ${question}`);
+  const q = encodeURIComponent(`Read ${docs} and help me with this question about Field-27: ${question}`);
   return ai === "claude" ? `https://claude.ai/new?q=${q}` : `https://chatgpt.com/?q=${q}`;
 }
 
@@ -159,18 +159,18 @@ export function HelpButton({ buttonClassName = "icon-btn" }: { buttonClassName?:
         <span className="sheet-grab" aria-hidden="true" />
         <h2 className="sheet-title">{t("Help")}</h2>
         <form className="help-ask" onSubmit={ask}>
-          <input id={`${id}-q`} name="question" className="input" required pattern=".*\S.*" aria-label={t("Ask AI about Crewtavo")} placeholder={t("Ask AI about Crewtavo")} autoComplete="off" />
+          <input id={`${id}-q`} name="question" className="input" required pattern=".*\S.*" aria-label={t("Ask AI about Field-27")} placeholder={t("Ask AI about Field-27")} autoComplete="off" />
           <div className="help-ask-buttons">
             <Button type="submit" value="claude" size="sm" className="grow">{t("Ask Claude")}</Button>
             <Button type="submit" value="chatgpt" size="sm" className="grow">{t("Ask ChatGPT")}</Button>
           </div>
-          <span className="help-note">{t("It reads Crewtavo's docs to answer. Leave out client names.")}</span>
+          <span className="help-note">{t("It reads Field-27's docs to answer. Leave out client names.")}</span>
         </form>
         <div className="help-list">
-          <HelpRow icon="book" title={page ? t("Docs for this screen") : t("Crewtavo docs")} href={`${DOCS}${page ? `${page}/` : ""}`} onClick={close} />
+          <HelpRow icon="book" title={page ? t("Docs for this screen") : t("Field-27 docs")} href={`${DOCS}${page ? `${page}/` : ""}`} onClick={close} />
           {!sub && <HelpRow icon="clipboard" title={t("Your company's guides")} to="/kb" onClick={close} />}
           {!sub && <HelpRow icon="sparkle" title={t("Connect Claude or ChatGPT")} to="/settings?tab=assistants" onClick={close} />}
-          {admin && <HelpRow icon="alert" title={t("Report a problem")} body={t("Public on GitHub, with no promise of a reply. Leave out client details.")} href={report} onClick={close} />}
+          {admin && <HelpRow icon="alert" title={t("Report a problem")} body={t("Emails Two7 Design support at mike@two7.design. Leave out client details.")} href={report} onClick={close} />}
         </div>
         {!admin && <p className="help-foot">{t("Stuck on something else? Ask someone at {company}.", { company: session.company.name })}</p>}
       </div>

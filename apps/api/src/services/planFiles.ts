@@ -22,7 +22,7 @@
  * property, request, quote and job were all deleted goes to the Trash in the database itself.
  *
  * The daily "trash" task deletes for good what has been in the Trash for TRASH_DAYS (purgeTrash):
- * plan files, then Drive's folders, then the files from the rest of Crewtavo. The database decides
+ * plan files, then Drive's folders, then the files from the rest of Field-27. The database decides
  * what goes (trash_purge): it deletes the rows still in the Trash, then hands over the stored files
  * nothing uses any more, and only those are removed here. One Storage won't remove is left behind;
  * no row ever points at a file that's gone. Drive's "Delete forever" (routes/drive.ts) works the same
@@ -137,7 +137,7 @@ const aiChatFile = (companyId: string, path: string) => {
 };
 
 /**
- * Photos and files attached in Crewtavo's AI chat that no message names any more: picked for a
+ * Photos and files attached in Field-27's AI chat that no message names any more: picked for a
  * question that was never sent, or sent in a chat since deleted. The database says which, once
  * they're a day old (unused_ai_chat_files, 20261204100000_assistant_files.sql), PAGE at a time, and
  * they're removed here, as tidyUnrecordedFiles does.
@@ -273,7 +273,7 @@ export async function tidyApplicantFiles(admin: Db, now = Date.now()): Promise<{
 /**
  * The nightly purge: everything in the Trash for over TRASH_DAYS is deleted for good. The database
  * deletes the rows (trash_purge: plan files, every version that went at one moment together, then
- * Drive's folders, a folder holding one in use staying, then the files from the rest of Crewtavo),
+ * Drive's folders, a folder holding one in use staying, then the files from the rest of Field-27),
  * each only while it's still in the Trash, so one restored meanwhile stays; then it hands over the
  * stored files nothing uses any more, which are removed here: a row for each kind and company, with
  * how many rows went and their files. kept counts the files Storage wouldn't remove: left behind,

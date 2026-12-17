@@ -1,9 +1,9 @@
 /**
- * A person's own ChatGPT plan for Crewtavo's AI: OpenAI's Sign in with ChatGPT, plan use for
+ * A person's own ChatGPT plan for Field-27's AI: OpenAI's Sign in with ChatGPT, plan use for
  * open-source apps (developers.openai.com/siwc), written from its protocol description.
  *
  * OpenAI only sends the browser back to an address on the person's own computer
- * (http://127.0.0.1:<port>/auth/callback), and a Crewtavo server isn't there. So signing in takes
+ * (http://127.0.0.1:<port>/auth/callback), and a Field-27 server isn't there. So signing in takes
  * two steps: the person opens OpenAI's page and approves, their browser lands on an address that
  * can't be reached, and they paste that address here, where the server checks it's the sign-in
  * this person started and exchanges its code.
@@ -31,7 +31,7 @@ const SCOPE = `openid profile email offline_access resource.invoke ${PLAN_SCOPE}
 const RESOURCE = "https://api.openai.com/v1";
 /** The client every first sign-in starts from; OpenAI answers with the one it registered for the account. */
 const FIRST_CLIENT = "dynamic_agent_client";
-const APP_NAME = "Crewtavo";
+const APP_NAME = "Field-27";
 /** Where a person sees and manages what their plan has used. */
 export const USAGE_URL = "https://chatgpt.com/settings/usage";
 /** How long a started sign-in can be finished. */
@@ -358,7 +358,7 @@ export async function notePlanUnsupported(admin: Db, person: Person, row: PlanRo
 
 async function hostId(admin: Db): Promise<string> {
   const { data, error } = await loose(admin).rpc("chatgpt_host_id");
-  if (error || typeof data !== "string" || !data.startsWith("urn:uuid:")) throw new Error(`This Crewtavo's id for OpenAI couldn't be read${error ? `: ${error.message}` : ""}`);
+  if (error || typeof data !== "string" || !data.startsWith("urn:uuid:")) throw new Error(`This Field-27's id for OpenAI couldn't be read${error ? `: ${error.message}` : ""}`);
   return data;
 }
 
@@ -369,7 +369,7 @@ async function hostId(admin: Db): Promise<string> {
  */
 export async function startSignIn(env: Env, admin: Db, person: Person, options: { fresh?: boolean } = {}): Promise<{ authorization_url: string; redirect_uri: string; expires_at: string }> {
   const [row, host] = await Promise.all([loadPlan(admin, person), hostId(admin)]);
-  // The registration is for this Crewtavo: one made under another host id isn't reused.
+  // The registration is for this Field-27: one made under another host id isn't reused.
   const registered = !options.fresh && row?.client_id && row.host_id === host ? row.client_id : null;
   // 32 random bytes each, as OpenAI's own client makes them.
   const state = randomId(32);
@@ -440,7 +440,7 @@ export async function finishSignIn(env: Env, admin: Db, person: Person, pasted: 
   const first = attempt.client_id === FIRST_CLIENT;
   const returned = params.get("client_id");
   if (first && (!returned || returned === FIRST_CLIENT || !/^[\w.:-]{1,200}$/.test(returned))) {
-    throw new HttpError(400, `ChatGPT didn't finish registering Crewtavo for your account. ${START_AGAIN}`);
+    throw new HttpError(400, `ChatGPT didn't finish registering Field-27 for your account. ${START_AGAIN}`);
   }
   if (!first && returned && returned !== attempt.client_id) throw new HttpError(400, `That sign-in came back for a different registration than the one saved for you, so it wasn't used. ${START_AGAIN}`);
   const clientId = first ? returned! : attempt.client_id;
@@ -456,7 +456,7 @@ export async function finishSignIn(env: Env, admin: Db, person: Person, pasted: 
       // a second time): the registration stands, so it's kept and the next sign-in is for it,
       // never one more registration.
       const kept = first && before?.status !== "connected" && (await savePlan(admin, person, { client_id: clientId, host_id: attempt.host_id }).then(() => true, () => false));
-      throw new HttpError(400, kept ? "ChatGPT set Crewtavo up for your account but didn't finish signing you in. Press Continue with ChatGPT once more to finish." : `That sign-in code was used already or has run out. ${START_AGAIN}`);
+      throw new HttpError(400, kept ? "ChatGPT set Field-27 up for your account but didn't finish signing you in. Press Continue with ChatGPT once more to finish." : `That sign-in code was used already or has run out. ${START_AGAIN}`);
     }
     throw new HttpError(502, `ChatGPT didn't complete the sign-in. ${START_AGAIN}`);
   }
@@ -648,7 +648,7 @@ export async function choosePlanModel(env: Env, admin: Db, person: Person, model
 /**
  * Disconnect: signed out at OpenAI first, then the tokens are deleted here whether or not OpenAI
  * answered. The registration stays, so signing in again later is the same one. `revoked` false:
- * OpenAI didn't confirm, and the person is told where to remove Crewtavo themselves.
+ * OpenAI didn't confirm, and the person is told where to remove Field-27 themselves.
  */
 export async function disconnectPlan(env: Env, admin: Db, person: Person): Promise<{ revoked: boolean }> {
   const [row, tokens] = await Promise.all([loadPlan(admin, person), loadTokens(env, admin, person).catch(() => null)]);

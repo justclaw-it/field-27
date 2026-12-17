@@ -89,7 +89,7 @@ export function WeekGrid({ caption, days, people, selected, onSelect }: {
                       <>
                         <b className={styles.dayHours}>
                           {hrs(h)}
-                          {stopped && <span className={styles.flag} title={t("The clock was left running, so Crewtavo stopped it. Check the end time.")}>!<span className="sr-only"> {t("Check end time")}</span></span>}
+                          {stopped && <span className={styles.flag} title={t("The clock was left running, so Field-27 stopped it. Check the end time.")}>!<span className="sr-only"> {t("Check end time")}</span></span>}
                         </b>
                         <span className={styles.track} aria-hidden="true">
                           {segs.map((s) => (
@@ -144,7 +144,7 @@ export function GridKey({ categories, breaks, unpaidBreaks, window, flagged }: {
       {categories.map((c) => <span key={c.key}><i style={{ background: categoryColor(c.key) }} />{c.label}</span>)}
       {breaks && <span><i data-rest="" />{unpaidBreaks ? t("Unpaid break") : t("Break")}</span>}
       <span>{window}</span>
-      {flagged && <span><b className={styles.flag}>!</b>{t("Clock left running, stopped by Crewtavo")}</span>}
+      {flagged && <span><b className={styles.flag}>!</b>{t("Clock left running, stopped by Field-27")}</span>}
     </div>
   );
 }

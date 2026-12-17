@@ -2,7 +2,7 @@
  * Signed (/roofing/:id/signed): the estimate is signed and saved on the project with both
  * signatures. From here the salesperson prints the homeowner a copy (AirPrint, from the iPad), sees
  * that the copy was emailed (or emails it), or texts them a link: email and texting only when this
- * Crewtavo can send them (config features), never as a button that can't. It reads everything from the
+ * Field-27 can send them (config features), never as a button that can't. It reads everything from the
  * estimate itself, so it works after a reload too. The copy prints the option they chose and the
  * contract as they signed it (with their initials), kept with the signature.
  * Laid out as the Trade-Roofing-iPad-Sign board's second screen: a check, "Signed for $24,703.00",

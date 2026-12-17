@@ -240,7 +240,7 @@ export function Composer({
           add([...e.clipboardData.files]);
         }}
         placeholder={placeholder}
-        aria-label="Message to Tavo, Crewtavo's AI"
+        aria-label="Message to Tavo, Field-27's AI"
         maxLength={20_000}
         autoFocus={autoFocus}
       />

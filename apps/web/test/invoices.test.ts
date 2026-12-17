@@ -196,8 +196,8 @@ describe("payments on invoices in Stripe", () => {
     expect(paidInStripe([made("void")])).toBe(false);
   });
 
-  it("but here for Crewtavo's own, and for one in a Stripe account Crewtavo left", () => {
-    // Crewtavo's own Stripe invoice is redone for what's left after a payment here.
+  it("but here for Field-27's own, and for one in a Stripe account Field-27 left", () => {
+    // Field-27's own Stripe invoice is redone for what's left after a payment here.
     expect(paidInStripe([{ origin: "crewtavo", status: "open", detached_at: null }])).toBe(false);
     expect(paidInStripe([made("open", "2026-10-01T00:00:00Z")])).toBe(false);
     expect(paidInStripe([])).toBe(false);
@@ -208,13 +208,13 @@ describe("a bank payment on its way through Stripe", () => {
   const row = (status: string, detached_at: string | null = null) => ({ origin: "crewtavo", status, detached_at, amount_due: 160 });
   const now = Date.parse("2026-10-18T12:00:00Z");
 
-  it("is the one still clearing, and says when it's in a Stripe account Crewtavo left", () => {
+  it("is the one still clearing, and says when it's in a Stripe account Field-27 left", () => {
     expect(bankPayment([row("void"), row("processing")], now)).toMatchObject({ status: "processing", left: false, amount_due: 160 });
     expect(bankPayment([row("processing", "2026-10-10T00:00:00Z")], now)).toMatchObject({ left: true });
     expect(bankPayment([row("open")], now)).toBeNull();
   });
 
-  it("stops counting a month after Crewtavo left its account: it cleared or bounced there by then", () => {
+  it("stops counting a month after Field-27 left its account: it cleared or bounced there by then", () => {
     expect(bankPayment([row("processing", "2026-09-17T00:00:00Z")], now)).toBeNull();
   });
 });
@@ -230,9 +230,9 @@ describe("what the office reads about a bank payment on its way", () => {
     expect(bankPaymentNote({ ...bank, processing_at: null }, "America/Chicago")).toContain("on its way through Stripe. It usually clears");
   });
 
-  it("says to record one still clearing in a Stripe account Crewtavo left once it clears", () => {
+  it("says to record one still clearing in a Stripe account Field-27 left once it clears", () => {
     expect(bankPaymentNote({ ...bank, left: true }, "America/Chicago")).toBe(
-      "A bank payment of $160.00 was still clearing in the Stripe account Crewtavo used before, so it won't show up here on its own. Check it in that Stripe account, and record it here once it clears.",
+      "A bank payment of $160.00 was still clearing in the Stripe account Field-27 used before, so it won't show up here on its own. Check it in that Stripe account, and record it here once it clears.",
     );
   });
 
@@ -317,11 +317,11 @@ describe("an invoice whose autopay bank payment is on its way", () => {
     expect(control(html, "Write off")).toMatch(/disabled=""/);
   });
 
-  it("is the office's to follow once it's in a Stripe account Crewtavo left, as the database lets it be", () => {
+  it("is the office's to follow once it's in a Stripe account Field-27 left, as the database lets it be", () => {
     const html = invoicePage("processing", { left: true });
     expect(control(html, "Record payment")).not.toMatch(/disabled=""/);
     expect(control(html, "Void invoice")).not.toBeNull();
-    expect(html).toContain("was still clearing in the Stripe account Crewtavo used before, so it won&#x27;t show up here on its own. Check it in that Stripe account, and record it here once it clears.");
+    expect(html).toContain("was still clearing in the Stripe account Field-27 used before, so it won&#x27;t show up here on its own. Check it in that Stripe account, and record it here once it clears.");
     expect(html).not.toContain("Record any other payment once it clears or bounces.");
     const migration = readFileSync(fileURLToPath(new URL("../../../supabase/migrations/20261101000100_autopay.sql", import.meta.url)), "utf8");
     expect(migration).toMatch(/s\.status = 'processing' and s\.detached_at is not null/);
@@ -786,7 +786,7 @@ describe("Charge cards on the Invoices page", () => {
     const bodies: unknown[] = [];
     const post = async (body: { invoices: Array<{ id: string; amount: number }> }) => {
       bodies.push(body);
-      if (bodies.length === 2) throw new Error("Couldn't reach Crewtavo");
+      if (bodies.length === 2) throw new Error("Couldn't reach Field-27");
       return { results: body.invoices.map((b) => ({ invoice_id: b.id, outcome: b.id === "i0" ? "in_progress" : "queued", reason: null })) };
     };
     const done = await chargeInChunks(rows, post);
@@ -799,7 +799,7 @@ describe("Charge cards on the Invoices page", () => {
     expect(done.rows.slice(50).every((d) => chargeOutcomeText(d.result) === "Not sent. Try again.")).toBe(true);
     expect(chargeSummary(done.rows.map((d) => d.result))).toBe("49 charging. 1 already on its way. 70 not charged. Each invoice shows when it's paid.");
     // When the first fails nothing went, so the form says why and can be pressed again.
-    await expect(chargeInChunks(rows.slice(0, 3), async () => { throw new Error("Couldn't reach Crewtavo"); })).rejects.toThrow("Couldn't reach Crewtavo");
+    await expect(chargeInChunks(rows.slice(0, 3), async () => { throw new Error("Couldn't reach Field-27"); })).rejects.toThrow("Couldn't reach Field-27");
   });
 
   it("says when there's nothing to charge", () => {

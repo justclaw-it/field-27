@@ -4,7 +4,7 @@
  *
  *   message.received     A text that came in: filed as Twilio's are (services/inboundTexts.ts),
  *                        STOP and START included, with its pictures kept in the client's files.
- *   message.delivered    A text the number sent. One Crewtavo sent (quo_sent, or a message with its
+ *   message.delivered    A text the number sent. One Field-27 sent (quo_sent, or a message with its
  *   message.failed       id) has its status brought up to date; any other was typed in the Quo app,
  *   message.undelivered  and goes on the timeline of the client it went to, marked as from Quo.
  *   call.completed       A call on the number, on the timeline of the client whose number called or
@@ -41,7 +41,7 @@ const HOUR_MS = 3_600_000;
 
 type FetchLike = typeof fetch;
 
-/** A delivery from Quo, as much of it as Crewtavo reads. */
+/** A delivery from Quo, as much of it as Field-27 reads. */
 export interface QuoEvent {
   id?: string;
   type?: string;
@@ -162,7 +162,7 @@ async function textCameIn(env: Env, admin: Db, account: QuoAccount, event: QuoEv
  * A text's pictures, kept in the files of the client (or clients) it was filed under, with a
  * caption saying who texted it and when. Only pictures, a few at most, and within a day's share; a
  * text from a number nobody knows keeps its words only. Fetched from the public internet only
- * (publicDownload), redirects and all: the link is the text's, not Crewtavo's.
+ * (publicDownload), redirects and all: the link is the text's, not Field-27's.
  */
 async function keepPictures(env: Env, admin: Db, companyId: string, messageId: string, media: Array<{ url?: unknown; type?: unknown }>) {
   const { data: rows } = await admin.from("messages").select("client_id, from_name, created_at").eq("company_id", companyId).eq("external_id", messageId).eq("channel", "sms").limit(CONTACT_CLIENTS);
@@ -209,7 +209,7 @@ export interface SentText {
 }
 
 /**
- * Files a text the number sent that Crewtavo didn't send (typed in the Quo app, or from Quo's
+ * Files a text the number sent that Field-27 didn't send (typed in the Quo app, or from Quo's
  * history), on the timeline of each client it went to, once. `origin` says which.
  */
 export async function fileSentText(admin: Db, companyId: string, text: SentText, origin: "quo" | "quo_import", resolve: Resolve = (phone) => partiesFor(admin, companyId, phone)): Promise<number> {
@@ -234,10 +234,10 @@ export async function fileSentText(admin: Db, companyId: string, text: SentText,
 }
 
 /**
- * A text the number sent reached its end: delivered, or not. One Crewtavo sent has its status
+ * A text the number sent reached its end: delivered, or not. One Field-27 sent has its status
  * brought up to date; any other was typed in the Quo app and is filed. A report can beat
- * Crewtavo's own note that it sent the text by a moment, so a fresh one is looked at twice. One
- * Crewtavo sent and keeps no message for (a sign-in code, a notice to the team) is let go at once.
+ * Field-27's own note that it sent the text by a moment, so a fresh one is looked at twice. One
+ * Field-27 sent and keeps no message for (a sign-in code, a notice to the team) is let go at once.
  */
 async function textWentOut(admin: Db, account: QuoAccount, event: QuoEvent, wait: (ms: number) => Promise<unknown>): Promise<void> {
   const r = event.data?.resource ?? {};
@@ -263,15 +263,15 @@ async function textWentOut(admin: Db, account: QuoAccount, event: QuoEvent, wait
     return { sent: noted.includes(id), awaited: mark !== null && noted.includes(mark), kept };
   };
   let found = await ours();
-  // Crewtavo saves its message once everyone is texted, and notes the text as its own just after Quo
+  // Field-27 saves its message once everyone is texted, and notes the text as its own just after Quo
   // takes it: a report can come first. Wait a moment; if a message is coming and still isn't saved,
-  // Quo sends the report again. Not for a text of Crewtavo's that nobody keeps a message for: there's
+  // Quo sends the report again. Not for a text of Field-27's that nobody keeps a message for: there's
   // nothing to wait for, and nothing for Quo to try again.
   const fresh = Date.now() - Date.parse(isoOr(r.createdAt, new Date(0).toISOString())) < 60_000;
   if (!found.kept.length && fresh && (found.awaited || !found.sent)) {
     await wait(3000);
     found = await ours();
-    if (found.awaited && !found.kept.length) throw new Error("Quo reported on a text Crewtavo hasn't saved yet. Quo will send the report again.");
+    if (found.awaited && !found.kept.length) throw new Error("Quo reported on a text Field-27 hasn't saved yet. Quo will send the report again.");
   }
   if (found.kept.length) {
     for (const row of found.kept) {

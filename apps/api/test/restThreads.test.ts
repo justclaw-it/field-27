@@ -1,6 +1,6 @@
 /**
  * PostgREST's two worker threads (twoRestThreads in services/railway.ts, part of the daily
- * "railway" task): GHCRTS=-N2 set once on the rest service through Crewtavo's Railway connection,
+ * "railway" task): GHCRTS=-N2 set once on the rest service through Field-27's Railway connection,
  * with Railway's API and PostgREST stubbed through fetch.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -23,7 +23,7 @@ const env: Env = {
 
 type Body = { query?: string; variables?: Record<string, any> };
 
-/** Railway and PostgREST: `connected` decides whether Crewtavo holds Railway access; `ghcrts` is rest's GHCRTS, if any. */
+/** Railway and PostgREST: `connected` decides whether Field-27 holds Railway access; `ghcrts` is rest's GHCRTS, if any. */
 async function serve({ connected = true, ghcrts = null as string | null, rest = true } = {}) {
   const secret = await encryptJson(env, { api_key: "project-token", extra: { method: "token" } });
   const railway: Body[] = [];

@@ -135,7 +135,7 @@ describe("routes", () => {
     expect((await (await request("/api/config")).json()).googlePicker).toBeNull();
     const google: Env = { ...env, GOOGLE_CLIENT_ID: "123456789012-abc123.apps.googleusercontent.com", GOOGLE_CLIENT_SECRET: "google-secret-value", GOOGLE_PICKER_API_KEY: "picker-browser-key" };
     const body = await (await app.request("/api/config", {}, google)).json();
-    // The Cloud project's number is how the picker lets Crewtavo read the files picked: the client ID starts with it.
+    // The Cloud project's number is how the picker lets Field-27 read the files picked: the client ID starts with it.
     expect(body.googlePicker).toEqual({ clientId: google.GOOGLE_CLIENT_ID, apiKey: "picker-browser-key", appId: "123456789012" });
     expect(JSON.stringify(body)).not.toContain("google-secret-value");
     expect((await (await app.request("/api/config", {}, { ...google, GOOGLE_PICKER_API_KEY: undefined })).json()).googlePicker).toBeNull();
@@ -150,7 +150,7 @@ describe("routes", () => {
     expect(web.sentry.dsn).toBe("https://web@errors.example.com/3");
   });
 
-  it("sends a released server's web errors to Crewtavo anonymously, once its owners are known to allow it", async () => {
+  it("sends a released server's web errors to Field-27 anonymously, once its owners are known to allow it", async () => {
     const released = { ...env, CREWTAVO_VERSION: "0.5.76" } as Env;
     try {
       // Not yet read at start: nothing.
@@ -592,7 +592,7 @@ describe("texting", () => {
       // The text is on their timeline like any other, and the office reads what they wrote.
       expect(messages).toEqual([["client-1", body], ["client-2", body]]);
       expect(notices).toEqual(["Ana Smith asked to stop texts", "Ana S. asked to stop texts"]);
-      expect(told[0]).toBe(`They texted “${body}”, so Crewtavo won't text them. If that isn't what they meant, you can turn texts back on from their page, only if they ask.`);
+      expect(told[0]).toBe(`They texted “${body}”, so Field-27 won't text them. If that isn't what they meant, you can turn texts back on from their page, only if they ask.`);
     });
 
     it("keeps the keyword as the keyword's, and what Twilio acted on as Twilio's", async () => {
@@ -727,7 +727,7 @@ describe("email rendering", () => {
     expect(renderEmail({ companyName: "Radford Lawn Care", text: "https://ops.example.com/hub/home?session=1&view=autopay" }).html).toContain(">Manage autopay</a>");
   });
 
-  it("makes only links to this Crewtavo into buttons when told its address (an email carrying an outsider's words)", () => {
+  it("makes only links to this Field-27 into buttons when told its address (an email carrying an outsider's words)", () => {
     const request = "https://ops.example.com/requests/00000000-0000-4000-8000-000000000001";
     const lookalike = "https://ops.example.com.evil.example/requests/00000000-0000-4000-8000-000000000002";
     const { html } = renderEmail({ companyName: "Acme Lawn", text: `Message:\nhi\n\n${lookalike}\n\nhttps://evil.example/login\n\n${request}`, base: "https://ops.example.com" });

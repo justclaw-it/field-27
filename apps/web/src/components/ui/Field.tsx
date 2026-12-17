@@ -22,7 +22,7 @@ function readLimit(control: Checkable, limit: string): string {
 }
 
 /**
- * Why a control's value doesn't pass, as a Crewtavo sentence from its validity, or null when it does.
+ * Why a control's value doesn't pass, as a Field-27 sentence from its validity, or null when it does.
  * `label` names the field in "{label} is required."; requiredMessage replaces that sentence.
  */
 export function validityMessage(control: Checkable, label: string, requiredMessage?: string): string | null {

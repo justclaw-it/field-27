@@ -7,7 +7,7 @@
  * A credit is earned when the friend pays their first invoice, and goes on the referrer's next
  * invoice by itself (supabase/migrations/20261031000100_referral_credits.sql). From a referral's
  * menu the office can put it on an invoice they choose, keep it off invoices, mark it given outside
- * Crewtavo, or say no credit (and overrule a "they referred themselves" or "already a client").
+ * Field-27, or say no credit (and overrule a "they referred themselves" or "already a client").
  */
 import {
   creditLine,
@@ -188,7 +188,7 @@ function Numbers({ stats }: { stats: UseQueryResult<Stats> }) {
             parts={[
               { key: "earned", label: `Earned, ${EARNED_HINT.toLowerCase()}`, value: credits.earned, color: "var(--mk-review)", shown: formatMoneyCents(credits.earned) },
               { key: "applied", label: "On their invoices", value: credits.applied, color: "var(--mk-referral)", shown: formatMoneyCents(credits.applied) },
-              { key: "given", label: "Given outside Crewtavo", value: credits.given, color: "color-mix(in srgb, var(--mk-referral) 50%, transparent)", shown: formatMoneyCents(credits.given) },
+              { key: "given", label: "Given outside Field-27", value: credits.given, color: "color-mix(in srgb, var(--mk-referral) 50%, transparent)", shown: formatMoneyCents(credits.given) },
               ...(credits.pending_count
                 ? [{ key: "pending", label: `Once ${waiting}`, value: credits.pending_percent ? 0 : credits.pending, color: "", hatched: true, shown: credits.pending_percent ? "a share of their first job" : formatMoneyCents(credits.pending) }]
                 : []),

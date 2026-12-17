@@ -1,9 +1,9 @@
 /**
- * Careers (Apps → Crewtavo - Careers): an application from the business's own "Apply now" form,
+ * Careers (Apps → Field-27 - Careers): an application from the business's own "Apply now" form,
  * sent to a careers form's address (routes/websiteForms.ts). Its files are stored here, out of the
  * team's reach (<company>/applicants/<applicant>/..., supabase/migrations/20261028000100_careers.sql),
  * and the people the form names get an email that replies to the applicant. The résumé itself stays
- * in Crewtavo rather than going around by email: it carries their home address and work history.
+ * in Field-27 rather than going around by email: it carries their home address and work history.
  */
 import { applicationEmail, fileKind, fileName, MAX_FILE_BYTES, MAX_FILES, type Application, type ApplicantFile } from "@crewtavo/core/careers";
 import type { Env } from "../env";
@@ -92,7 +92,7 @@ export async function emailApplication(
   input: { base: string | null; company: FormCompany; form: { name: string; email_to: string[] }; application: Application; files: ApplicantFile[]; applicantId: string },
 ): Promise<void> {
   const { base, company, form, application } = input;
-  // Without this Crewtavo's own address (base null), no link or logo: see emailMessage.
+  // Without this Field-27's own address (base null), no link or logo: see emailMessage.
   const { subject, text } = applicationEmail({ formName: form.name, application, files: input.files, link: base ? `${base}/applicants/${input.applicantId}` : null });
   // What the applicant typed is in it: only the application's own link here is a button.
   const email = renderEmail({ companyName: company.name, logo: base ? logoImage(base, company.id, company.settings) : null, text, base });

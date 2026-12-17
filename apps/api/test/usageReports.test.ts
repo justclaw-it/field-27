@@ -198,7 +198,7 @@ describe("the daily usage report", () => {
     expect(result).toEqual({ companies: 1, sent: 1, failed: 0 });
     expect(posted).toHaveLength(1);
     expect(posted[0]!.url).toBe("https://crewtavo.com/api/usage");
-    expect(posted[0]!.headers["User-Agent"]).toBe("Crewtavo/0.5.75");
+    expect(posted[0]!.headers["User-Agent"]).toBe("Field-27/0.5.75");
     expect(posted[0]!.body).toEqual({
       schema: 1,
       id: ID,
@@ -373,7 +373,7 @@ describe("the owner's switch", () => {
   });
 });
 
-describe("error reports to Crewtavo, as the owners chose", () => {
+describe("error reports to Field-27, as the owners chose", () => {
   afterEach(() => setOwnersAllowErrorReports(null));
 
   it("go once every business was asked or told a week ago, and stop as an owner turns reports off", async () => {
@@ -397,7 +397,7 @@ describe("error reports to Crewtavo, as the owners chose", () => {
     expect(ownersAllowErrorReports()).toBe(true);
   });
 
-  it("are shown to the owner as going to Crewtavo, to the server's own tracker, or nowhere", async () => {
+  it("are shown to the owner as going to Field-27, to the server's own tracker, or nowhere", async () => {
     business({ usage_reports: { asked: true, id: ID } });
     expect((await (await send("/usage-reports")).json()).errors).toBe("crewtavo");
     const own = await routes.request("/api/usage-reports", {}, { ...env, CREWTAVO_SENTRY_DSN: "https://public@errors.example.com/1" } as Env);

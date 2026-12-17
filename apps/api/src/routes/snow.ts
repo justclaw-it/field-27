@@ -1,5 +1,5 @@
 /**
- * Snow (Apps → Crewtavo - Snow): Install and Uninstall; what the forecast calls for at each snow
+ * Snow (Apps → Field-27 - Snow): Install and Uninstall; what the forecast calls for at each snow
  * customer, with the official winter alerts where they are; one customer's weather in detail, or the
  * shop's; and scheduling a storm. The snow customers themselves, the season's storms and which subs can go out are read and
  * saved from the page itself (snow_sites, snow_events, snow_availability); the snow task tells the
@@ -87,7 +87,7 @@ snow.get("/snow/weather", requireUser, requireCompany(DISPATCH, "schedule"), asy
   if (!job && !place) throw new HttpError(400, "Your shop has no map location yet, so there's no forecast for it. Add its address in Settings → Company.");
   if (place?.lat == null || place.lng == null) throw new HttpError(400, "This job's property has no map location yet, so there's no forecast for it. Fix the address on the property.");
   const weather = await placeWeather(place.lat, place.lng, forecaster).catch(() => null);
-  // 424, not 502: the app reads a 502 as Crewtavo itself restarting, and says so on every screen.
+  // 424, not 502: the app reads a 502 as Field-27 itself restarting, and says so on every screen.
   if (!weather) throw new HttpError(424, "The forecast couldn't be loaded right now. Try again in a minute.");
   return c.json({ ...weather, tomorrow, snow_by_tomorrow_in: weather.snow_by_day[tomorrow] ?? null });
 });

@@ -5,7 +5,7 @@
  * and answers one, as themselves, through their own sign-in.
  *
  * Who hears is the database's: the sub's sign-ins get a "jobs" notification ("Smith roof, Tue Nov 3,
- * 24 squares, $2,040. Open Crewtavo to accept or decline."), which the notify task
+ * 24 squares, $2,040. Open Field-27 to accept or decline."), which the notify task
  * (services/delivery.ts) also sends by push, email and text as each sign-in's notification settings
  * say. Texts for it are on until they turn them off, so a sub with a phone is texted when texting is
  * set up, with a link to the offer in My jobs; the office with the subs area hears each answer.

@@ -1,5 +1,5 @@
 /**
- * The business's website editor (Apps → Sveltia CMS): its site's /admin page, shown inside Crewtavo
+ * The business's website editor (Apps → Sveltia CMS): its site's /admin page, shown inside Field-27
  * on the Website page. Sveltia CMS and Decap CMS share how they're set up, so either works. What
  * the API found when it was installed lives in companies.settings.website; nothing in it is secret.
  */

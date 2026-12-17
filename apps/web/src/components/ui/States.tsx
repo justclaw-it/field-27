@@ -35,12 +35,12 @@ export function ErrorState({ error, onRetry, title, compact }: { error: unknown;
   // A malformed id in a link means there's nothing to load, not that loading failed.
   const badLink = error instanceof ApiError && error.code === "22P02";
   const notFound = isNotFound(error) || badLink;
-  // While Crewtavo restarts, the shell's banner explains it and tries again for every screen at once.
+  // While Field-27 restarts, the shell's banner explains it and tries again for every screen at once.
   if (error instanceof ApiError && isRestarting(error.status)) {
     return (
       <div className={compact ? "empty-state empty-state-sm" : "empty-state"} role="status">
         <span className="empty-icon"><Icon name="refresh" size={compact ? 20 : 24} /></span>
-        <h3>{title ?? t("Crewtavo is restarting")}</h3>
+        <h3>{title ?? t("Field-27 is restarting")}</h3>
         <p>{t("This loads again on its own in a moment.")}</p>
         {onRetry && <div className="actions"><Button icon="refresh" onClick={onRetry}>{t("Try again")}</Button></div>}
       </div>

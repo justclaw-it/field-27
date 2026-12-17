@@ -2,7 +2,7 @@
  * Quo (once called OpenPhone): a business's own Quo number for its texts, instead of Twilio
  * (Apps → Quo). Its API key and the number picked are kept like a Twilio account's: the number in
  * integrations.settings (provider "quo"), the key AES-encrypted in integration_secrets, with the
- * signing key of the webhook Crewtavo made in Quo for it.
+ * signing key of the webhook Field-27 made in Quo for it.
  *
  * Quo's API, version 2026-03-30 (https://www.quo.com/docs/2026-03-30/introduction):
  *   - https://api.quo.com, the key bare in Authorization, and Quo-Api-Version on every request.
@@ -33,7 +33,7 @@ export const quoApi = (env: Pick<Env, "QUO_API_URL">) => (env.QUO_API_URL || QUO
 
 type FetchLike = typeof fetch;
 
-/** The events Crewtavo's webhook in Quo listens for (calls only while calls are kept). */
+/** The events Field-27's webhook in Quo listens for (calls only while calls are kept). */
 export const QUO_TEXT_EVENTS = ["message.received", "message.delivered", "message.failed", "message.undelivered"] as const;
 export const QUO_CALL_EVENTS = ["call.completed", "call.summary.completed", "call.voicemail.completed"] as const;
 
@@ -45,7 +45,7 @@ export interface QuoSettings {
   from_number: string;
   /** Its name in Quo ("Main line"). */
   number_name?: string | null;
-  /** The webhook Crewtavo made in Quo, its address, and why it couldn't be made when it couldn't. */
+  /** The webhook Field-27 made in Quo, its address, and why it couldn't be made when it couldn't. */
   webhook_id?: string | null;
   webhook_url?: string | null;
   webhook_problem?: string | null;
@@ -53,7 +53,7 @@ export interface QuoSettings {
   heard_at?: string | null;
   /** Put the number's calls on clients' timelines, with Quo's summaries. On unless turned off. */
   calls?: boolean;
-  /** Texts Crewtavo sends by itself (reminders, on-my-way, invoices) go to Quo's Done view, not its inbox. On unless turned off. */
+  /** Texts Field-27 sends by itself (reminders, on-my-way, invoices) go to Quo's Done view, not its inbox. On unless turned off. */
   quiet?: boolean;
   /** The last bringing in of past texts and calls (services/quoImport.ts). */
   import?: QuoImportState | null;
@@ -85,7 +85,7 @@ interface QuoSecret {
 export interface QuoAccount {
   companyId: string;
   key: string;
-  /** The webhook's signing key (whsec_...), once Crewtavo made the webhook. */
+  /** The webhook's signing key (whsec_...), once Field-27 made the webhook. */
   webhookKey: string | null;
   settings: QuoSettings;
   /** integrations.status: "connected", or "error" once Quo refused the key. */
@@ -280,7 +280,7 @@ export interface QuoUser {
 
 const usersCache = new Map<string, { at: number; value: QuoUser[] }>();
 
-/** The people on the number (cached for ten minutes), to send a text as the person in Crewtavo who wrote it. */
+/** The people on the number (cached for ten minutes), to send a text as the person in Field-27 who wrote it. */
 export async function quoNumberUsers(env: Pick<Env, "QUO_API_URL">, account: Pick<QuoAccount, "companyId" | "key" | "settings">, fetcher: FetchLike = fetch): Promise<QuoUser[]> {
   const cacheKey = `${account.companyId}:${account.settings.phone_number_id}`;
   const hit = usersCache.get(cacheKey);
@@ -347,7 +347,7 @@ export async function postQuoText(
   }
 }
 
-/** The webhook Crewtavo makes in Quo for the number: its id and signing key (whsec_...). */
+/** The webhook Field-27 makes in Quo for the number: its id and signing key (whsec_...). */
 export async function createQuoWebhook(
   env: Pick<Env, "QUO_API_URL">,
   key: string,
@@ -364,7 +364,7 @@ export async function createQuoWebhook(
         url: input.url,
         events: [...QUO_TEXT_EVENTS, ...(input.calls ? QUO_CALL_EVENTS : [])],
         resourceIds: [input.phoneNumberId],
-        label: "Crewtavo",
+        label: "Field-27",
       },
     },
     fetcher,
@@ -375,7 +375,7 @@ export async function createQuoWebhook(
 }
 
 /**
- * Changes the webhook in Quo, keeping its signing key: its address (this Crewtavo moved), its
+ * Changes the webhook in Quo, keeping its signing key: its address (this Field-27 moved), its
  * events (calls kept or not) or its number. Throws a QuoError with status 404 when it's gone.
  */
 export async function updateQuoWebhook(
@@ -396,7 +396,7 @@ export async function testQuoWebhook(env: Pick<Env, "QUO_API_URL">, key: string,
   await quoRequest(env, key, `/webhooks/${encodeURIComponent(id)}/events/test`, { method: "POST", body: { eventType: "message.received" } }, fetcher);
 }
 
-/** A new signing key for the webhook (Quo's rotate), when the one Crewtavo kept was lost. */
+/** A new signing key for the webhook (Quo's rotate), when the one Field-27 kept was lost. */
 export async function rotateQuoWebhook(env: Pick<Env, "QUO_API_URL">, key: string, id: string, fetcher: FetchLike = fetch): Promise<string> {
   const rotated = await quoRequest<{ data?: { key?: string } }>(env, key, `/webhooks/${encodeURIComponent(id)}/rotate`, { method: "POST" }, fetcher);
   if (!rotated?.data?.key) throw new QuoError("Quo didn't return the webhook's new signing key.", 502);

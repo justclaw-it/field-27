@@ -274,7 +274,7 @@ function InvoicePageScreen() {
   const card = charge?.method ? methodLabel(charge.method) : "the saved card";
   // Its bank payment is on its way: it settles or bounces on its own, so payments, voiding and moving
   // it back to draft wait until then (the database holds them back too), and this says why. Not in a
-  // Stripe account Crewtavo has since left: Crewtavo won't hear how that one ends, so the office
+  // Stripe account Field-27 has since left: Field-27 won't hear how that one ends, so the office
   // follows it there, as any bank payment there (bankNote says so), and nothing waits for it.
   const left = inv.stripe.some((s) => s.collection === "charge_automatically" && s.purpose === "invoice" && s.status === "processing" && Boolean(s.detached_at));
   const clearing = charge?.status === "processing" && !left;
@@ -293,7 +293,7 @@ function InvoicePageScreen() {
   const toClient = !charge && newest?.status === "called_off" && newest.bank_limit != null && balance > 0 && !isVoid && !writtenOff ? newest : null;
   // Declined, or the client has to do something: they were sent the Pay link, and a reminder is the next step.
   // Not while their bank payment is on its way (bankNote says so): nothing is tried again meanwhile.
-  // One in a Stripe account Crewtavo left doesn't hold the retry back, so that one still says it.
+  // One in a Stripe account Field-27 left doesn't hold the retry back, so that one still says it.
   // Moved back to be tried on a card the client agreed to since (autopay_try_new_card: no failures
   // on it): said as one waiting, so nothing says that card was declined.
   const onNewCard = charge?.status === "failed" && charge.failures === 0;
@@ -796,7 +796,7 @@ function InvoicePaper({ invoice, lateFeeNote }: { invoice: DocumentInvoice & { c
   );
 }
 
-// Stripe's invoice states in Crewtavo's words where there's one for it.
+// Stripe's invoice states in Field-27's words where there's one for it.
 const STRIPE_STATUS: Record<string, string> = {
   open: statusText("invoice", "sent"),
   processing: "Bank payment on its way",

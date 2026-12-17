@@ -1,5 +1,5 @@
 /**
- * The language someone uses Crewtavo in (profiles.locale): chosen in Settings → Profile, or by
+ * The language someone uses Field-27 in (profiles.locale): chosen in Settings → Profile, or by
  * answering My day's question when their phone speaks Spanish. Their screens for the day, chat,
  * guides and the notifications they get are in it; office screens stay in English for now.
  */

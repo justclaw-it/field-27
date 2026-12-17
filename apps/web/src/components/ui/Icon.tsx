@@ -1,6 +1,6 @@
 /**
  * Icons used across the app: Phosphor's (https://phosphoricons.com, MIT License), plus seven of
- * Crewtavo's own for things Phosphor doesn't draw, on the same 256 grid with the same round stroke so
+ * Field-27's own for things Phosphor doesn't draw, on the same 256 grid with the same round stroke so
  * they take the same weights. Decorative unless given a label.
  *
  * To add a Phosphor icon, put its name (as phosphoricons.com spells it) in ICONS and run
@@ -10,7 +10,7 @@ import { useId } from "react";
 import { PHOSPHOR, type PhosphorName } from "./phosphor";
 
 /**
- * One of Crewtavo's own, as strokes on Phosphor's grid (16 wide, 24 bold). Filled, `shape` turns
+ * One of Field-27's own, as strokes on Phosphor's grid (16 wide, 24 bold). Filled, `shape` turns
  * solid and `marks` are cut out of it; `lines` stay strokes, as they're outside the shape.
  */
 type Own = { shape: string; marks?: string; lines?: string };
@@ -288,7 +288,7 @@ type Weight = "regular" | "bold" | "fill";
 const strokes = (width: number, color: string, inner: string) =>
   `<g fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
 
-/** One of Crewtavo's own in a weight. A filled one cuts its marks out with a mask, named by `id` so it's unique on the page. */
+/** One of Field-27's own in a weight. A filled one cuts its marks out with a mask, named by `id` so it's unique on the page. */
 function drawOwn(own: Own, weight: Weight, id: string): string {
   const all = own.shape + (own.marks ?? "") + (own.lines ?? "");
   if (weight !== "fill") return strokes(weight === "bold" ? 24 : 16, "currentColor", all);

@@ -1,6 +1,6 @@
 /**
  * The upload limit on Railway (services/uploads.ts): read from the storage service's variables
- * through Crewtavo's Railway connection, and raised to 200 MB with a restart of storage, with
+ * through Field-27's Railway connection, and raised to 200 MB with a restart of storage, with
  * Railway's API and PostgREST stubbed through fetch.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -23,7 +23,7 @@ const env: Env = {
 
 interface Call { host: string; path: string; body: { query?: string; variables?: Record<string, any> } }
 
-/** Railway and PostgREST: `connected` decides whether Crewtavo holds Railway access; `limit` is storage's FILE_SIZE_LIMIT. */
+/** Railway and PostgREST: `connected` decides whether Field-27 holds Railway access; `limit` is storage's FILE_SIZE_LIMIT. */
 async function serve({ connected = true, limit = "52428800" as string | null, storage = true } = {}) {
   const secret = await encryptJson(env, { api_key: "project-token", extra: { method: "token" } });
   const calls: Call[] = [];
@@ -79,7 +79,7 @@ describe("the upload limit on Railway", () => {
   it("without the Railway connection, says to connect it first", async () => {
     const calls = await serve({ connected: false });
     expect(await uploadLimit(env, adminClient(env), "co-1")).toEqual({ connected: false, limit: null, target: UPLOAD_LIMIT });
-    await expect(raiseUploadLimit(env, adminClient(env), "co-1")).rejects.toThrow("Connect Crewtavo to Railway first");
+    await expect(raiseUploadLimit(env, adminClient(env), "co-1")).rejects.toThrow("Connect Field-27 to Railway first");
     expect(railwayCalls(calls)).toEqual([]);
   });
 

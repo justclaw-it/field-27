@@ -20,7 +20,7 @@ export interface Entry {
   started_at: string;
   ended_at: string | null;
   approved_at: string | null;
-  /** The clock was left running and stopped by Crewtavo: the end time is a guess. */
+  /** The clock was left running and stopped by Field-27: the end time is a guess. */
   auto_stopped_at: string | null;
   /** Started or stopped by the phone at a visit's property, not a tap (timesheets/clockPlace atPropertyNote). */
   geofence_in: boolean;

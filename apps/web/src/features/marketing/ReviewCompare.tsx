@@ -3,12 +3,12 @@
  * up to five competitors'. Its own switch, off until an owner or admin turns it on, with the key
  * checked with Google first.
  *
- * Google's terms let Crewtavo keep a place's ID and nothing else about it
+ * Google's terms let Field-27 keep a place's ID and nothing else about it
  * (apps/api/src/services/reviewCompare.ts quotes them). So the card opens on the saved places as a
  * list still to be read, and asks Google nothing by itself: Compare now reads each place from
  * Google, from this browser with the Google key the map uses here (reviewPlaces.ts), and the answers
  * are shown and held in this component's memory until the card leaves the screen
- * (reviewCompareState.ts). Nothing Google says is saved or sent to Crewtavo's server, so there's no
+ * (reviewCompareState.ts). Nothing Google says is saved or sent to Field-27's server, so there's no
  * "since last week": the figures are Google's as of the moment they were read.
  *
  * Wherever Google's content is on the screen, so are its attribution and notices (GoogleBox,
@@ -171,7 +171,7 @@ function CompareCard() {
             {/* Where the figures come from and what it costs is an (i), so the page says what it does first. */}
             <p className={styles.note}>
               See your Google rating and number of reviews next to up to five nearby competitors'.
-              <InfoTip text={`Your browser reads them from Google Places with ${ownKey ? "your Google key from Settings → Maps" : googleKey ? "the Google key this Crewtavo was set up with" : "a Google key"} when you press Compare now: one lookup for each place every time, which Google may bill to the key's account. Crewtavo doesn't keep what Google says.`} />
+              <InfoTip text={`Your browser reads them from Google Places with ${ownKey ? "your Google key from Settings → Maps" : googleKey ? "the Google key this Field-27 was set up with" : "a Google key"} when you press Compare now: one lookup for each place every time, which Google may bill to the key's account. Field-27 doesn't keep what Google says.`} />
             </p>
             {!googleKey && <NoKey />}
             {!s.can_switch && <p className={styles.note}>An owner or admin can turn it on here.</p>}
@@ -201,8 +201,8 @@ function CompareCard() {
             <FormError error={remove.error ?? toggle.error} />
             <p className={styles.fine}>
               {run.at
-                ? `Google's figures as of ${formatTime(run.at)}. Crewtavo doesn't keep them, so there's no change over time to show: Compare now reads them from Google again.`
-                : "Compare now reads each place's rating and number of reviews from Google: one lookup for each place every time, which Google may bill to the key's account. Crewtavo doesn't keep what Google says, only which places to ask about."}
+                ? `Google's figures as of ${formatTime(run.at)}. Field-27 doesn't keep them, so there's no change over time to show: Compare now reads them from Google again.`
+                : "Compare now reads each place's rating and number of reviews from Google: one lookup for each place every time, which Google may bill to the key's account. Field-27 doesn't keep what Google says, only which places to ask about."}
               {waiting && !run.running ? " You can compare again in a minute." : ""}
             </p>
           </>
@@ -275,11 +275,11 @@ function PlaceRow({ row, running, removing, onRemove }: { row: CompareRow; runni
 }
 
 /**
- * Google's content in a box of its own, which sets it apart from Crewtavo's around it, with what
+ * Google's content in a box of its own, which sets it apart from Field-27's around it, with what
  * Google asks to be shown with it at the bottom of the same box (its Places API policies, "Visual
  * requirements": attribution "within the same visual container", the content told apart "by using
  * UI cues such as a border"). `notice` is given only while something of Google's is in the box:
- * its name isn't put on a list Crewtavo made.
+ * its name isn't put on a list Field-27 made.
  */
 export function GoogleBox({ notice, children }: { notice: ReactNode; children: ReactNode }) {
   return (
@@ -364,7 +364,7 @@ function AddPlaceDialog({ googleKey, places, onClose, onAdded }: { googleKey: st
   const [q, setQ] = useState("");
   // Google's answer to the last search: held here while the dialog is open, and nowhere else.
   const [search, setSearch] = useState<{ busy: "name" | "trade" | null; error: string | null; results: FoundPlace[] | null }>({ busy: null, error: null, results: null });
-  // Only the place's ID goes to Crewtavo: its name and address stay in this dialog.
+  // Only the place's ID goes to Field-27: its name and address stay in this dialog.
   const add = useMutation({
     meta: { inline: true },
     mutationFn: (p: { place_id: string; own: boolean }) => savePlace(p.place_id, p.own),
@@ -374,7 +374,7 @@ function AddPlaceDialog({ googleKey, places, onClose, onAdded }: { googleKey: st
 
   async function find(kind: "name" | "trade") {
     const text = kind === "name" ? searchText(q, company.address) : tradeSearchText(company.trade_preset, company.address);
-    if (!text) return setSearch({ busy: null, error: "Add your company's town in Settings → Company, so Crewtavo knows where to look. You can still search by name.", results: null });
+    if (!text) return setSearch({ busy: null, error: "Add your company's town in Settings → Company, so Field-27 knows where to look. You can still search by name.", results: null });
     setSearch({ busy: kind, error: null, results: null });
     try {
       const found = await searchPlaces(googleKey, text);

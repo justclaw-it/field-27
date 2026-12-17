@@ -834,7 +834,7 @@ describe("accounting sync", () => {
     });
 
     // Our numbers start at 1 and the customer may already be in QuickBooks (found by name), with
-    // invoices of its own, or ones from an earlier Crewtavo company.
+    // invoices of its own, or ones from an earlier Field-27 company.
     it("doesn't take an invoice of theirs with our number for ours", async () => {
       const { db, links } = await ours("quickbooks", { client: "cust-1" });
       const line = (amount: number) => [{ DetailType: "SalesItemLineDetail", Amount: amount }];
@@ -1025,7 +1025,7 @@ describe("accounting sync", () => {
         return url.pathname.endsWith("/invoices") ? { code: 0, invoice: { invoice_id: "zoho-inv-1", status: "draft", total: 400 } } : { code: 0 };
       });
       await expect(runAccountingJob(env, db, invoiceJob)).rejects.toThrow(
-        "Zoho Books left the tax off invoice #1042. Crewtavo sends it as an adjustment: turn on Adjustments in Zoho Books (Settings, Preferences, General), then press Try again.",
+        "Zoho Books left the tax off invoice #1042. Field-27 sends it as an adjustment: turn on Adjustments in Zoho Books (Settings, Preferences, General), then press Try again.",
       );
       // It's there and linked, so Try again updates that one.
       expect(asked(calls)).toEqual([["GET", "invoices"], ["POST", "invoices"], ["POST", "invoices/zoho-inv-1/status/sent"]]);
@@ -1146,7 +1146,7 @@ describe("accounting sync", () => {
         const { db, queries } = await ours("quickbooks", { client: "cust-1" });
         const calls = company([], [{ Id: "79", Name: "Services", AccountSubType: "ServiceFeeIncome" }], refusal.inactive, ["Services"]);
         await runAccountingJob(env, db, invoiceJob);
-        expect(calls.filter((c) => c.method === "POST" && c.what === "item").map((c) => c.body.Name)).toEqual(["Services", "Crewtavo services"]);
+        expect(calls.filter((c) => c.method === "POST" && c.what === "item").map((c) => c.body.Name)).toEqual(["Services", "Field-27 services"]);
         expect(invoices(calls)).toEqual(["1", "31"]);
         expect(remembered(queries)).toEqual([{ settings: { default_item_id: "31" } }]);
       });
@@ -1609,7 +1609,7 @@ describe("automation runs", () => {
       memberships,
       { "role-clerk": ["automations"] },
     );
-    const mailing = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Crewtavo <hi@crewtavo.test>" };
+    const mailing = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Field-27 <hi@crewtavo.test>" };
     expect(await processAutomations(mailing, { limit: 50, baseUrl: "https://app.test" })).toMatchObject({ done: 1 });
     expect(rpcs.find((r) => r.fn === "finish_automation_run")!.args.p_result.map((r: { ok: boolean }) => r.ok)).toEqual([true, true, true]);
 
@@ -1711,7 +1711,7 @@ describe("automation runs", () => {
       return Response.json({ id: "email-1" });
     });
     sentRun("invoice", [{ type: "send_email", subject: "Invoice #{{number}}", body: "Pay it here: {{link}}" }]);
-    const mailing = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Crewtavo <hi@crewtavo.test>" };
+    const mailing = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Field-27 <hi@crewtavo.test>" };
     expect(await processAutomations(mailing, { limit: 50, baseUrl: "https://app.test" })).toMatchObject({ done: 1 });
     expect(sent).toHaveLength(1);
     const own = await readClientLink(env, tokenOf(sent[0]!.text));
@@ -1730,7 +1730,7 @@ describe("automation runs", () => {
       { id: "contact-2", name: "Sam Spouse", email: "sam@example.com", phone: null, notify_email: false, notify_sms: false },
     ];
     const { queries, rpcs } = sentRun("invoice", [{ type: "send_email", subject: "Invoice #{{number}}", body: "Pay it here: {{link}}" }], { client_contacts });
-    const mailing = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Crewtavo <hi@crewtavo.test>" };
+    const mailing = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Field-27 <hi@crewtavo.test>" };
     expect(await processAutomations(mailing, { limit: 50, baseUrl: "https://app.test" })).toMatchObject({ done: 1 });
     expect(sent.map((m) => m.to)).toEqual([["pat@example.com"], ["mo@example.com"]]);
     // Only the client's own address carries the link that can agree to autopay or tip on their card.

@@ -2,7 +2,7 @@
  * Connecting, switching and disconnecting Stripe, history imports on the server's key, Hub Pay,
  * the money Stripe reports (disputes, refunds, deposits, and customers' balances and credit notes
  * there), keeping Stripe invoices in step, and autopay (saving cards, charging them, tips on them,
- * refunds from Crewtavo and what the key can do), against an in-memory database and a fake Stripe
+ * refunds from Field-27 and what the key can do), against an in-memory database and a fake Stripe
  * that keeps accounts (and test and live mode) apart the way Stripe does: one account's invoice is
  * "No such invoice" to another's key.
  */
@@ -673,7 +673,7 @@ describe("replacing the Stripe key", () => {
     const res = await app.request("/api/apps/stripe/key", { method: "PUT", headers, body: JSON.stringify({ api_key: "rk_live_NEW", password: others.password }) }, env);
     expect(res.status).toBe(400);
     expect(((await res.json()) as { error: string }).error).toBe(
-      "That key can't add a webhook. Make a new one with Get a key from Stripe, which gives it everything Crewtavo needs. Stripe stays connected as it was.",
+      "That key can't add a webhook. Make a new one with Get a key from Stripe, which gives it everything Field-27 needs. Stripe stays connected as it was.",
     );
     // Nothing was taken out, and the old key and its webhook are still the ones in use.
     expect(stripe.calls.filter((c) => c.includes("DELETE"))).toEqual([]);
@@ -744,7 +744,7 @@ describe("switching to another Stripe account", () => {
     // The one paid in the old account meanwhile is recorded.
     expect(db.tables.payments).toEqual([expect.objectContaining({ invoice_id: INV2, amount: 160, processor_ref: `pi_${paid!.stripe_id}` })]);
 
-    // Crewtavo doesn't hear if it bounces there. Long after any bank payment clears, the client
+    // Field-27 doesn't hear if it bounces there. Long after any bank payment clears, the client
     // can pay online again (the office was told to record it once it cleared).
     expect(await syncStripeInvoice(env, db.db, CO, INV)).toBe("busy");
     clearing!.detached_at = new Date(Date.now() - 31 * 24 * 60 * 60_000).toISOString();
@@ -792,7 +792,7 @@ describe("switching to another Stripe account", () => {
     await connect(rolled);
     expect(stripe.calls.filter((c) => c.includes("/v1/invoices"))).toEqual([]);
     expect(await stripeCheckout(env, db.db, CO, INV, 0)).toBe(url);
-    // One webhook at Crewtavo's address: the new one.
+    // One webhook at Field-27's address: the new one.
     expect([...side(a).webhooks.values()]).toEqual([expect.objectContaining({ id: (await loadSecret(env, db.db, CO, "stripe"))!.extra!.webhook_id })]);
   });
 
@@ -843,7 +843,7 @@ describe("changing the Stripe key: the password, the record and the owners", () 
   const ALEX = "00000000-0000-4000-8000-0000000000ac";
   const LEFT = "00000000-0000-4000-8000-0000000000ad";
   // Email by the server's Resend account.
-  const mailing: Env = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Crewtavo <hello@crewtavo.example>" };
+  const mailing: Env = { ...env, RESEND_API_KEY: "re_test", EMAIL_FROM: "Field-27 <hello@crewtavo.example>" };
   beforeEach(() => {
     // Another owner, an admin, and an owner who left: only the two owners hear about it.
     db.tables.memberships!.push(
@@ -945,7 +945,7 @@ describe("changing the Stripe key: the password, the record and the owners", () 
     expect(first!.text).toContain("Who: Pat Owner (pat@greenlawn.example)");
     expect(first!.text).toContain("Stripe account: Business acct_A (acct_A)");
     expect(first!.text).toMatch(/When: \w{3} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M C[DS]T/);
-    expect(first!.text).toContain("If this wasn't you, sign in, disconnect Stripe on the Apps page, change your password, and delete the Crewtavo key in your Stripe dashboard.");
+    expect(first!.text).toContain("If this wasn't you, sign in, disconnect Stripe on the Apps page, change your password, and delete the Field-27 key in your Stripe dashboard.");
     expect(first!.text).toContain(`${BASE}/apps/stripe`);
 
     expect((await putKey(b, others.password)).status).toBe(200);
@@ -1298,7 +1298,7 @@ describe("money Stripe reports", () => {
   it("books only the invoice's own money to it when Stripe adds the client's balance there", async () => {
     const key = stripeKey("sk_live_A", "acct_A");
     await connect(key);
-    // Pat owed $25 in Stripe from before Crewtavo, so Stripe adds it to the next invoice.
+    // Pat owed $25 in Stripe from before Field-27, so Stripe adds it to the next invoice.
     side(key).customers.push({ id: "cus_pat", email: "pat@example.com", balance: 2500 });
     expect(await syncStripeInvoice(env, db.db, CO, INV)).toBe("created");
     const [made] = rowsFor(INV);
@@ -1563,7 +1563,7 @@ describe("money Stripe reports", () => {
 describe("coupons on a customer in Stripe", () => {
   const event = (type: string, object: Row) => handleStripeEvent(env, db.db, { companyId: CO }, { id: `evt_${++stripe.n}`, type, data: { object } });
 
-  it("never come off a Crewtavo invoice: it asks for no discounts, and its items take none", async () => {
+  it("never come off a Field-27 invoice: it asks for no discounts, and its items take none", async () => {
     await connect(stripeKey("sk_live_A", "acct_A"));
     expect(await syncStripeInvoice(env, db.db, CO, INV)).toBe("created");
     const made = stripe.posts.filter((p) => p.path === "/v1/invoices");
@@ -1711,7 +1711,7 @@ describe("keeping Stripe in step", () => {
       Object.assign(rowsFor(INV)[0]!, { collection: "charge_automatically" });
       expect(await reconcileBankPayments(env, db.db)).toBe(0);
       expect(asked()).toEqual([]);
-      // In a Stripe account Crewtavo has left, or in test mode under a live key.
+      // In a Stripe account Field-27 has left, or in test mode under a live key.
       Object.assign(rowsFor(INV)[0]!, { collection: "send_invoice", detached_at: daysAgo(1) });
       expect(await reconcileBankPayments(env, db.db)).toBe(0);
       Object.assign(rowsFor(INV)[0]!, { detached_at: null, livemode: false });
@@ -1732,7 +1732,7 @@ describe("keeping Stripe in step", () => {
     });
   });
 
-  it("writes an invoice made in Stripe off there when it's written off here, and voids Crewtavo's own payment page", async () => {
+  it("writes an invoice made in Stripe off there when it's written off here, and voids Field-27's own payment page", async () => {
     const key = stripeKey("sk_live_A", "acct_A");
     await connect(key);
     await syncStripeInvoice(env, db.db, CO, INV);
@@ -1750,7 +1750,7 @@ describe("keeping Stripe in step", () => {
     expect(stripeInvoice("in_made")!.status).toBe("uncollectible");
     expect(rowsFor(INV2)[0]).toMatchObject({ status: "uncollectible" });
     expect(await syncStripeInvoice(env, db.db, CO, INV2)).toBe("nothing to do");
-    // Crewtavo's own Stripe invoice is only the client's payment page: it goes, as when nothing is owed.
+    // Field-27's own Stripe invoice is only the client's payment page: it goes, as when nothing is owed.
     expect(await syncStripeInvoice(env, db.db, CO, INV)).toBe("voided");
     expect(stripeInvoice(ours!.stripe_id)!.status).toBe("void");
   });
@@ -2358,7 +2358,7 @@ describe("autopay charges", () => {
     expect(await reconcileAutopayProcessing(env, db.db)).toBe(0);
   });
 
-  it("calls off a bank payment in a Stripe account Crewtavo left once it has cleared or bounced there, rather than keep it on its way for good", async () => {
+  it("calls off a bank payment in a Stripe account Field-27 left once it has cleared or bounced there, rather than keep it on its way for good", async () => {
     const { method } = await autopayInvoice("pm_us_bank_account");
     await charge(method);
     const days = (n: number) => new Date(Date.now() - n * 24 * 60 * 60_000).toISOString();
@@ -2480,7 +2480,7 @@ describe("saving a card", () => {
   }
   const completed = (session: Row) => ({ id: session.id, mode: "setup", metadata: session.metadata });
 
-  it("opens Stripe's page in setup mode for the client's customer, with Crewtavo's own metadata", async () => {
+  it("opens Stripe's page in setup mode for the client's customer, with Field-27's own metadata", async () => {
     const { key, session } = await open();
     const ours = { crewtavo_company_id: CO, crewtavo_client_id: CLIENT, crewtavo_kind: "autopay", crewtavo_via: "client" };
     expect(session).toMatchObject({ mode: "setup", currency: "usd", success_url: urls.successUrl, cancel_url: urls.cancelUrl, metadata: ours });
@@ -2524,7 +2524,7 @@ describe("saving a card", () => {
     const client = await open("client", own);
     finishOnStripe(client.key, client.session, card("pm_client"));
     await finishStripeSetup(env, db.db, CO, CLIENT, client.session.id);
-    // One opened before Crewtavo kept which, finished by its SetupIntent's webhook.
+    // One opened before Field-27 kept which, finished by its SetupIntent's webhook.
     const before = { successUrl: `${BASE}/hub/old?view=autopay&session_id={CHECKOUT_SESSION_ID}`, cancelUrl: `${BASE}/hub/old?view=autopay` };
     const old = await open("office", before);
     delete old.session.metadata.crewtavo_via;
@@ -2893,7 +2893,7 @@ describe("bringing in cards saved in Stripe", () => {
   });
 });
 
-describe("refunds from Crewtavo", () => {
+describe("refunds from Field-27", () => {
   /** INV paid automatically: $160 on Pat's card. */
   async function paidByCard() {
     const { key, method } = await autopayInvoice();
@@ -2926,12 +2926,12 @@ describe("refunds from Crewtavo", () => {
     expect(refunds()).toHaveLength(1);
   });
 
-  it("says where to refund what Crewtavo can't", async () => {
+  it("says where to refund what Field-27 can't", async () => {
     const { payment } = await paidByCard();
-    // Made in a Stripe account Crewtavo has since left.
+    // Made in a Stripe account Field-27 has since left.
     db.tables.payments!.push({ ...payment, id: crypto.randomUUID(), processor_ref: "pi_elsewhere" });
     await expect(refundStripePayment(env, db.db, CO, db.tables.payments!.at(-1)!.id, 1000)).rejects.toMatchObject({
-      status: 409, message: "This payment was made in a Stripe account Crewtavo no longer uses. Refund it in that Stripe account.",
+      status: 409, message: "This payment was made in a Stripe account Field-27 no longer uses. Refund it in that Stripe account.",
     });
     // What was owed from before, or a payment marked paid in Stripe.
     db.tables.payments!.push({ ...payment, id: crypto.randomUUID(), processor_ref: `${payment.processor_ref}:before` });

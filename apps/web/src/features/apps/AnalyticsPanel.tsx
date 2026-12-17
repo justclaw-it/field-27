@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Website Analytics on its Apps page. Install turns it on and shows the line to paste
+ * Field-27 - Website Analytics on its Apps page. Install turns it on and shows the line to paste
  * into the website, with where it goes on the usual site builders, and Check looks for it there.
  * Uninstall stops counting and keeps every number. The numbers are in Marketing → Website.
  */
@@ -60,7 +60,7 @@ export function useAnalyticsSwitch() {
   const turnOff = async () => {
     const ok = await confirm({
       title: "Uninstall Website Analytics?",
-      body: "Crewtavo stops counting visits to your website right away. Everything counted so far is kept, and shows in Marketing again if you install it again. The line on your website does nothing until then.",
+      body: "Field-27 stops counting visits to your website right away. Everything counted so far is kept, and shows in Marketing again if you install it again. The line on your website does nothing until then.",
       confirmLabel: "Uninstall",
       danger: true,
     });
@@ -82,7 +82,7 @@ const BUILDERS: Builder[] = [
     label: "Wix",
     steps: [
       <>In your site's dashboard, go to <strong>Settings</strong>, then <strong>Custom Code</strong> (under Development &amp; integrations).</>,
-      <>Click <strong>+ Add Custom Code</strong> at the top right and paste the line. Name it Crewtavo.</>,
+      <>Click <strong>+ Add Custom Code</strong> at the top right and paste the line. Name it Field-27.</>,
       <>Under <strong>Add Code to Pages</strong>, choose <strong>All pages</strong> and <strong>Load code once</strong>. Under <strong>Place Code in</strong>, choose <strong>Head</strong>.</>,
       <>Click <strong>Apply</strong>.</>,
     ],
@@ -117,13 +117,13 @@ const BUILDERS: Builder[] = [
       <>Paste the line for GoDaddy below into <strong>Custom Code</strong>. On each other page, change <code className={kit.code}>data-page="/"</code> to that page's address, like <code className={kit.code}>"/services"</code>.</>,
       <>Publish.</>,
     ],
-    note: <>GoDaddy runs custom code in a box of its own, so Crewtavo can't see where these visitors came from. Pages and visitors still count.</>,
+    note: <>GoDaddy runs custom code in a box of its own, so Field-27 can't see where these visitors came from. Pages and visitors still count.</>,
   },
   { id: "developer", label: "Built by a developer" },
   {
     id: "google-sites",
     label: "Google Sites",
-    note: <>Google Sites doesn't let a website add its own code to its pages, so Crewtavo can't count its visits. The booking form still works on it.</>,
+    note: <>Google Sites doesn't let a website add its own code to its pages, so Field-27 can't count its visits. The booking form still works on it.</>,
   },
   {
     id: "other",
@@ -185,7 +185,7 @@ export function AnalyticsPanel() {
     refetchInterval: (q) => (q.state.data && !q.state.data.last_visit_at && !q.state.data.last_visit_day ? 10_000 : false),
   });
   const [builderId, setBuilderId] = useState(BUILDERS[0]!.id);
-  // What's typed, once someone types; until then the website Crewtavo already knows.
+  // What's typed, once someone types; until then the website Field-27 already knows.
   const [typed, setSite] = useState<string | null>(null);
   const site = typed ?? setup.data?.site ?? "";
   const check = useMutation({
@@ -228,7 +228,7 @@ export function AnalyticsPanel() {
       </Section>
 
       <Section id="app-setup" title="Put this line on your website" className={kit.panel}>
-        <p className={kit.text}>It goes on every page, in the part of the page called the head. It loads from your own Crewtavo, uses no cookies and keeps nothing that tells who a visitor is.</p>
+        <p className={kit.text}>It goes on every page, in the part of the page called the head. It loads from your own Field-27, uses no cookies and keeps nothing that tells who a visitor is.</p>
         <CodeRow value={line} name={builder.id === "godaddy" ? "The line for GoDaddy" : "The line to paste"} done="Line copied" />
         <Field label="Your website is on" className={styles.builder}>
           <Select className="select" value={builder.id} onChange={(e) => setBuilderId(e.target.value)}>
@@ -244,7 +244,7 @@ export function AnalyticsPanel() {
       </Section>
 
       <Section title="Check your website" className={kit.panel}>
-        <p className={kit.note}>After you publish, Crewtavo opens your home page and looks for the line. Once it finds it, only that website's pages count, so a copy of your site somewhere else doesn't add to your numbers.</p>
+        <p className={kit.note}>After you publish, Field-27 opens your home page and looks for the line. Once it finds it, only that website's pages count, so a copy of your site somewhere else doesn't add to your numbers.</p>
         <form className={styles.check} onSubmit={submit}>
           <input className="input" type="text" inputMode="url" autoComplete="url" spellCheck={false} placeholder="greenlawn.com" aria-label="Your website's address" value={site} onChange={(e) => { setSite(e.target.value); check.reset(); }} />
           <Button type="submit" variant={working ? "secondary" : "primary"} icon="refresh" loading={check.isPending}>Check</Button>

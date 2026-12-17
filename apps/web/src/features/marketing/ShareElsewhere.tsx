@@ -1,6 +1,6 @@
 /**
  * Share elsewhere: a small dialog with the post's pictures and caption, for posting anywhere
- * Crewtavo doesn't (X, LinkedIn, Nextdoor). Opening it fetches the pictures; then Share opens the
+ * Field-27 doesn't (X, LinkedIn, Nextdoor). Opening it fetches the pictures; then Share opens the
  * browser's share sheet where it takes files, Copy caption copies, and each picture has its own
  * Download, each in its own tap, as Safari wants (socialShare.ts).
  */

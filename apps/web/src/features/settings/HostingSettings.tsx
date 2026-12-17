@@ -1,8 +1,8 @@
 /**
- * Settings → Hosting: what Railway charges for this Crewtavo, from the owner's Railway connection
+ * Settings → Hosting: what Railway charges for this Field-27, from the owner's Railway connection
  * (GET /api/railway/usage, apps/api/src/services/hosting.ts). Warnings come first, each with the
  * Railway page that fixes it; then the month so far against what the plan includes and a forecast
- * at the last day's rate, the trial's days and credit, what each part of Crewtavo uses, the last
+ * at the last day's rate, the trial's days and credit, what each part of Field-27 uses, the last
  * week's memory and CPU, how full the volumes are (and what a bucket holds, with the way to the
  * storage limit in Settings → Storage), where photos and files are kept, and the plan.
  *
@@ -85,7 +85,7 @@ export function HostingSettings() {
 
   if (address.isPending) return <Loading label="Loading hosting"><SectionSkeleton rows={4} /></Loading>;
   if (!address.data) return <ErrorState error={address.error} onRetry={() => address.refetch()} />;
-  if (!railway) return <EmptyState inline icon="cloud" title="Nothing to show here">This Crewtavo doesn't run on Railway, so there's nothing to show here.</EmptyState>;
+  if (!railway) return <EmptyState inline icon="cloud" title="Nothing to show here">This Field-27 doesn't run on Railway, so there's nothing to show here.</EmptyState>;
   if (!connected) {
     return (
       <Section level={3} title={railway.error ? "Connect Railway again" : "Connect Railway"}>
@@ -112,7 +112,7 @@ export function HostingSettings() {
       <Plan o={o} />
       <div className={styles.footer}>
         <span className={styles.footerText}>
-          From Railway, {new Date(o.checkedAt).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. Crewtavo works out the cost at Railway's prices, so these are close estimates;
+          From Railway, {new Date(o.checkedAt).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. Field-27 works out the cost at Railway's prices, so these are close estimates;
           Railway's bill is the final word.
         </span>
         <Button size="sm" variant="ghost" icon="refresh" loading={check.isPending} onClick={() => check.mutate()}>Check again</Button>
@@ -181,8 +181,8 @@ async function noteUsageLimit(session: Pick<Session, "company" | "userId">) {
 
 /**
  * For owners on a paid plan, until they say it's done: Railway's hard usage limit is the one thing
- * that stops the bill, and only the owner can set it (Crewtavo's Railway sign-in doesn't reach
- * billing). Hitting it stops Crewtavo too, so the amount suggested is well above a normal month.
+ * that stops the bill, and only the owner can set it (Field-27's Railway sign-in doesn't reach
+ * billing). Hitting it stops Field-27 too, so the amount suggested is well above a normal month.
  */
 export function SpendingLimit({ o }: { o: HostingOverview }) {
   const session = useSession();
@@ -198,13 +198,13 @@ export function SpendingLimit({ o }: { o: HostingOverview }) {
       <div className="grow stack-sm">
         <div>Set a spending limit in Railway</div>
         <span>
-          Crewtavo warns you when usage climbs, but only Railway can stop the bill: its hard limit takes your project offline once the month reaches an amount you choose, so nothing can run
-          it past that. Crewtavo can't set it for you, since it never sees your Railway billing.
+          Field-27 warns you when usage climbs, but only Railway can stop the bill: its hard limit takes your project offline once the month reaches an amount you choose, so nothing can run
+          it past that. Field-27 can't set it for you, since it never sees your Railway billing.
         </span>
         <ol className={styles.steps}>
           <li>Open Railway's usage page and press <strong>Set Usage Limits</strong>.</li>
           <li>
-            Under compute usage, set a <strong>Hard limit</strong> well above a normal month, like ${suggestedLimit(o)}: Crewtavo stops too when it's reached. Railway's lowest is $10. Add an
+            Under compute usage, set a <strong>Hard limit</strong> well above a normal month, like ${suggestedLimit(o)}: Field-27 stops too when it's reached. Railway's lowest is $10. Add an
             email alert a little below it, if you like.
           </li>
         </ol>
@@ -256,13 +256,13 @@ function Summary({ o }: { o: HostingOverview }) {
       {o.trial && (
         <div className={styles.trial}>
           <span className={styles.lead}>
-            Railway's trial: about <strong>{days(o.trial.daysLeft)}</strong> or <strong>{usd(o.trial.creditLeft)}</strong> of its {usd(RAILWAY_TRIAL.credit)} credit left, whichever runs out first. Crewtavo
+            Railway's trial: about <strong>{days(o.trial.daysLeft)}</strong> or <strong>{usd(o.trial.creditLeft)}</strong> of its {usd(RAILWAY_TRIAL.credit)} credit left, whichever runs out first. Field-27
             stops then, unless you choose a plan.
           </span>
           <div className="progress" role="img" aria-label={`${usd(o.trial.creditLeft)} of ${usd(RAILWAY_TRIAL.credit)} left`}>
             <span style={{ width: `${(o.trial.creditLeft / RAILWAY_TRIAL.credit) * 100}%` }} />
           </div>
-          <span className="set-note">Counted from when this Crewtavo was set up. Railway's dashboard has the exact figures.</span>
+          <span className="set-note">Counted from when this Field-27 was set up. Railway's dashboard has the exact figures.</span>
         </div>
       )}
     </Section>
@@ -293,7 +293,7 @@ function Services({ services }: { services: NonNullable<HostingOverview["project
   const most = Math.max(...services.map((s) => s.cost), 0.01);
   return (
     <Section level={3} title="What it's used for">
-      <p className="set-note">This Crewtavo's parts on Railway, so far this month.</p>
+      <p className="set-note">This Field-27's parts on Railway, so far this month.</p>
       <ul className={styles.services}>
         {services.map((s) => (
           <li key={s.id}>
@@ -486,7 +486,7 @@ function MoveState({ move, storage, carrying, onCarryOn }: { move: StorageMove; 
               {toBucket ? "Storage restarts with the bucket's settings, which takes about a minute. Anyone uploading then is asked to try again in a minute." : "Storage restarts on the volume, which takes about a minute."}
             </span>
           )}
-          <span className="set-note">You can leave this page: Crewtavo carries on by itself.</span>
+          <span className="set-note">You can leave this page: Field-27 carries on by itself.</span>
         </div>
       )}
       {move.byHand && <ByHand byHand={move.byHand} carrying={carrying} onCarryOn={move.step === "by_hand" ? onCarryOn : undefined} />}
@@ -541,7 +541,7 @@ function MoveState({ move, storage, carrying, onCarryOn }: { move: StorageMove; 
   );
 }
 
-/** A step to do in Railway: Crewtavo watches for it, or carries on when the owner says so. */
+/** A step to do in Railway: Field-27 watches for it, or carries on when the owner says so. */
 function ByHand({ byHand, carrying, onCarryOn }: { byHand: StorageByHand; carrying: boolean; onCarryOn?: () => void }) {
   const lines = byHand.lines?.join("\n") ?? "";
   return (
@@ -549,7 +549,7 @@ function ByHand({ byHand, carrying, onCarryOn }: { byHand: StorageByHand; carryi
       <Icon name="info" size={16} />
       <div className="grow stack-sm">
         <div>{byHand.title}</div>
-        <span>Railway didn't let Crewtavo do this step itself, so it's yours to do in Railway:</span>
+        <span>Railway didn't let Field-27 do this step itself, so it's yours to do in Railway:</span>
         <ol className={styles.steps}>{byHand.steps.map((step) => <li key={step}>{step}</li>)}</ol>
         {lines && (
           <div className="stack-sm">
@@ -561,7 +561,7 @@ function ByHand({ byHand, carrying, onCarryOn }: { byHand: StorageByHand; carryi
           {byHand.link && <ExternalButton href={byHand.link} primary={!onCarryOn}>Open Railway</ExternalButton>}
           {onCarryOn && <Button size="sm" variant="primary" loading={carrying} onClick={onCarryOn}>Carry on</Button>}
         </div>
-        {byHand.watching && <span>Crewtavo checks for the change every few seconds and carries on by itself.</span>}
+        {byHand.watching && <span>Field-27 checks for the change every few seconds and carries on by itself.</span>}
       </div>
     </div>
   );
@@ -573,7 +573,7 @@ function MoveToBucket({ storage, plan, busy, error, onMove, onClose }: { storage
     <Dialog open onClose={onClose} title="Move files to a Railway bucket" size="sm">
       <div className="dialog-body stack">
         <p className={styles.lead} style={{ margin: 0 }}>
-          Crewtavo makes a bucket called <strong>files</strong> in your Railway project and copies every photo and file into it{used !== null ? ` (${gb(used)})` : ""}. Once they're all there and
+          Field-27 makes a bucket called <strong>files</strong> in your Railway project and copies every photo and file into it{used !== null ? ` (${gb(used)})` : ""}. Once they're all there and
           checked, it switches storage over and restarts it, which takes about a minute; uploads pause for that minute, and files still open. Copying takes a while for a lot of files, and you can leave the page.
         </p>
         <div className="stack-sm" style={{ gap: 4 }}>
@@ -590,7 +590,7 @@ function MoveToBucket({ storage, plan, busy, error, onMove, onClose }: { storage
           <div className="grow">
             <div>Railway doesn't back up buckets</div>
             <div>
-              A volume can have backups on Railway's Pro plan; a bucket has none, and a file deleted from it is gone for good. Crewtavo's <Link to="/drive/trash" onClick={onClose}>Trash</Link> keeps deleted
+              A volume can have backups on Railway's Pro plan; a bucket has none, and a file deleted from it is gone for good. Field-27's <Link to="/drive/trash" onClick={onClose}>Trash</Link> keeps deleted
               files for 30 days, so mistakes can be undone; for anything you can't lose, keep a copy of your own too.
             </div>
           </div>
@@ -619,7 +619,7 @@ function MoveBack({ storage, busy, error, onMove, onClose }: { storage: StorageO
     <Dialog open onClose={onClose} title="Move files back to the volume" size="sm">
       <div className="dialog-body stack">
         <p className={styles.lead} style={{ margin: 0 }}>
-          Crewtavo switches storage back to the volume, which still has every file from before the move, and restarts it (about a minute). Then it copies back the files added since the move;
+          Field-27 switches storage back to the volume, which still has every file from before the move, and restarts it (about a minute). Then it copies back the files added since the move;
           until each is back, it doesn't open.
         </p>
         {volume && (
@@ -640,8 +640,8 @@ function MoveBack({ storage, busy, error, onMove, onClose }: { storage: StorageO
 }
 
 const PLAN_WORDS: Record<string, string> = {
-  trial: "Railway's free trial: 30 days or $5 of credit, whichever runs out first. Crewtavo stops when it ends, unless you choose a plan.",
-  free: "$5 of usage a month, with 3 services and one small volume, fewer than Crewtavo needs. Railway stops it once that usage runs out.",
+  trial: "Railway's free trial: 30 days or $5 of credit, whichever runs out first. Field-27 stops when it ends, unless you choose a plan.",
+  free: "$5 of usage a month, with 3 services and one small volume, fewer than Field-27 needs. Railway stops it once that usage runs out.",
   hobby: "$5 a month, including $5 of usage. You only pay for usage above that.",
   pro: "$20 a month, including $20 of usage. You only pay for usage above that.",
 };
@@ -662,7 +662,7 @@ function Plan({ o }: { o: HostingOverview }) {
       <div className={`${styles.body} ${styles.divided}`}>
         <strong className={styles.minor}>Usage limit</strong>
         <span className="set-note">
-          Railway can stop your projects when usage reaches an amount you choose, so a busy month never surprises you. Set it well above what Crewtavo normally uses: when it's reached, Crewtavo
+          Railway can stop your projects when usage reaches an amount you choose, so a busy month never surprises you. Set it well above what Field-27 normally uses: when it's reached, Field-27
           stops too.{setAt ? ` You noted setting one on ${on(setAt)}.` : ""}
         </span>
         <ExternalButton href={o.links.usage}>{setAt ? "Change the limit on Railway" : "Set a limit on Railway"}</ExternalButton>

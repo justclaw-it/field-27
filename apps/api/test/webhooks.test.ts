@@ -136,7 +136,7 @@ describe("addresses", () => {
     expect(webhookUrlProblem(production, "ftp://hooks.example.com/x")).toMatch(/https/);
   });
 
-  it("may be a private host whoever runs Crewtavo allows, as n8n beside it", () => {
+  it("may be a private host whoever runs Field-27 allows, as n8n beside it", () => {
     const allowed = { ...production, CREWTAVO_WEBHOOK_PRIVATE_HOSTS: "n8n.internal, 10.0.0.5" } as Env;
     expect(webhookUrlProblem(allowed, "http://n8n.internal:5678/webhook/1")).toBeNull();
     expect(webhookUrlProblem(allowed, "https://10.0.0.5/hook")).toBeNull();

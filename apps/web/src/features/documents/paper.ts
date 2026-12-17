@@ -91,7 +91,7 @@ export function paperVars(paper: PaperSize | null | undefined, fullSheet = false
     "--box-w": `${sheet.width}px`,
     "--box-h": `${sheet.height}px`,
     "--doc-pad": `${PAGE_MARGIN + BODY_INSET}px`,
-    // Crewtavo's own header and footer, and the running header, keep the margin they print with on a page that has one.
+    // Field-27's own header and footer, and the running header, keep the margin they print with on a page that has one.
     "--sheet-margin": `${PAGE_MARGIN}px`,
   } as CSSProperties;
 }

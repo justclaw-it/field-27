@@ -315,7 +315,7 @@ export function centsCurrency(currency: string): string {
   const code = currency.toLowerCase();
   if (IN_CENTS.has(code)) return code;
   throw new StripeError(
-    `Crewtavo can't bill through Stripe in ${currency.toUpperCase()}: it only knows currencies counted in cents, like USD. Change the currency in Settings → Company.`,
+    `Field-27 can't bill through Stripe in ${currency.toUpperCase()}: it only knows currencies counted in cents, like USD. Change the currency in Settings → Company.`,
     400, "currency_not_supported", "currency", undefined, "invalid_request_error",
   );
 }
@@ -364,7 +364,7 @@ export interface BillableInvoice {
 const MAX_LINES = 20;
 
 /**
- * A Crewtavo invoice as Stripe invoice items. They add up to exactly what's owed plus the tip:
+ * A Field-27 invoice as Stripe invoice items. They add up to exactly what's owed plus the tip:
  * the lines, then the discount, referral credits, tax, retainage held back and what was already
  * paid, so the client sees the same arithmetic in Stripe as in the Client Hub.
  */
@@ -403,7 +403,7 @@ export function stripeLineItems(invoice: BillableInvoice, tipCents = 0, currency
 }
 
 /**
- * A Stripe invoice's lines as Crewtavo line items that add up to what Stripe says is due: its
+ * A Stripe invoice's lines as Field-27 line items that add up to what Stripe says is due: its
  * lines, then a line for discounts and tax, then one for account credit or an earlier balance.
  */
 export function importedLines(invoice: Pick<StripeInvoice, "total" | "amount_due" | "tax" | "total_discount_amounts">, lines: StripeInvoiceLine[]) {

@@ -1,7 +1,7 @@
 /**
  * The client page's Autopay card, for the office with the invoices area while the company has
  * autopay on: the card or bank account they saved, when and how they agreed, the day they started
- * being charged from Crewtavo (so nobody also charges them by hand in Stripe), and the last few
+ * being charged from Field-27 (so nobody also charges them by hand in Stripe), and the last few
  * charges. From here the office sends the invite, pauses it, or takes the card off. Reads go
  * through the database (RLS keeps them to the same people); actions through the API.
  */
@@ -69,7 +69,7 @@ export interface ClientAutopay {
   /** The live agreement's card, or (with none) the card they saved last. */
   method: AutopayMethod | null;
   state: AutopayState;
-  /** When they first agreed: the day they started being charged from Crewtavo. */
+  /** When they first agreed: the day they started being charged from Field-27. */
   since: string | null;
   charges: AutopayChargeRow[];
   /** With none in force: the newest agreement, when the client or the office turned it off. */
@@ -215,7 +215,7 @@ export function AutopayCard({ client }: { client: { id: string; display_name: st
       {a.live ? (
         <>
           <p>{agreedText(a.live)}</p>
-          {a.since && <p>Charged from Crewtavo since {formatDate(a.since)}</p>}
+          {a.since && <p>Charged from Field-27 since {formatDate(a.since)}</p>}
           {a.state === "paused" && <p>Nothing is charged until you turn it back on. Invoices go out with the Pay link meanwhile.</p>}
           {a.state === "pending" && <p>Charges start once Stripe has checked the bank account. This takes a few days.</p>}
           {a.state === "needs_update" && <p className={styles.bad}>{m ? "The card was declined or can't be charged. They were sent a link to update it." : "The card was removed. They need to add one again from their client page."}</p>}

@@ -83,7 +83,7 @@ export interface EmailParts {
   /** The label for the message's link buttons, in place of the one the link's address picks (an autopay invite's "Save your card"). */
   button?: string | null;
   /**
-   * This Crewtavo's own address (APP_URL), for an email that carries what an outsider typed (a
+   * This Field-27's own address (APP_URL), for an email that carries what an outsider typed (a
    * website form's message, a job application): only a link to it becomes a button, and any other
    * link stays a link in the text, so nobody can make their own link look like the email's button.
    * Null when the address isn't known (no APP_URL): then no link is a button.

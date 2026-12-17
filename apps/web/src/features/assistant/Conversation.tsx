@@ -1,5 +1,5 @@
 /**
- * One chat with Tavo, Crewtavo's AI, on its page or docked beside a record: the thread, kept scrolled to
+ * One chat with Tavo, Field-27's AI, on its page or docked beside a record: the thread, kept scrolled to
  * the newest words while they come in, and the composer under it. Before the first question it
  * shows `hello` instead, which places the composer itself.
  */

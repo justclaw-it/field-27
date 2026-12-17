@@ -62,8 +62,8 @@ export function listTime(iso: string, now = new Date()): string {
 }
 export const shortTime = (iso: string) => timeLabel(iso).replace(/\s?([AP]M|[ap]\.\s?m\.)$/i, "");
 
-/** Who sent a message, by name: a person, Tavo (TavoReply.tsx), or Crewtavo itself. */
-export const senderName = (message: { author: { name: string } | null; tavo?: ChatTavo | null }) => message.author?.name ?? (message.tavo ? TAVO_NAME : "Crewtavo");
+/** Who sent a message, by name: a person, Tavo (TavoReply.tsx), or Field-27 itself. */
+export const senderName = (message: { author: { name: string } | null; tavo?: ChatTavo | null }) => message.author?.name ?? (message.tavo ? TAVO_NAME : "Field-27");
 
 /** When a message shows its sender again: a new person, a new day, or five minutes later. Each of Tavo's replies answers someone of its own, so shows its name. */
 export function startsGroup(prev: { author_id: string | null; created_at: string; tavo?: unknown } | undefined, next: { author_id: string | null; created_at: string; tavo?: unknown }): boolean {

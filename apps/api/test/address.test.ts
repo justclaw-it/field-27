@@ -126,12 +126,12 @@ describe("Railway", () => {
 
   it("registers this instance as its own OAuth client, and says so plainly when Railway won't", async () => {
     const calls = serve(() => Response.json({ client_id: "cid", client_secret: "sec", registration_access_token: "rat", registration_client_uri: "https://backboard.railway.com/oauth/register/cid" }, { status: 201 }));
-    const client = await registerClient("https://x.up.railway.app/api/railway/callback", "Crewtavo for Green Lawn");
+    const client = await registerClient("https://x.up.railway.app/api/railway/callback", "Field-27 for Green Lawn");
     expect(client).toMatchObject({ client_id: "cid", client_secret: "sec", redirect_uri: "https://x.up.railway.app/api/railway/callback" });
     expect(calls[0]!.body).toMatchObject({ redirect_uris: ["https://x.up.railway.app/api/railway/callback"], scope: "openid project:member offline_access" });
 
     serve(() => Response.json({ error: "invalid_client_metadata", error_description: "registration closed" }, { status: 400 }));
-    await expect(registerClient("https://x.up.railway.app/cb", "Crewtavo")).rejects.toThrow("Use a project token instead");
+    await expect(registerClient("https://x.up.railway.app/cb", "Field-27")).rejects.toThrow("Use a project token instead");
   });
 
   describe("adding the address", () => {
@@ -152,7 +152,7 @@ describe("Railway", () => {
       expect(calls.find((c) => c.body.query.includes("customDomainCreate"))?.body.variables.input).toEqual({ projectId: "proj-1", environmentId: "env-1", serviceId: "svc-crewtavo", domain: "app.greenlawn.com", targetPort: 8080 });
     });
 
-    it("says how to add it in Railway when Railway won't let Crewtavo, and logs why", async () => {
+    it("says how to add it in Railway when Railway won't let Field-27, and logs why", async () => {
       const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
       railway(() => ({ errors: [{ message: "Not Authorized" }], data: null }));
       const refused = await addCustomDomain(env, access, "app.greenlawn.com").catch((e: Error) => e.message);
@@ -208,7 +208,7 @@ describe("the switch-over task", () => {
     expect(calls.filter((c) => c.url.host === "backboard.railway.com").every((c) => c.projectToken === "project-token")).toBe(true);
   });
 
-  it("finishes when Crewtavo starts with the new address: tells the admins and keeps Railway connected", async () => {
+  it("finishes when Field-27 starts with the new address: tells the admins and keeps Railway connected", async () => {
     const calls = serve((call) => {
       if (call.path === "web_address" && call.method === "GET") return [{ ...waiting, status: "switching", switching_at: "2026-10-18T10:30:00Z" }];
       if (call.path === "web_address" && call.method === "PATCH") {
@@ -231,7 +231,7 @@ describe("the switch-over task", () => {
     const secret = await encryptJson(before, { access_token: "at", refresh_token: "rt", expires_at: Date.now() + 3_600_000, extra: { method: "oauth" } });
     const routed: RailwayDomainStatus = { ...readyStatus, verified: false, certificateStatus: "CERTIFICATE_STATUS_TYPE_VALIDATING_OWNERSHIP", dnsRecords: [{ recordType: "DNS_RECORD_TYPE_CNAME", purpose: "DNS_RECORD_PURPOSE_TRAFFIC_ROUTE", hostlabel: "app", fqdn: "app.greenlawn.com", zone: "greenlawn.com", requiredValue: "abc123.up.railway.app", status: "DNS_RECORD_STATUS_REQUIRES_UPDATE" }] };
     const calls = serve((call) => {
-      if (call.path === "web_address" && call.method === "GET") return [{ ...waiting, automatic: false, railway_domain_id: null, error: "Railway didn't let Crewtavo add app.greenlawn.com." }];
+      if (call.path === "web_address" && call.method === "GET") return [{ ...waiting, automatic: false, railway_domain_id: null, error: "Railway didn't let Field-27 add app.greenlawn.com." }];
       if (call.path === "integration_secrets") return [{ ciphertext: secret }];
       if (call.path === "integrations") return [{ status: "connected" }];
       if (call.url.host === "backboard.railway.com") return { data: { domains: { customDomains: [{ id: "dom-9", domain: "app.greenlawn.com", status: routed }] } } };

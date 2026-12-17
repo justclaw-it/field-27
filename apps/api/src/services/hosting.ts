@@ -1,8 +1,8 @@
 /**
- * Settings → Hosting and the "hosting" task: what Railway charges for this Crewtavo, read through
- * the owner's Railway connection (services/railway.ts), and warnings before Crewtavo stops.
+ * Settings → Hosting and the "hosting" task: what Railway charges for this Field-27, read through
+ * the owner's Railway connection (services/railway.ts), and warnings before Field-27 stops.
  *
- * Railway reports this project's usage in vCPU-minutes, GB-minutes and GB sent; Crewtavo prices it
+ * Railway reports this project's usage in vCPU-minutes, GB-minutes and GB sent; Field-27 prices it
  * at Railway's published rates (RATES). Priced that way, a trial project's usage matched Railway's
  * own "$4.39 left" (2026-10-20). The forecast is this month so far plus the last day's rate for the
  * rest of it. The connection reaches the project, not the account's billing (that takes
@@ -14,7 +14,7 @@
  *
  * The task runs twice a day and tells the owner and admins about each warning once (the bell, plus
  * email and push by the "hosting" notification topic); the keys of those already sent are kept in
- * companies.settings.hosting_alerts. Besides what could stop Crewtavo or bill over the plan, it
+ * companies.settings.hosting_alerts. Besides what could stop Field-27 or bill over the plan, it
  * says when data sent out (downloads, which Railway charges for and nothing limits) is on track for
  * an unusual month or jumps well above its usual rate (sentWarnings), and once, when photos and files
  * are on a volume at least half full on a plan with buckets, what moving them to a bucket would
@@ -127,7 +127,7 @@ export async function hostingOverview(env: Env, admin: Db, companyId: string, { 
   const cached = cache.get(companyId);
   if (!fresh && cached && now.getTime() - cached.at < CACHE_MS) return cached.overview;
   const access = await railwayAccess(env, admin, companyId);
-  if (!access) throw new HttpError(409, "Connect Railway to see what Crewtavo costs.");
+  if (!access) throw new HttpError(409, "Connect Railway to see what Field-27 costs.");
   const read = await readHosting(env, access, now);
   // Settings → Storage's default limit follows the plan and the storage service's volume (services/storageUsage.ts).
   const volume = read.disks.find((d) => d.kind === "volume" && d.service === "storage" && d.sizeGb);
@@ -138,7 +138,7 @@ export async function hostingOverview(env: Env, admin: Db, companyId: string, { 
   return overview;
 }
 
-/** Everything Railway shares about what this Crewtavo costs, and what needs doing about it. */
+/** Everything Railway shares about what this Field-27 costs, and what needs doing about it. */
 export async function readHosting(env: Env, access: RailwayAccess, now = new Date()): Promise<HostingOverview> {
   // The project has to answer: without it the connection itself is broken, and the error says what to do.
   const project = await projectDetails(env, access);
@@ -253,7 +253,7 @@ export async function readHosting(env: Env, access: RailwayAccess, now = new Dat
 const RANK: Record<HostingWarning["level"], number> = { urgent: 0, warning: 1, tip: 2 };
 
 /**
- * What needs doing before Railway stops Crewtavo or bills more than the plan includes, most urgent
+ * What needs doing before Railway stops Field-27 or bills more than the plan includes, most urgent
  * first, then a way to pay less. `backend`: where photos and files are now, when it's known (the
  * bucket tip needs it).
  */
@@ -271,7 +271,7 @@ export function hostingWarnings(o: Omit<HostingOverview, "warnings">, { backend 
         key: `trial-${step}`,
         level: left <= 3 ? "urgent" : "warning",
         title: left <= 0 ? "Your Railway trial ends today" : `Your Railway trial ends in about ${plural(left, "day")}`,
-        body: "Crewtavo stops when it does. To keep it running, choose Railway's Hobby plan: $5 a month, including $5 of usage.",
+        body: "Field-27 stops when it does. To keep it running, choose Railway's Hobby plan: $5 a month, including $5 of usage.",
         action: "upgrade",
       });
     }
@@ -281,14 +281,14 @@ export function hostingWarnings(o: Omit<HostingOverview, "warnings">, { backend 
         key: "trial-credit",
         level: "urgent",
         title: "Your Railway trial credit is almost used up",
-        body: `About ${money(trial.creditLeft)} of the $5 is left${days !== null ? `, about ${plural(days, "day")} at this rate` : ""}. Crewtavo stops when it runs out, so choose Railway's Hobby plan before then.`,
+        body: `About ${money(trial.creditLeft)} of the $5 is left${days !== null ? `, about ${plural(days, "day")} at this rate` : ""}. Field-27 stops when it runs out, so choose Railway's Hobby plan before then.`,
         action: "upgrade",
       });
     }
   }
 
   if (plan === "free") {
-    warnings.push({ key: "free", level: "warning", title: "Crewtavo is on Railway's Free plan", body: "Free allows 3 services and one small volume, fewer than Crewtavo's 5 services and 2 volumes, and Railway stops it once the month's $5 of usage runs out. Choose the Hobby plan ($5 a month, including $5 of usage) to keep it running.", action: "upgrade" });
+    warnings.push({ key: "free", level: "warning", title: "Field-27 is on Railway's Free plan", body: "Free allows 3 services and one small volume, fewer than Field-27's 5 services and 2 volumes, and Railway stops it once the month's $5 of usage runs out. Choose the Hobby plan ($5 a month, including $5 of usage) to keep it running.", action: "upgrade" });
   }
 
   const forecast = o.project?.forecast ?? null;
@@ -300,7 +300,7 @@ export function hostingWarnings(o: Omit<HostingOverview, "warnings">, { backend 
         key: `over:${period}`,
         level: "warning",
         title: `About ${money(forecast)} of Railway usage this month`,
-        body: `That's ${money(over)} more than the ${money(included)} ${name} includes, so Railway adds about ${money(over)} to the ${money(price)} plan. Settings → Hosting in Crewtavo shows what's using it.`,
+        body: `That's ${money(over)} more than the ${money(included)} ${name} includes, so Railway adds about ${money(over)} to the ${money(price)} plan. Settings → Hosting in Field-27 shows what's using it.`,
         action: null,
       });
     }
@@ -316,7 +316,7 @@ export function hostingWarnings(o: Omit<HostingOverview, "warnings">, { backend 
       key: `disk:${disk.service}:${full >= 0.95 ? 95 : 85}`,
       level: full >= 0.95 ? "urgent" : "warning",
       title: `${label} storage is ${Math.floor(full * 100)}% full`,
-      body: `${disk.usedGb} of ${disk.sizeGb} GB is used. When it's full, Crewtavo can't save anything new there. Make the volume on the ${disk.service} service bigger in Railway; Hobby volumes go up to 5 GB, and Pro goes much higher.${
+      body: `${disk.usedGb} of ${disk.sizeGb} GB is used. When it's full, Field-27 can't save anything new there. Make the volume on the ${disk.service} service bigger in Railway; Hobby volumes go up to 5 GB, and Pro goes much higher.${
         disk.service === "storage" ? " Or move photos and files to a Railway bucket, which grows as it fills, from Settings → Hosting." : ""
       }`,
       action: "project",
@@ -344,7 +344,7 @@ export function sentWarnings(o: Pick<HostingOverview, "period" | "sent">): Hosti
     warnings.push({
       key: `sent:${period}`,
       level: "warning",
-      title: `Crewtavo is on track to send about ${gbText(sent.forecast)} this month`,
+      title: `Field-27 is on track to send about ${gbText(sent.forecast)} this month`,
       body: `That's about ${money(sent.forecast * price)} of Railway usage, at ${money(price)} for each GB sent to people's phones and browsers. ${shared} If that's more than your team and clients use, check what's shared by link.`,
       action: null,
     });
@@ -355,7 +355,7 @@ export function sentWarnings(o: Pick<HostingOverview, "period" | "sent">): Hosti
     warnings.push({
       key: `sent-jump:${period}`,
       level: "warning",
-      title: "Crewtavo sent far more data than usual in the last day",
+      title: "Field-27 sent far more data than usual in the last day",
       body: `About ${gbText(perDay)} in the last day${times ? `, ${times} times its usual ${gbText(usualPerDay)} a day this month` : ""}. Railway charges ${money(price)} for each GB, so at that rate it's about ${money(perDay * price * 30)} a month. ${shared} If nobody expected that, check what's shared by link.`,
       action: null,
     });
@@ -383,12 +383,12 @@ export function bucketTip(o: Pick<HostingOverview, "plan" | "disks">, backend: S
   };
 }
 
-/** Railway stopped accepting Crewtavo's sign-in: nothing else can be checked until the owner logs in again. */
+/** Railway stopped accepting Field-27's sign-in: nothing else can be checked until the owner logs in again. */
 const LAPSED: HostingWarning = {
   key: "lapsed",
   level: "urgent",
-  title: "Crewtavo lost its Railway connection",
-  body: "Log in with Railway again in Settings → Hosting, so Crewtavo can warn you before your Railway trial runs out or the bill goes over your plan.",
+  title: "Field-27 lost its Railway connection",
+  body: "Log in with Railway again in Settings → Hosting, so Field-27 can warn you before your Railway trial runs out or the bill goes over your plan.",
   action: null,
 };
 

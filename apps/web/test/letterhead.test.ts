@@ -143,7 +143,7 @@ describe("the template editor's Letterhead line", () => {
   const picture = (n: number) => ({ path: `00000000-0000-4000-8000-000000000001/letterhead/${n}1111111-1111-4111-8111-111111111111.png`, width: 1540, height: 200 });
   const t = { ...DEFAULT_TEMPLATE, header: "banner" as const };
 
-  it("says which of Crewtavo's header styles prints at the top when the business's own letterhead has no top", () => {
+  it("says which of Field-27's header styles prints at the top when the business's own letterhead has no top", () => {
     expect(letterheadSummary({ ...t, letterhead: "custom", letterhead_header: null, letterhead_footer: picture(2) }, "Brand color")).toBe("Banner header · Your letterhead's bottom · Brand color · Modern lettering");
     expect(letterheadSummary({ ...t, letterhead: "custom", letterhead_header: picture(1), letterhead_footer: picture(2) }, "Brand color")).toBe("Your own letterhead · Brand color · Modern lettering");
     expect(letterheadSummary({ ...t, letterhead: "custom", letterhead_header: null, letterhead_footer: null }, "Brand color")).toBe("Your own letterhead, not uploaded yet");

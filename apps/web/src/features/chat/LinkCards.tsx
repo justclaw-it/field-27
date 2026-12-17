@@ -2,7 +2,7 @@
  * Cards under a message for its first links (three at most, never one inside code, core
  * cardLinks): a web page as its site, title, two lines of what it's about and a small picture (GET
  * /api/chat/preview, which reads it from the public internet and shrinks the picture, so nobody's
- * browser loads anything from the site); and a link to one of this Crewtavo's own records (a quote,
+ * browser loads anything from the site); and a link to one of this Field-27's own records (a quote,
  * an invoice, a job, a client or a request, or a Client Hub link to one) as what it is, with its
  * number, client, status and amount. Records are read with the viewer's own access, so someone who
  * can't open one sees just that: "A quote you can't open".
@@ -49,7 +49,7 @@ const RECORDS: Record<ChatRecordKind, { table: string; columns: string; icon: Ic
   request: { table: "requests", columns: "id, number, title, status, client:clients(display_name)", icon: "requests", path: "/requests/", label: msg("Request #{number}"), unseen: msg("A request you can't open") },
 };
 
-/** This Crewtavo's records the links name, by kind, as the viewer can read them (a row the viewer can't read isn't there). */
+/** This Field-27's records the links name, by kind, as the viewer can read them (a row the viewer can't read isn't there). */
 function useRecords(links: ChatRecordLink[]) {
   const { company } = useSession();
   const byKind = useMemo(() => {

@@ -2,7 +2,7 @@
  * Estimate templates (document_templates: how estimates and invoices look on paper) and the contract
  * sections they print (contract_sections), changed the way Settings → Document style and Settings
  * → Contract terms change them. The business's own letterhead pictures are cut from its stationery in
- * Crewtavo itself; an assistant can only choose between them and Crewtavo's.
+ * Field-27 itself; an assistant can only choose between them and Field-27's.
  */
 import { CONTRACT_LIMITS, FILL_INS, HEADER_STYLES, markdownToGuide, TEMPLATE_LIMITS, templateSettings, type HeaderStyle } from "@crewtavo/core";
 import { z } from "zod";
@@ -37,7 +37,7 @@ export const templateTools = {
       template_id: z.uuid().optional(),
       name: z.string().trim().min(1).max(TEMPLATE_LIMITS.name).optional().describe("Default \"Standard\" for a new one."),
       make_default: z.boolean().optional().describe("Print with this one unless a quote names another."),
-      letterhead: z.enum(["built_in", "custom"]).optional().describe("custom prints the business's own letterhead pictures, uploaded in Crewtavo; without them Crewtavo's still prints."),
+      letterhead: z.enum(["built_in", "custom"]).optional().describe("custom prints the business's own letterhead pictures, uploaded in Field-27; without them Field-27's still prints."),
       header: z.enum(HEADER_STYLES.map((h) => h.id) as [HeaderStyle, ...HeaderStyle[]]).optional(),
       color: z.string().regex(/^#[0-9a-f]{6}$/i, "Use a hex color like #1f4e79.").nullable().optional(),
       font: z.enum(["modern", "classic"]).optional().describe("modern is sans serif, classic a serif."),

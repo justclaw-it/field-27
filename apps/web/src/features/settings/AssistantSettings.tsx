@@ -1,10 +1,10 @@
 /**
- * Settings → AI assistants, for everyone: the one place to add Crewtavo to Claude or ChatGPT (the
+ * Settings → AI assistants, for everyone: the one place to add Field-27 to Claude or ChatGPT (the
  * connector link and the steps for each), the assistants you've connected and what each can change,
  * and, for owners and admins, the company's own limits and what assistants did
  * (features/apps/AssistantAccess.tsx). The Claude and ChatGPT pages under Apps point here.
  *
- * Also here, because it's each person's own: using your ChatGPT plan for Crewtavo's own AI
+ * Also here, because it's each person's own: using your ChatGPT plan for Field-27's own AI
  * (features/apps/ChatGptPlan.tsx).
  */
 import { Button } from "@/components/ui/Button";
@@ -42,7 +42,7 @@ export function AssistantSettings() {
         </div>
       </Section>
       <ConnectedAssistants />
-      {/* Not an assistant that uses Crewtavo, but Crewtavo's own AI on this person's ChatGPT plan: shown to whoever may connect one. */}
+      {/* Not an assistant that uses Field-27, but Field-27's own AI on this person's ChatGPT plan: shown to whoever may connect one. */}
       {session.role !== "subcontractor" && <ChatGptPlanCard where="settings" />}
       {hasRole(session, "admin") && (
         <Section level={3} title={`For everyone at ${session.company.name}`}>

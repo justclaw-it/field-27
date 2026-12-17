@@ -11,7 +11,7 @@ export interface Startup {
   firstInstall?: boolean;
   /**
    * Why it failed. One problem doesn't stop it and comes with "ready": newer_database, an older
-   * Crewtavo started on a database a newer one has already updated (scripts/migrate.mjs says why
+   * Field-27 started on a database a newer one has already updated (scripts/migrate.mjs says why
    * that keeps running).
    */
   problem?: MigrationProblem;

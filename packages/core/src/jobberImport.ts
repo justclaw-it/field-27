@@ -17,7 +17,7 @@
  *
  * The reports have no client ID, so a client is found by email, then by name (and street when two
  * share a name). Jobber's numbers are kept as each record's source ID ("jobber:123"), so importing
- * the same file again adds nothing, and shown in a "Jobber quote #" (job, invoice) field; Crewtavo
+ * the same file again adds nothing, and shown in a "Jobber quote #" (job, invoice) field; Field-27
  * gives each its own number, so its numbering carries on unbroken.
  *
  * Jobber's recurring jobs report doesn't say how a job repeats. A "Repeating" (or "Frequency")
@@ -272,7 +272,7 @@ const sameMoney = (a: number, b: number) => cents(a) === cents(b);
 const withTax = (lines: JobberImportLine[], taxable: boolean) => lines.map((l) => ({ ...l, taxable }));
 
 /**
- * Lines, discount and tax rate that come to Jobber's `total` the way Crewtavo adds a quote or
+ * Lines, discount and tax rate that come to Jobber's `total` the way Field-27 adds a quote or
  * invoice up (money.ts quoteTotals, as the database does): the lines taxed at Jobber's rate (or the
  * rate the total implies), or untaxed with Jobber's tax amount as a line of its own. When nothing
  * adds up, one untaxed line of the total, named `name`, with the cell's text as its description.
@@ -489,7 +489,7 @@ const leave = (left: Record<string, number>, why: string) => {
   left[why] = (left[why] ?? 0) + 1;
 };
 
-/** Jobber's quote statuses in Crewtavo's words; "closed" for those that aren't open (with why), null for one it doesn't know. */
+/** Jobber's quote statuses in Field-27's words; "closed" for those that aren't open (with why), null for one it doesn't know. */
 function quoteStatus(status: string, dates: { converted: string; archived: string; approved: string; changes: string; sent: string }): JobberOpenQuote["status"] | { closed: string } | null {
   const s = status.trim().toLowerCase();
   if (!s) {

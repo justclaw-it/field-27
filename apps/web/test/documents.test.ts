@@ -1087,7 +1087,7 @@ describe("the business's own letterhead", () => {
     expect(page({})).toContain("--page-w:816px");
   });
 
-  it("prints its pictures in place of Crewtavo's letterhead and the footer's words, on estimates and invoices", () => {
+  it("prints its pictures in place of Field-27's letterhead and the footer's words, on estimates and invoices", () => {
     for (const data of [SAMPLE_DOCUMENT, { ...SAMPLE_DOCUMENT, kind: "invoice" as const, signatures: undefined }]) {
       const html = page(own, data, pagesAt(own, data, ["totals"]));
       const [first, second] = pagesOf(html);
@@ -1102,12 +1102,12 @@ describe("the business's own letterhead", () => {
     }
   });
 
-  it("keeps Crewtavo's letterhead when the template uses it, or the picture is missing", () => {
+  it("keeps Field-27's letterhead when the template uses it, or the picture is missing", () => {
     const builtIn = page({ ...own, letterhead: "built_in" });
     expect(builtIn).not.toContain("/api/public/letterhead/");
     expect(builtIn).toContain("2290 Harper Rd");
     expect(builtIn).toContain("Thank you for your business");
-    // Only the bottom uploaded: Crewtavo's top (never a blank one), the picture along the bottom.
+    // Only the bottom uploaded: Field-27's top (never a blank one), the picture along the bottom.
     const footerOnly = page({ ...own, letterhead_header: null });
     expect(footerOnly).toContain("2290 Harper Rd");
     expect(footerOnly).toContain("22222222-2222-4222-8222-222222222222.png");

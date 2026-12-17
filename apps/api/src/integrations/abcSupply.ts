@@ -2,7 +2,7 @@
  * ABC Supply: a business's own material prices from its own ABC account, for its estimates (Apps →
  * ABC Supply, Roofing → Estimate → Materials). This is ABC's "Individual Business" integration: the
  * business makes an app in ABC's developer portal (partners-developer.abcsupply.com), pastes that
- * app's Client ID and secret here, and Crewtavo signs in as that app (OAuth client credentials) to
+ * app's Client ID and secret here, and Field-27 signs in as that app (OAuth client credentials) to
  * read the catalog and the account's prices at its branch, and for Roofing → Catalog, an item's
  * product family, ABC's picture of it, and what the account buys again and again (ABC's record of
  * its invoices). There's no sign-in page to come back to, so it works at every server's address as it is.
@@ -28,7 +28,7 @@ type Where = Pick<Env, "LOOKALYKE_URL">;
 const apiOf = (env: Where, environment: AbcEnvironment) => serviceUrl(env, "abc-supply", ENVIRONMENTS[environment].api);
 const tokenUrlOf = (env: Where, environment: AbcEnvironment) => `${serviceUrl(env, "abc-supply", ENVIRONMENTS[environment].auth)}${ENVIRONMENTS[environment].token}`;
 
-/** What Crewtavo asks ABC for: the account and its branches, the catalog and prices. No orders or invoices. */
+/** What Field-27 asks ABC for: the account and its branches, the catalog and prices. No orders or invoices. */
 const SCOPES = "account.read location.read product.read pricing.read";
 
 /** ABC takes up to 50 lines in one price request. */
@@ -190,7 +190,7 @@ export async function requestToken(env: Where, keys: AbcKeys, fetcher: FetchLike
 
 /** What an ABC answer that isn't OK means for whoever pressed the button. */
 function apiProblem(status: number, body: string): AbcProblem {
-  if (status === 401) return new AbcProblem("ABC Supply asked Crewtavo to sign in again.", 401);
+  if (status === 401) return new AbcProblem("ABC Supply asked Field-27 to sign in again.", 401);
   if (status === 403) return new AbcProblem("ABC Supply says this app can't see that. In ABC's developer portal, check the app has access to your ABC account.", 403);
   if (status === 404) return new AbcProblem("ABC Supply doesn't have that item.", 404);
   if (status === 429) return new AbcProblem("ABC Supply is busy right now. Try again in a minute.", 429);

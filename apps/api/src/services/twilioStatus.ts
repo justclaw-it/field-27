@@ -1,6 +1,6 @@
 /**
  * What Twilio reports about a text after taking it (its StatusCallback, routes/messages.ts): a text
- * Crewtavo keeps on a client's timeline is marked delivered, or failed with why, as Quo's reports
+ * Field-27 keeps on a client's timeline is marked delivered, or failed with why, as Quo's reports
  * are (services/quo.ts). Twilio answers "queued" to a text it later can't deliver (a phone that's
  * off, a US number not yet registered for A2P 10DLC), so without this such a text reads as sent.
  *

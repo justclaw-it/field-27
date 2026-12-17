@@ -1,9 +1,9 @@
 /**
  * Sveltia CMS on Apps: the business's own website editor (its site's /admin page), shown inside
- * Crewtavo on the Website page. Installing checks the address from the public internet only
+ * Field-27 on the Website page. Installing checks the address from the public internet only
  * (lib/publicHttp.ts): that the editor is there, which repository and branch its config saves to,
  * and whether the site lets another site show it in a frame. People sign in to the editor itself,
- * with GitHub or however the site is set up; Crewtavo never sees that sign-in.
+ * with GitHub or however the site is set up; Field-27 never sees that sign-in.
  */
 import type { IncomingMessage } from "node:http";
 import type { WebsiteCms, WebsiteSite } from "@crewtavo/core/website";
@@ -39,7 +39,7 @@ export function normalizeAddress(input: string): URL {
   if (url.protocol !== "https:" && url.protocol !== "http:") throw new WebsiteError("Type your website's address, like greenlawn.com.");
   if (privateHost(url)) throw new WebsiteError(PRIVATE);
   if (!url.hostname.includes(".") && !url.hostname.startsWith("[")) throw new WebsiteError("Type your website's whole address, like greenlawn.com.");
-  // Crewtavo is on https://, so the editor has to be too: browsers don't show an http:// page inside it.
+  // Field-27 is on https://, so the editor has to be too: browsers don't show an http:// page inside it.
   url.protocol = "https:";
   url.username = "";
   url.password = "";
@@ -126,7 +126,7 @@ function sourceAllows(source: string, origin: URL): boolean {
 }
 
 /**
- * Whether the site lets Crewtavo (at `appOrigin`) show it in a frame. A Content-Security-Policy with
+ * Whether the site lets Field-27 (at `appOrigin`) show it in a frame. A Content-Security-Policy with
  * frame-ancestors decides when there is one (browsers then ignore X-Frame-Options); otherwise any
  * X-Frame-Options (DENY, SAMEORIGIN) keeps it out.
  */
@@ -156,10 +156,10 @@ async function fetchPage(start: URL, accept: string): Promise<{ response: Incomi
   let url = start;
   for (let hop = 0; hop < 5; hop++) {
     if (privateHost(url)) throw new WebsiteError(PRIVATE);
-    if (url.protocol !== "https:") throw new WebsiteError("Your website's editor isn't on a secure (https://) address, so it can't open inside Crewtavo.");
+    if (url.protocol !== "https:") throw new WebsiteError("Your website's editor isn't on a secure (https://) address, so it can't open inside Field-27.");
     let response: IncomingMessage;
     try {
-      response = await publicGet(url, { Accept: accept, "Accept-Encoding": "gzip, br", "User-Agent": "Crewtavo website check" }, AbortSignal.timeout(15_000));
+      response = await publicGet(url, { Accept: accept, "Accept-Encoding": "gzip, br", "User-Agent": "Field-27 website check" }, AbortSignal.timeout(15_000));
     } catch (error) {
       throw reachError(error, url);
     }
@@ -193,7 +193,7 @@ async function readConfig(href: URL): Promise<Pick<WebsiteSite, "backend" | "rep
 /**
  * Check the website's editor at `address`: it opens, it's Sveltia or Decap (or `anyway`, for an
  * editor bundled where its name doesn't show), where it saves, and whether it can be framed by
- * Crewtavo at `appOrigin`.
+ * Field-27 at `appOrigin`.
  */
 export async function checkSite(address: string, appOrigin: string, options: { anyway?: boolean } = {}): Promise<WebsiteSite> {
   const { response, url } = await fetchPage(normalizeAddress(address), "text/html, */*;q=0.5");
@@ -202,7 +202,7 @@ export async function checkSite(address: string, appOrigin: string, options: { a
   if (status < 200 || status > 299) {
     response.destroy();
     if (status === 404 || status === 410) throw new WebsiteError(`Nothing at ${page}. If your editor isn't at /admin, type its whole address, like greenlawn.com/cms.`);
-    if (status === 401 || status === 403) throw new WebsiteError(`${page} asks for a password before it opens, so it can't be shown inside Crewtavo. Turn off the host's password protection for it, then try again.`);
+    if (status === 401 || status === 403) throw new WebsiteError(`${page} asks for a password before it opens, so it can't be shown inside Field-27. Turn off the host's password protection for it, then try again.`);
     throw new WebsiteError(`Your website answered with an error (${status}). Try again in a few minutes.`);
   }
   let html: string;

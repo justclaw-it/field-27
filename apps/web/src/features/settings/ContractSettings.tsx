@@ -358,7 +358,7 @@ export function ContractSettings() {
   if (sections.error) return <ErrorState error={sections.error} onRetry={() => sections.refetch()} />;
   const rows = sections.data;
   const examples = exampleIds(rows, company.trade_preset, lateFeeLineOf(company.settings));
-  // Examples this library doesn't have, like one added to Crewtavo after the business took the rest.
+  // Examples this library doesn't have, like one added to Field-27 after the business took the rest.
   const missing = missingStarters(rows, company.trade_preset, lateFeeLineOf(company.settings));
 
   const moveRow = (id: string, by: -1 | 1) => {

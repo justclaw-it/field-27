@@ -2,13 +2,13 @@
  * A website form's bot check (routes/websiteForms.ts; supabase/migrations/20261117000100_form_bot_checks.sql),
  * on top of the hidden field and the limits every form has. Each form chooses one:
  *
- *   script     Crewtavo's own. One script line on the business's page (GET /f/<key>/check.js, made
+ *   script     Field-27's own. One script line on the business's page (GET /f/<key>/check.js, made
  *              here) asks this server for a token as the page loads (POST /f/<key>/check) and puts
  *              it in the form's hidden _check field. A message passes with a token this server
  *              signed for this form, from a page that has been open at least 3 seconds (nobody
  *              fills in a form faster), that hasn't already sent 3 messages. It stops what doesn't
  *              run a real browser, which is most bots; one that does run a browser, or is written
- *              for Crewtavo, gets through.
+ *              for Field-27, gets through.
  *   turnstile  Cloudflare's. Its widget on the business's page sends an answer with the message,
  *              and Cloudflare says whether it's good, with the business's own keys (the secret key
  *              is kept encrypted: website_form_turnstile).
@@ -89,7 +89,7 @@ const sentText = (sent: ReadonlyArray<[string, unknown]>, field: string): string
   return typeof value === "string" ? value.trim() : "";
 };
 
-/** Crewtavo's own check: the token in _check. A good one has one of its uses taken here. */
+/** Field-27's own check: the token in _check. A good one has one of its uses taken here. */
 async function checkToken(env: Env, formKey: string, sent: ReadonlyArray<[string, unknown]>, now: number): Promise<CheckResult> {
   const raw = sentText(sent, CHECK_FIELD);
   if (!raw) return "missing";
@@ -124,7 +124,7 @@ export async function siteverify(secret: string, response: string, ip?: string):
 /**
  * The business's Turnstile keys, or null when it has none. `secret` is null when keys are saved but
  * can't be read with this server's key any more (ENCRYPTION_KEY changed, or the database was restored
- * into a new Crewtavo): nothing can be checked until they're entered again.
+ * into a new Field-27): nothing can be checked until they're entered again.
  */
 export async function loadTurnstile(env: Env, admin: Db, companyId: string): Promise<{ siteKey: string; secret: string | null } | null> {
   const { data, error } = await admin.from("website_form_turnstile").select("site_key, ciphertext").eq("company_id", companyId).maybeSingle();
@@ -234,7 +234,7 @@ export async function saveTurnstile(env: Env, admin: Db, companyId: string, site
  * Plain old JavaScript, so it runs wherever the website does; when anything fails it does nothing.
  */
 export function checkScript(checkUrl: string, formKey: string): string {
-  return `/* Crewtavo: checks that a person is sending this website's form. */
+  return `/* Field-27: checks that a person is sending this website's form. */
 (function () {
   "use strict";
   var ASK = ${JSON.stringify(checkUrl)}, PATH = ${JSON.stringify(`/f/${formKey}`)}, FIELD = ${JSON.stringify(CHECK_FIELD)}, FRESH = ${CHECK_REFRESH_MS}, RETRY = ${CHECK_RETRY_MS};

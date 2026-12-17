@@ -1,5 +1,5 @@
 /**
- * Guides: a link to a screen in Crewtavo (another guide) opens in place, anything else is a link out;
+ * Guides: a link to a screen in Field-27 (another guide) opens in place, anything else is a link out;
  * who has to read a required guide, by access level and by team role; the guides a job description
  * links to (its training); and when a guide on a review schedule is due.
  */

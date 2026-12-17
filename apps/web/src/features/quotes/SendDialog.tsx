@@ -67,7 +67,7 @@ export function SendDialog({
   number?: number | null;
   email: string | null;
   phone: string | null;
-  /** When the client's texts went off: Crewtavo doesn't text their number, though another one can be texted. */
+  /** When the client's texts went off: Field-27 doesn't text their number, though another one can be texted. */
   textsOffSince?: string | null;
   onClose: () => void;
   onSent?: () => void;

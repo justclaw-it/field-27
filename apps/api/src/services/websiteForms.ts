@@ -36,7 +36,7 @@ export interface FormCompany {
 
 /**
  * Email each message to the people the form names, replying to whoever sent it. Sent one by one; a
- * failure is logged. `base`: this Crewtavo's own address (APP_URL), for the request's link and the
+ * failure is logged. `base`: this Field-27's own address (APP_URL), for the request's link and the
  * logo; null without one, when the address a request came to is whatever its sender wrote, so the
  * email has neither and says where the request is.
  */

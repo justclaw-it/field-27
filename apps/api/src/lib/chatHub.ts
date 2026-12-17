@@ -1,5 +1,5 @@
 /**
- * Live team chat. Each open Crewtavo tab keeps one streaming connection (GET /api/chat/live), and
+ * Live team chat. Each open Field-27 tab keeps one streaming connection (GET /api/chat/live), and
  * this hub sends it what happens in the channels its person can see, the moment it happens: new and
  * changed messages, reactions, who's typing and who's online. Every write goes through the API
  * (routes/chat.ts), which publishes it here after the database has accepted it.

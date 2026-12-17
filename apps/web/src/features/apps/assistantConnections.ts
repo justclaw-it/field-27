@@ -1,5 +1,5 @@
 /**
- * The AI assistants a person has connected to Crewtavo (their grants on Supabase Auth's OAuth
+ * The AI assistants a person has connected to Field-27 (their grants on Supabase Auth's OAuth
  * server), and what each may change (public.assistant_connections; the rules are in
  * packages/core/src/assistants.ts). A connection with no row only reads: that includes every one
  * made before access could be chosen.
@@ -27,8 +27,8 @@ export function assistantLogo(name: string): string | null {
 
 /** Where each assistant keeps its connector settings, after copying the link. */
 export const CONNECTOR_STEPS: Record<string, string[]> = {
-  anthropic: ["In Claude, open Settings, then Connectors.", "Choose Add custom connector and paste the link above.", "Sign in with your Crewtavo account when Claude asks."],
-  chatgpt: ["In ChatGPT, open Settings, then Apps and connectors.", "With developer mode on, add a connector and paste the link above.", "Sign in with your Crewtavo account when ChatGPT asks."],
+  anthropic: ["In Claude, open Settings, then Connectors.", "Choose Add custom connector and paste the link above.", "Sign in with your Field-27 account when Claude asks."],
+  chatgpt: ["In ChatGPT, open Settings, then Apps and connectors.", "With developer mode on, add a connector and paste the link above.", "Sign in with your Field-27 account when ChatGPT asks."],
 };
 
 export interface AssistantConnection {

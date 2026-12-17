@@ -1,7 +1,7 @@
 /**
  * A business's Quo number (lib/quo.ts, routes/quo.ts, services/quo.ts, services/quoImport.ts):
  * Quo's webhook signatures are checked the Standard Webhooks way, texts go out through Quo with
- * its refusals said as Crewtavo reads them, each of Quo's deliveries is filed once where the office
+ * its refusals said as Field-27 reads them, each of Quo's deliveries is filed once where the office
  * reads it (replies, texts sent from the Quo app, calls with their summaries and voicemails), the
  * Apps page connects and changes it, and past texts and calls come in. Quo is a stand-in that
  * answers as its 2026-03-30 API is documented; the database is quoDb.ts.
@@ -186,7 +186,7 @@ describe("Quo's API", () => {
 });
 
 describe("Texts through Quo", () => {
-  it("go from the Quo number in E.164, to Quo's Done view when Crewtavo sends them by itself, and are noted as Crewtavo's", async () => {
+  it("go from the Quo number in E.164, to Quo's Done view when Field-27 sends them by itself, and are noted as Field-27's", async () => {
     const data = await connectedDb();
     const { fetcher, seen } = fakeQuo({ "POST /messages": () => ({ status: 202, body: { data: { id: "ACsent1", status: "queued" } } }) });
     vi.stubGlobal("fetch", fetcher);
@@ -208,7 +208,7 @@ describe("Texts through Quo", () => {
     expect(seen.at(-1)!.body).toEqual({ content: "On it", from: PN, to: [ANA], senderUserId: "USjosue" });
   });
 
-  it("keep Crewtavo's own texts in Quo's inbox when the business turned that off", async () => {
+  it("keep Field-27's own texts in Quo's inbox when the business turned that off", async () => {
     await connectedDb({ quiet: false });
     const { fetcher, seen } = fakeQuo({ "POST /messages": () => ({ status: 202, body: { data: { id: "ACsent3" } } }) });
     vi.stubGlobal("fetch", fetcher);
@@ -319,7 +319,7 @@ describe("Quo's deliveries", () => {
     expect([...data.files.keys()]).toEqual([`${CO}/client/client-ana/text-ACpic-1.jpg`]);
   });
 
-  it("bring a text Crewtavo sent up to date, and file one typed in the Quo app as from Quo", async () => {
+  it("bring a text Field-27 sent up to date, and file one typed in the Quo app as from Quo", async () => {
     const data = await connectedDb({}, {
       quo_sent: [{ company_id: CO, message_id: "ACours" }],
       messages: [{ id: "m-ours", company_id: CO, client_id: "client-ana", channel: "sms", direction: "out", status: "sent", body: "Reminder", external_id: "ACours", recipients: [{ to: ANA, name: "Ana Alvarez" }] }],
@@ -354,7 +354,7 @@ describe("Quo's deliveries", () => {
     const data = await connectedDb();
     let n = 0;
     vi.stubGlobal("fetch", fakeQuo({ "POST /messages": () => ({ status: 202, body: { data: { id: `ACnote${++n}` } } }) }).fetcher);
-    // A sign-in code, or a notice to the team: Crewtavo's, and nothing more.
+    // A sign-in code, or a notice to the team: Field-27's, and nothing more.
     await sendSms(env, { to: ANA, body: "Your code is 123456", company: CO });
     // A quote's text: its sender saves a message with Quo's id.
     await sendSms(env, { to: ANA, body: "Here's your quote", company: CO, kept: true });
@@ -462,7 +462,7 @@ describe("Connecting Quo on the Apps page", () => {
       url: `https://crew.example.com/api/webhooks/quo/${CO}`,
       events: ["message.received", "message.delivered", "message.failed", "message.undelivered", "call.completed", "call.summary.completed", "call.voicemail.completed"],
       resourceIds: [PN],
-      label: "Crewtavo",
+      label: "Field-27",
     });
     const row = data.tables.integrations!.find((r) => r.provider === "quo")!;
     expect(row).toMatchObject({ status: "connected", external_account_id: PN });
@@ -513,7 +513,7 @@ describe("Bringing in past texts and calls", () => {
         { id: "ACknown", direction: "incoming", from: ANA, to: [OWN], text: "Already here", status: "received", createdAt: "2026-10-02T10:00:00.000Z", media: [] },
       ], nextCursor: "page2" },
       second: { data: [
-        { id: "ACcrewtavo", direction: "outgoing", from: OWN, to: [ANA], text: "Reminder from Crewtavo", status: "delivered", createdAt: "2026-10-01T10:00:00.000Z", media: [] },
+        { id: "ACcrewtavo", direction: "outgoing", from: OWN, to: [ANA], text: "Reminder from Field-27", status: "delivered", createdAt: "2026-10-01T10:00:00.000Z", media: [] },
         { id: "ACstranger", direction: "incoming", from: "+15405559999", to: [OWN], text: "Who is this?", status: "received", createdAt: "2026-10-01T09:00:00.000Z", media: [] },
         { id: "ACstop", direction: "incoming", from: ANA, to: [OWN], text: "STOP", status: "received", createdAt: "2026-09-30T09:00:00.000Z", media: [] },
       ], nextCursor: null },

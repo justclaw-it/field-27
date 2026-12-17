@@ -2,7 +2,7 @@
  * Whether an app is installed, like an app store: turned on, signed in to, a key, a calendar or a
  * website's address added, or (ChatGPT) the person's own plan connected or the team let to connect theirs. Installed apps get a check
  * on the Apps grid, and their pages show the setup and an Uninstall button instead of the listing's
- * Install. An AI assistant connected to Crewtavo (Settings → AI assistants) isn't an app here.
+ * Install. An AI assistant connected to Field-27 (Settings → AI assistants) isn't an app here.
  */
 import type { AppRow } from "./catalog";
 

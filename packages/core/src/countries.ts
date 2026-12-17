@@ -28,7 +28,7 @@ export const COUNTRY_CODES = [
 
 const KNOWN = new Set<string>(COUNTRY_CODES);
 
-/** Whether a code is a country Crewtavo knows, in either case: "gb" is, "UK" isn't (it's GB). */
+/** Whether a code is a country Field-27 knows, in either case: "gb" is, "UK" isn't (it's GB). */
 export const isCountryCode = (code: unknown): code is string => typeof code === "string" && KNOWN.has(code.trim().toUpperCase());
 
 /** "GB" from " gb ", or null when it isn't a known country. */
@@ -49,7 +49,7 @@ export function countryInText(code: string): string {
   return /^United |Islands$|Republic$|^(Netherlands|Philippines|Bahamas|Gambia|Maldives)$/.test(name) ? `the ${name}` : name;
 }
 
-/** The countries the choice lists first: the ones most businesses on Crewtavo are in. */
+/** The countries the choice lists first: the ones most businesses on Field-27 are in. */
 export const FIRST_COUNTRIES = ["US", "CA", "GB", "IE", "AU", "NZ", "ZA"] as const;
 
 /** The countries to choose from: the first ones, then every other in name order. */
@@ -67,7 +67,7 @@ export const EURO_COUNTRIES = [
   "AD", "MC", "ME", "SM", "VA",
 ] as const;
 
-/** The currency a business in this country most likely charges in, of the ones Crewtavo offers (core money CURRENCIES); US dollars otherwise. */
+/** The currency a business in this country most likely charges in, of the ones Field-27 offers (core money CURRENCIES); US dollars otherwise. */
 export function currencyForCountry(country: string | null | undefined): string {
   switch (country) {
     case "CA": return "CAD";
@@ -95,7 +95,7 @@ const EUROPE_ZONES: Record<string, string> = {
 };
 
 /**
- * The country a business in this time zone is most likely in, for the ones Crewtavo knows best;
+ * The country a business in this time zone is most likely in, for the ones Field-27 knows best;
  * the US otherwise (every zone before the country was asked was taken as the US). The database's
  * private.country_for_zone is the same table.
  */

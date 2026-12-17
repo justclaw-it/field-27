@@ -7,7 +7,7 @@
  * business lets take payments (Settings → Company), on a visit they're on. They're told a visit's
  * invoice number, total and what's owed, never its lines, prices or costs.
  *
- * No card number passes through here or through the crew's phone. The code opens Crewtavo's Client
+ * No card number passes through here or through the crew's phone. The code opens Field-27's Client
  * Hub on the client's own phone, as a link marked for it (lib/links.ts `site`) that opens only that
  * invoice's Pay, or saving a card, and runs out in hours; the client types the card on Stripe's own
  * page (routes/public.ts pay and autopay/setup).

@@ -45,7 +45,7 @@ memberships.post("/memberships", requireUser, requireCompany(OFFICE, "invoices")
     try {
       parseRule(rule);
     } catch (error) {
-      throw new HttpError(400, error instanceof Error ? error.message : "That schedule isn't one Crewtavo can repeat.");
+      throw new HttpError(400, error instanceof Error ? error.message : "That schedule isn't one Field-27 can repeat.");
     }
   }
   const { data: id, error } = await c.var.db.rpc("enroll_membership", {

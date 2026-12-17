@@ -3,13 +3,13 @@
  * the crumb back to Apps, the app's icon beside its name, what it does in a quiet line, and a quiet
  * line of facts (installed or not, who makes it). Before it's installed: Install, the one green
  * button (on a phone, the floating pill), then screenshots, what it does and about it, with the facts
- * and what Crewtavo can see and do in it on the side. Install turns it on or signs in right away, or
+ * and what Field-27 can see and do in it on the side. Install turns it on or signs in right away, or
  * opens its setup (a key, a calendar link) at the top of the page. Once it's installed: Open, and a
  * More menu with the setup guide and Uninstall (danger, last); managing it (calendars, sign-in, keys)
  * comes first, as flat sections.
  *
- * Claude and ChatGPT here are what powers Crewtavo's own AI (a key, or for ChatGPT a person's own
- * plan). Using Crewtavo from inside either chat app is the connector, which is added and managed in
+ * Claude and ChatGPT here are what powers Field-27's own AI (a key, or for ChatGPT a person's own
+ * plan). Using Field-27 from inside either chat app is the connector, which is added and managed in
  * Settings → AI assistants: their pages only point there.
  */
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -93,7 +93,7 @@ function statusOf(app: AppRow, installed: boolean): { label: string; tone: Tone 
     if (!app.google_business.marketing_on) return { label: "Paused", tone: "warning" };
     if (app.google_business.problem === "approval" || app.google_business.problem === "not_enabled") return { label: "Waiting on Google", tone: "warning" };
     if (app.google_business.problem === "location" || app.google_business.problem === "pick") return { label: "Needs attention", tone: "warning" };
-    // Google erring: Crewtavo tries again by itself, but nothing is coming in meanwhile.
+    // Google erring: Field-27 tries again by itself, but nothing is coming in meanwhile.
     if (app.google_business.problem === "error") return { label: "Not syncing", tone: "warning" };
   }
   // Facebook & Instagram posts from Marketing → Social, and only to the public once the Meta app is Live.
@@ -113,7 +113,7 @@ function statusOf(app: AppRow, installed: boolean): { label: string; tone: Tone 
 const hasAccount = (app: AppRow) =>
   (app.auth === "oauth" || app.auth === "api_key") && app.status !== "disconnected" && !(app.id === "stripe" && !app.stripe?.own) && !(app.id === "twilio" && !app.twilio?.own);
 
-/** Where Open goes: a page in Crewtavo, or the app itself. */
+/** Where Open goes: a page in Field-27, or the app itself. */
 const openTarget = (app: AppRow, info: AppInfo) => (app.id === "stripe" && !app.stripe?.own ? "/payouts" : (info.open ?? info.website));
 
 export function AppDetailPage() {
@@ -194,9 +194,9 @@ function AppListing({ app, all, ai }: { app: AppRow; all: AppRow[]; ai: AiState 
       // Google's own calendars go with its sign-in; the ones added by address are removed here.
       if (hasAccount(app)) {
         const res = await api.post<{ revoked?: boolean }>(`/apps/${app.id}/disconnect`, options);
-        if (app.id === "meta" && res?.revoked === false) note = ("Meta didn't confirm that it removed Crewtavo's access, so your app may still be listed on Facebook. To remove it there, open Settings & privacy, then Settings, then Business Integrations, pick the app and click Remove.");
+        if (app.id === "meta" && res?.revoked === false) note = ("Meta didn't confirm that it removed Field-27's access, so your app may still be listed on Facebook. To remove it there, open Settings & privacy, then Settings, then Business Integrations, pick the app and click Remove.");
         // The other Google app signs in the same way, and Google would sign it out too.
-        else if (res?.revoked === false) note = (`Your Google sign-in stays, since ${app.id === "google_business" ? "Google Calendar" : "Google Business Profile"} uses it too. Remove Crewtavo in your Google account's security settings to end both.`);
+        else if (res?.revoked === false) note = (`Your Google sign-in stays, since ${app.id === "google_business" ? "Google Calendar" : "Google Business Profile"} uses it too. Remove Field-27 in your Google account's security settings to end both.`);
       }
       if (app.id === "chatgpt") {
         if (app.team_plans || plan.data?.team_plans) await api.put("/ai/team-plans", { on: false });
@@ -412,7 +412,7 @@ function AppListing({ app, all, ai }: { app: AppRow; all: AppRow[]; ai: AiState 
       {needsMarketing && !unavailable && (
         <div className="callout callout-info" role="note">
           <Icon name="info" size={16} />
-          <div className="grow">{app.id === "meta" ? "Install Marketing - Crewtavo first: your posts are made in Marketing → Social." : "Install Marketing - Crewtavo first: your Google reviews show in Marketing → Reviews."} <Link to="/apps/marketing">Marketing - Crewtavo</Link></div>
+          <div className="grow">{app.id === "meta" ? "Install Marketing - Field-27 first: your posts are made in Marketing → Social." : "Install Marketing - Field-27 first: your Google reviews show in Marketing → Reviews."} <Link to="/apps/marketing">Marketing - Field-27</Link></div>
         </div>
       )}
 
@@ -424,11 +424,11 @@ function AppListing({ app, all, ai }: { app: AppRow; all: AppRow[]; ai: AiState 
             <Section title="Information">
               <Facts>
                 <Fact label="Made by">{info.developer}</Fact>
-                {/* The built-in apps' category is Crewtavo itself, which Made by already says. */}
+                {/* The built-in apps' category is Field-27 itself, which Made by already says. */}
                 <Fact label="Category">{app.category !== "Team" && categoryName(app.category)}</Fact>
                 <Fact label="Connects with">{connectsWith}</Fact>
                 {access.length > 0 && (
-                  <Fact label="Crewtavo can" wide>
+                  <Fact label="Field-27 can" wide>
                     <ul className="app-access">{access.map((a) => <li key={a}>{a}</li>)}</ul>
                   </Fact>
                 )}
@@ -514,12 +514,12 @@ function AppListing({ app, all, ai }: { app: AppRow; all: AppRow[]; ai: AiState 
           </>
         )}
 
-        {/* Using Crewtavo from inside the chat app is the connector, which lives in Settings. */}
+        {/* Using Field-27 from inside the chat app is the connector, which lives in Settings. */}
         {AI_CHAT_APPS.has(app.id) && (
           <div className="callout callout-info" role="note">
             <Icon name="info" size={16} />
             <div className="grow">
-              <div>Using Crewtavo from inside {app.name}</div>
+              <div>Using Field-27 from inside {app.name}</div>
               Add the connector in <Link to="/settings?tab=assistants" style={{ textDecoration: "underline" }}>Settings → AI assistants</Link>.
             </div>
           </div>
@@ -577,7 +577,7 @@ function Screenshots({ shots }: { shots: Screenshot[] }) {
   );
 }
 
-/** The two chat apps that can also use Crewtavo over its connector (Settings → AI assistants). */
+/** The two chat apps that can also use Field-27 over its connector (Settings → AI assistants). */
 const AI_CHAT_APPS = new Set(["anthropic", "chatgpt"]);
 
 /** The apps whose Open goes to Marketing. */
@@ -590,7 +590,7 @@ const OPENS_MARKETING = new Set(["marketing", "google_business", "meta"]);
  */
 export function googleBusinessNext(pending: string | null, app: Pick<AppRow, "google_business">): string {
   // What the sign-in came back with, while it's still so: a location picked since, or Google letting
-  // Crewtavo in on Check again, moves on to what's next.
+  // Field-27 in on Check again, moves on to what's next.
   const now = app.google_business;
   const still = (problem: string) => !now || now.problem === problem;
   if (pending === "pick" && (still("pick") || !now?.location)) return "Now pick your business's location.";
@@ -621,7 +621,7 @@ function signedInWaiting(pending: string | null): string {
   if (pending === "pick") return "Signed in, but that Google account doesn't manage a Business Profile. Sign in with the one that does below.";
   // The location's problem itself is said in the panel below.
   if (pending === "location") return "Signed in, but something about the location needs looking at first.";
-  return "Signed in. Google didn't answer, so Crewtavo tries again soon.";
+  return "Signed in. Google didn't answer, so Field-27 tries again soon.";
 }
 
 /** Uninstalling Google Business Profile: its reviews stay (for as long as a copy that isn't syncing is kept), unless this is ticked. */
@@ -629,7 +629,7 @@ function UninstallReviews({ count, onChange }: { count: number; onChange: (remov
   const [remove, setRemove] = useState(false);
   return (
     <div className="stack-sm">
-      <p style={{ margin: 0 }}>Reviews stop coming in, and replies can't be posted from Crewtavo. Your reviews on Google aren't changed. You can install it again any time.</p>
+      <p style={{ margin: 0 }}>Reviews stop coming in, and replies can't be posted from Field-27. Your reviews on Google aren't changed. You can install it again any time.</p>
       {count > 0 && (
         <label className="checkbox">
           <input type="checkbox" checked={remove} onChange={(e) => { setRemove(e.target.checked); onChange(e.target.checked); }} />
@@ -645,7 +645,7 @@ function UninstallReviews({ count, onChange }: { count: number; onChange: (remov
 function uninstallBody(app: AppRow, counts: { calendars: number; teamPlans?: boolean }): string {
   const again = "You can install it again any time.";
   if (app.id === "google_calendar") {
-    const visits = app.status !== "disconnected" ? " The visits calendar Crewtavo made is removed from your Google account." : "";
+    const visits = app.status !== "disconnected" ? " The visits calendar Field-27 made is removed from your Google account." : "";
     return `Its calendars come off the schedule.${visits} Your own Google calendars aren't changed. ${again}`;
   }
   if (app.auth === "link") return `${counts.calendars === 1 ? "Its calendar comes" : `Its ${counts.calendars} calendars come`} off the schedule. The calendars themselves aren't changed. ${again}`;
@@ -657,14 +657,14 @@ function uninstallBody(app: AppRow, counts: { calendars: number; teamPlans?: boo
   if (app.id === "meta") {
     const n = app.meta?.scheduled_posts ?? 0;
     const waiting = n ? ` ${n === 1 ? "1 scheduled post won't" : `${n} scheduled posts won't`} go to Facebook or Instagram. Use Post again once you've connected again.` : "";
-    return `Posts stop going to your Page and Instagram, and Crewtavo's access to them is removed at Meta.${waiting} Posts already made stay, and your app's keys stay, so installing it again is one sign-in.`;
+    return `Posts stop going to your Page and Instagram, and Field-27's access to them is removed at Meta.${waiting} Posts already made stay, and your app's keys stay, so installing it again is one sign-in.`;
   }
-  if (app.id === "abc_supply") return `Estimates stop getting prices from ABC, and your ABC app's keys are removed from Crewtavo. The materials in your price list and the prices already on estimates stay. ${again}`;
-  if (app.id === "lob") return `Postcard campaigns stop, including any being mailed now, and your Lob key is removed from Crewtavo. Cards Lob already made are still mailed. ${again}`;
-  if (app.id === "fal") return `Find everything in view stops working, and your fal.ai key is removed from Crewtavo. Shapes it already found stay on your drawings. ${again}`;
+  if (app.id === "abc_supply") return `Estimates stop getting prices from ABC, and your ABC app's keys are removed from Field-27. The materials in your price list and the prices already on estimates stay. ${again}`;
+  if (app.id === "lob") return `Postcard campaigns stop, including any being mailed now, and your Lob key is removed from Field-27. Cards Lob already made are still mailed. ${again}`;
+  if (app.id === "fal") return `Find everything in view stops working, and your fal.ai key is removed from Field-27. Shapes it already found stay on your drawings. ${again}`;
   if (app.category === "AI") {
     const parts = [];
-    if (hasAccount(app)) parts.push(app.id === "ollama" ? "The Assistant stops offering Ollama's models, and its key, if you gave one, is removed from Crewtavo. Chats already had stay." : app.id === "openrouter" ? "Your OpenRouter key is removed, so the Assistant stops offering its models. Chats already had stay." : `Your ${app.id === "chatgpt" ? "OpenAI" : "Anthropic"} key is removed, so Crewtavo's AI stops using it.`);
+    if (hasAccount(app)) parts.push(app.id === "ollama" ? "The Assistant stops offering Ollama's models, and its key, if you gave one, is removed from Field-27. Chats already had stay." : app.id === "openrouter" ? "Your OpenRouter key is removed, so the Assistant stops offering its models. Chats already had stay." : `Your ${app.id === "chatgpt" ? "OpenAI" : "Anthropic"} key is removed, so Field-27's AI stops using it.`);
     if (app.my_plan) parts.push("Your own ChatGPT plan is signed out.");
     if (counts.teamPlans) parts.push("Everyone else's ChatGPT plan is disconnected too.");
     // The connector is a different thing, and stays.
@@ -674,7 +674,7 @@ function uninstallBody(app: AppRow, counts: { calendars: number; teamPlans?: boo
   if (app.id === "twilio") return twilioUninstallWords(Boolean(app.twilio?.quo));
   if (app.id === "quo") return quoUninstallWords(Boolean(app.quo?.twilio));
   if (app.auth === "site") return `Website comes out of the menu. Your website, its editor and everything on it stay as they are. ${again}`;
-  return `Crewtavo stops using it right away. Nothing already here is deleted. ${again}`;
+  return `Field-27 stops using it right away. Nothing already here is deleted. ${again}`;
 }
 
 /** Uninstall's question for Stripe, with the person's password; it's cleared once sent, and a wrong one says so here. */
@@ -691,7 +691,7 @@ function UninstallWithPassword({ app, busy, error, onUninstall, onClose }: { app
         }}
       >
         <div className="muted" style={{ marginTop: -6 }}>{uninstallBody(app, { calendars: 0 })}</div>
-        <Field label="Your Crewtavo password" hint={PASSWORD_HINT}>
+        <Field label="Your Field-27 password" hint={PASSWORD_HINT}>
           <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} required autoFocus />
         </Field>
         <FormError error={error} />
@@ -730,7 +730,7 @@ function GoogleBySecretAddress({ app, sources }: { app: AppRow; sources: Calenda
       <CalendarFeedCard title="2. Show your visits in Google Calendar" />
       <Fold summary="Instant updates with Google sign-in">
         <p className={kit.note}>
-          Whoever runs your Crewtavo server can turn on Google sign-in. Then you pick calendars from your account instead of pasting addresses, and visits reach Google within
+          Whoever runs your Field-27 server can turn on Google sign-in. Then you pick calendars from your account instead of pasting addresses, and visits reach Google within
           minutes instead of whenever Google next checks. It takes a Google Cloud project, so most businesses don't need it.
         </p>
         <a href={GOOGLE_SIGNIN_GUIDE} target="_blank" rel="noreferrer">Setup guide <Icon name="external" size={12} /></a>
@@ -781,7 +781,7 @@ function NotAvailable({ app }: { app: AppRow }) {
       <Icon name="info" size={16} />
       <div className="grow">
         <div>Not available yet</div>
-        Ask whoever set up Crewtavo to turn on {app.name}.
+        Ask whoever set up Field-27 to turn on {app.name}.
         <Fold summary="Setup details">
           <a href={app.docs} target="_blank" rel="noreferrer">Setup guide <Icon name="external" size={12} /></a>
           {app.redirect_uri && <span>Redirect address: <button type="button" className="link-btn small" onClick={() => copyText(app.redirect_uri!, "Copied")}>{app.redirect_uri}</button></span>}
@@ -822,11 +822,11 @@ export function KeyCard({ app, onSaved }: { app: AppRow; onSaved: () => void }) 
   // What happens to the key (and, for Stripe, its webhook): above the form, or under Connect while Stripe's setup waits on one.
   const note = (
     <p className={kit.note}>
-      {app.id === "anthropic" ? "Crewtavo's writing help, answers from your guides and receipt reading use this key when you add one. " : null}
+      {app.id === "anthropic" ? "Field-27's writing help, answers from your guides and receipt reading use this key when you add one. " : null}
       {app.id === "openrouter" ? <>The Assistant offers OpenRouter's models once this key is in. <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Get a key from OpenRouter</a>, and give it a credit limit there if you'd like one. </> : null}
-      {openai && !openaiSteps ? <>Crewtavo's writing help, answers from your guides and receipt reading use this key. <a href={OPENAI_BILLING} target="_blank" rel="noreferrer">Check your OpenAI credit</a>. </> : null}
+      {openai && !openaiSteps ? <>Field-27's writing help, answers from your guides and receipt reading use this key. <a href={OPENAI_BILLING} target="_blank" rel="noreferrer">Check your OpenAI credit</a>. </> : null}
       {fal && !falSteps ? <>Find everything in view is in Measure, in the panel beside the map. <a href={FAL_BILLING} target="_blank" rel="noreferrer">Check your fal.ai credit</a>. </> : null}
-      {stripe ? "Crewtavo adds the webhook it needs to your Stripe account. " : null}
+      {stripe ? "Field-27 adds the webhook it needs to your Stripe account. " : null}
       {app.status === "connected" && app.account_label && (!stripe || app.stripe?.own) ? `Saved: ${app.account_label}.` : "It's stored encrypted and never shown again."}
       {stripe && app.stripe?.own ? <> To switch keys, <a href={STRIPE_NEW_KEY} target="_blank" rel="noreferrer">get a new one from Stripe</a>.</> : null}
     </p>
@@ -841,7 +841,7 @@ export function KeyCard({ app, onSaved }: { app: AppRow; onSaved: () => void }) 
           {/* The way to Stripe in the step it belongs to, quiet; Connect, which finishes it, is the green button. */}
           <Steps>
             <Step>
-              <span>Open Stripe and sign in. The key comes set up for Crewtavo, so leave its settings as they are.</span>
+              <span>Open Stripe and sign in. The key comes set up for Field-27, so leave its settings as they are.</span>
               <a className="btn btn-sm" href={STRIPE_NEW_KEY} target="_blank" rel="noreferrer"><Icon name="external" size={14} />Get a key from Stripe</a>
             </Step>
             <Step>At the bottom of Stripe's page, click <strong>Create key</strong> and enter the code Stripe sends.</Step>
@@ -857,23 +857,23 @@ export function KeyCard({ app, onSaved }: { app: AppRow; onSaved: () => void }) 
               <span>Open fal.ai and sign in with Google or GitHub (or make an account).</span>
               <a className="btn btn-sm" href={FAL_KEYS} target="_blank" rel="noreferrer"><Icon name="external" size={14} />Get a key from fal.ai</a>
             </Step>
-            <Step>Click <strong>Create Key</strong>, name it Crewtavo, keep the <strong>API</strong> scope, and copy the key. fal.ai only shows it once.</Step>
+            <Step>Click <strong>Create Key</strong>, name it Field-27, keep the <strong>API</strong> scope, and copy the key. fal.ai only shows it once.</Step>
             <Step>Add a few dollars of credit under <a href={FAL_BILLING} target="_blank" rel="noreferrer">Billing</a>.</Step>
-            <Step>Paste the key below. Crewtavo checks it with fal.ai before saving, at no cost.</Step>
+            <Step>Paste the key below. Field-27 checks it with fal.ai before saving, at no cost.</Step>
           </Steps>
         </>
       )}
       {openaiSteps && (
         <>
-          <p className={kit.note}>For the whole company: everyone's drafts, answers from your guides and receipts use this key, and so does anything Crewtavo drafts by itself. OpenAI bills you directly for what's used.</p>
+          <p className={kit.note}>For the whole company: everyone's drafts, answers from your guides and receipts use this key, and so does anything Field-27 drafts by itself. OpenAI bills you directly for what's used.</p>
           <Steps>
             <Step>
               <span>Open OpenAI's API platform and sign in (it's separate from a ChatGPT plan).</span>
               <a className="btn btn-sm" href={OPENAI_KEYS} target="_blank" rel="noreferrer"><Icon name="external" size={14} />Get a key from OpenAI</a>
             </Step>
-            <Step>Click <strong>Create new secret key</strong>, name it Crewtavo, and copy the key. OpenAI only shows it once.</Step>
+            <Step>Click <strong>Create new secret key</strong>, name it Field-27, and copy the key. OpenAI only shows it once.</Step>
             <Step>Add credit under <a href={OPENAI_BILLING} target="_blank" rel="noreferrer">Billing</a> if the account has none.</Step>
-            <Step>Paste the key below. Crewtavo checks it with OpenAI before saving, at no cost.</Step>
+            <Step>Paste the key below. Field-27 checks it with OpenAI before saving, at no cost.</Step>
           </Steps>
         </>
       )}
@@ -891,7 +891,7 @@ export function KeyCard({ app, onSaved }: { app: AppRow; onSaved: () => void }) 
         )}
         {stripe && (
           <>
-            <Field label="Your Crewtavo password" hint={PASSWORD_HINT}>
+            <Field label="Your Field-27 password" hint={PASSWORD_HINT}>
               <input className="input" type="password" value={password} onChange={(e) => { setPassword(e.target.value); save.reset(); }} autoComplete="current-password" maxLength={200} />
             </Field>
             {/* Owners hear about Stripe changes by email too, once the company's email or the server's is set up. */}
@@ -909,23 +909,23 @@ export function KeyCard({ app, onSaved }: { app: AppRow; onSaved: () => void }) 
 }
 
 /**
- * What uninstalling Stripe does, all of it said before: Crewtavo stops hearing from the account, so
+ * What uninstalling Stripe does, all of it said before: Field-27 stops hearing from the account, so
  * the open invoices it made there are voided and the saved cards let go (leaveAccount in the API's
  * integrations/stripe.ts), which ends autopay for those clients.
  */
 export function stripeUninstallWords(): string {
-  return "Crewtavo's webhook comes out of your Stripe account, and new invoices and payments stop showing up here. The open invoices Crewtavo made in Stripe are voided there, so clients can't pay them online; what they owe here doesn't change. Every card and bank account clients saved is removed, which ends autopay for them until they set it up again. Nothing already recorded is deleted. You can install it again any time.";
+  return "Field-27's webhook comes out of your Stripe account, and new invoices and payments stop showing up here. The open invoices Field-27 made in Stripe are voided there, so clients can't pay them online; what they owe here doesn't change. Every card and bank account clients saved is removed, which ends autopay for them until they set it up again. Nothing already recorded is deleted. You can install it again any time.";
 }
 
-/** What uninstalling Twilio does: its texts stop, unless Quo is connected and sends them already; either way its keys leave Crewtavo. */
+/** What uninstalling Twilio does: its texts stop, unless Quo is connected and sends them already; either way its keys leave Field-27. */
 export function twilioUninstallWords(quo: boolean): string {
   return quo
-    ? t("Texts keep going out from your Quo number, and your Twilio account's keys are removed from Crewtavo. Nothing already sent is deleted, and your Twilio account isn't changed. You can install it again any time.")
-    : t("Texts stop going out from your number, and your Twilio account's keys are removed from Crewtavo. Nothing already sent is deleted, and your Twilio account isn't changed. You can install it again any time.");
+    ? t("Texts keep going out from your Quo number, and your Twilio account's keys are removed from Field-27. Nothing already sent is deleted, and your Twilio account isn't changed. You can install it again any time.")
+    : t("Texts stop going out from your number, and your Twilio account's keys are removed from Field-27. Nothing already sent is deleted, and your Twilio account isn't changed. You can install it again any time.");
 }
 
-/** What uninstalling Quo does: its texts stop (Twilio's take over when it's connected), and Crewtavo's key and webhook leave Quo. */
+/** What uninstalling Quo does: its texts stop (Twilio's take over when it's connected), and Field-27's key and webhook leave Quo. */
 export function quoUninstallWords(twilio: boolean): string {
   const texts = twilio ? t("Texts stop going out from your Quo number, and go out through your Twilio account again.") : t("Texts stop going out from your Quo number.");
-  return `${texts} ${t("Your API key is removed from Crewtavo, and the webhook Crewtavo made in Quo is taken out. Nothing already on clients' timelines is deleted, and nothing else in Quo changes. You can install it again any time.")}`;
+  return `${texts} ${t("Your API key is removed from Field-27, and the webhook Field-27 made in Quo is taken out. Nothing already on clients' timelines is deleted, and nothing else in Quo changes. You can install it again any time.")}`;
 }

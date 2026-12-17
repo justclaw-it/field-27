@@ -1,5 +1,5 @@
 /**
- * Settings → Hosting: what Railway charges for this Crewtavo, read through the owner's Railway
+ * Settings → Hosting: what Railway charges for this Field-27, read through the owner's Railway
  * connection (GET /api/railway/usage, apps/api/src/services/hosting.ts), and the warnings the
  * twice-daily check sends before the trial runs out or the bill goes over the plan. Dollars
  * throughout.
@@ -79,7 +79,7 @@ export interface HostingWarning {
 }
 
 /**
- * What Crewtavo sends out to people's browsers and phones (Railway's NETWORK_TX_GB, at
+ * What Field-27 sends out to people's browsers and phones (Railway's NETWORK_TX_GB, at
  * STORAGE_PRICES.network a GB): this month so far, the last day's rate, its usual daily rate this
  * month before that (null in the month's first days), and a forecast for the month at the last day's
  * rate. In GB.
@@ -92,7 +92,7 @@ export interface HostingSent {
 }
 
 export interface HostingOverview {
-  /** Railway's name for the project Crewtavo runs in. */
+  /** Railway's name for the project Field-27 runs in. */
   projectName: string | null;
   plan: RailwayPlan | null;
   /** The calendar month so far: Railway doesn't share the billing period with a project's sign-in. */
@@ -103,7 +103,7 @@ export interface HostingOverview {
   sent?: HostingSent | null;
   /**
    * On Railway's trial, counted from when this project was made: right for a Railway account made to
-   * run Crewtavo, which is how crewtavo.com/start sets one up. Railway's dashboard has the exact figures.
+   * run Field-27, which is how crewtavo.com/start sets one up. Railway's dashboard has the exact figures.
    */
   trial: { daysLeft: number; creditLeft: number } | null;
   disks: HostingDisk[];
@@ -128,11 +128,11 @@ export type StorageBackend = "volume" | "bucket";
 /**
  * A move's steps: finding or making the bucket, copying, switching storage over (and restarting
  * it), checking files read back, then done. "by_hand" waits for the owner to do a step in Railway
- * that Railway didn't let Crewtavo do.
+ * that Railway didn't let Field-27 do.
  */
 export type StorageMoveStep = "preparing" | "bucket" | "copying" | "switching" | "checking" | "done" | "failed" | "by_hand";
 
-/** A step in Railway for the owner, when Railway refused Crewtavo's own try. */
+/** A step in Railway for the owner, when Railway refused Field-27's own try. */
 export interface StorageByHand {
   title: string;
   steps: string[];
@@ -141,7 +141,7 @@ export interface StorageByHand {
   /** The Railway page to open. */
   link: string | null;
   /**
-   * Crewtavo notices the change by itself and carries on (a variable change or a restart); without
+   * Field-27 notices the change by itself and carries on (a variable change or a restart); without
    * it, the owner presses Carry on after doing the step.
    */
   watching: boolean;

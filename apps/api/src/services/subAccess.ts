@@ -5,7 +5,7 @@
  * as itself, so row-level security decides which subs it can reach; the account and the membership
  * are made with the server's key, since from a browser the database lets nobody make a sub's sign-in.
  *
- * A sign-in Crewtavo makes for a sub is always on subLoginEmail(), the sub's stand-in address that
+ * A sign-in Field-27 makes for a sub is always on subLoginEmail(), the sub's stand-in address that
  * nothing ever emails (signing in needs one), marked with subLoginMark() in its app_metadata. The
  * sub's real phone and email stay on the office's record, behind the subs area: codes, links, offers
  * and pay notices go there (services/signInCodes.ts, services/delivery.ts), so the office's
@@ -16,7 +16,7 @@
  * Someone on this company's team can't also be its sub. Links go only to an account made here as this
  * sub's sign-in, and only while it isn't also someone's sign-in elsewhere: whoever opens a link gets
  * into the whole account, which isn't this company's to hand out (the same rule as Reset password and
- * invite links). Someone who already has their own Crewtavo account under the sub's email gets access
+ * invite links). Someone who already has their own Field-27 account under the sub's email gets access
  * on it but no link, and the office doesn't see when they sign in or change their profile.
  *
  * Removing a sign-in also signs that phone out (public.end_sessions), so giving it back later doesn't
@@ -152,7 +152,7 @@ async function userIdForEmail(admin: Db, email: string): Promise<string | null> 
 }
 
 /**
- * Someone's own Crewtavo account under the sub's email (not one Crewtavo made for a sub, here or at
+ * Someone's own Field-27 account under the sub's email (not one Field-27 made for a sub, here or at
  * another business): the sub signs in with it as they always do. Null when there's none. One
  * membership per person per company: refused when they're already someone here.
  */
@@ -203,7 +203,7 @@ async function giveAccess(s: SubAccessScope, sub: Sub): Promise<{ userId: string
     const earlier = await userIdForEmail(admin, email);
     if (earlier) {
       // This sub's own sign-in from before (its membership was removed): only ever this sub's.
-      if (!isSubLogin((await account(s.env, earlier)).app_metadata, s.companyId, sub.id)) throw new HttpError(409, "Couldn't give them a sign-in. Ask your Crewtavo host to look into it.");
+      if (!isSubLogin((await account(s.env, earlier)).app_metadata, s.companyId, sub.id)) throw new HttpError(409, "Couldn't give them a sign-in. Ask your Field-27 host to look into it.");
       login = { userId: earlier, email };
     } else {
       const { data, error } = await admin.auth.admin.createUser({
@@ -256,7 +256,7 @@ export async function removeSubAccess(s: SubAccessScope, subId: string): Promise
 /**
  * Subs → the sub → Delete. The sub goes, as the office person asking deletes it (row-level security
  * and the database's own rules decide: a sub with pay on record isn't deleted, they're turned off),
- * and their sign-in with them: one Crewtavo made for them is signed out on every phone. The account
+ * and their sign-in with them: one Field-27 made for them is signed out on every phone. The account
  * itself is kept, reaching nothing, as their time and the visits they did are on it; added again, the
  * sub gets a new sign-in. Someone's own account only loses its access here.
  */
@@ -283,7 +283,7 @@ export interface SignInLinkResult {
   link: string | null;
   texted: boolean;
   emailed: boolean;
-  /** When Crewtavo can't text it: opens Messages on the office's phone with the text filled in. */
+  /** When Field-27 can't text it: opens Messages on the office's phone with the text filled in. */
   sms_link: string | null;
   /** What didn't go out, and why, in words for the office. */
   reason: string | null;
@@ -291,7 +291,7 @@ export interface SignInLinkResult {
 
 /**
  * Subs → the sub → Text sign-in link: gives the sub a sign-in if they have none, makes a one-time
- * link that signs them in, and texts it (Crewtavo's own number when texting is set up; otherwise an
+ * link that signs them in, and texts it (Field-27's own number when texting is set up; otherwise an
  * sms: link for the office's phone) or emails it. The link comes back to copy either way.
  */
 export async function sendSignInLink(s: SubAccessScope, subId: string, send: SignInSend): Promise<SignInLinkResult> {
@@ -302,7 +302,7 @@ export async function sendSignInLink(s: SubAccessScope, subId: string, send: Sig
   const company = must(await admin.from("companies").select("id, name, email, settings").eq("id", s.companyId).maybeSingle());
   // Only a sign-in made here for this sub, and nobody's own account (accessOf).
   if (out.access.shared) {
-    out.reason = `They already have their own Crewtavo sign-in. They sign in as they usually do (or with an email link from the sign-in page) and ${company.name} is there.`;
+    out.reason = `They already have their own Field-27 sign-in. They sign in as they usually do (or with an email link from the sign-in page) and ${company.name} is there.`;
     return out;
   }
 

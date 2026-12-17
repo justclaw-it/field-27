@@ -130,7 +130,7 @@ export function HomePage() {
         <PageHeader
           title={`Welcome, ${firstName}`}
           documentTitle="Home"
-          lede="A few things make Crewtavo yours. Most take a couple of minutes."
+          lede="A few things make Field-27 yours. Most take a couple of minutes."
           actions={<Button icon="x" onClick={setup.hide}>Hide checklist</Button>}
         />
       ) : (
@@ -150,7 +150,7 @@ export function HomePage() {
         </PageHeader>
       )}
 
-      {/* The crew's phones: Crewtavo as an app. The office isn't asked here (Settings has it). */}
+      {/* The crew's phones: Field-27 as an app. The office isn't asked here (Settings has it). */}
       {!isOffice && <InstallAppCard />}
 
       {waiting && <HomeSkeleton office={isOffice} figures={seesMoney ? 4 : 3} />}
@@ -289,7 +289,7 @@ function SetupSection({ setup }: { setup: Extract<Setup, { state: "ready" }> }) 
   return (
     // Its check usually lands after the rest of Home, so it fades in rather than popping in.
     <Section
-      title="Set up Crewtavo"
+      title="Set up Field-27"
       count={`${setup.done} of ${setup.steps.length} done`}
       action={<button type="button" onClick={setup.hide}>Hide</button>}
       className={styles.fadeIn}
@@ -312,8 +312,8 @@ function FirstVisit({ setup }: { setup: Extract<Setup, { state: "ready" }> }) {
           <RelatedList>
             <RelatedRow to="/clients" title="Import clients" sub="From a spreadsheet, or add them one at a time" />
             {session.role === "owner" && <RelatedRow to="/settings?tab=data" title="Bring your open work from Jobber" sub="Clients, quotes, jobs and invoices" />}
-            {install === "prompt" && <RelatedRow onClick={() => void installApp().catch(() => undefined)} title="Get the app" sub="Crewtavo on this device, opened like any other app" />}
-            <RelatedRow onClick={openHelp} title="Ask about Crewtavo" sub="Claude or ChatGPT, from Help" />
+            {install === "prompt" && <RelatedRow onClick={() => void installApp().catch(() => undefined)} title="Get the app" sub="Field-27 on this device, opened like any other app" />}
+            <RelatedRow onClick={openHelp} title="Ask about Field-27" sub="Claude or ChatGPT, from Help" />
           </RelatedList>
         </Section>
       }

@@ -1129,7 +1129,7 @@ export async function confirmAutopay(
     console.error("Couldn't make the card the Stripe customer's default", thrown);
     reportError(thrown, { feature: "autopay", step: "default_payment_method" });
   }
-  // The card it replaces comes off; in Stripe only when Crewtavo saved it (detachPaymentMethod).
+  // The card it replaces comes off; in Stripe only when Field-27 saved it (detachPaymentMethod).
   if (before?.payment_method_id && before.payment_method_id !== method.id) {
     await detachPaymentMethod(env, admin, input.companyId, before.payment_method_id, "replaced").catch((thrown) => {
       console.error("Couldn't take off the card that was replaced", thrown);

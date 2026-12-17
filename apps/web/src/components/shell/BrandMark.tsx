@@ -1,20 +1,36 @@
-/** The Crewtavo mark (same shapes as public/crewtavo-mark.svg). */
-export function BrandMark({ size = 28, className }: { size?: number; className?: string }) {
+/** The Field-27 mark: the 7 from the two7design logo (public/two7-mark.png, used as a mask). */
+const MARK_RATIO = 108 / 144;
+const WORD_RATIO = 667 / 156;
+
+function masked(src: string, width: number, height: number, className?: string) {
   return (
-    <svg className={className} width={(size * 211) / 251} height={size} viewBox="0 0 211 251" aria-hidden="true" focusable="false">
-      <path fill="var(--brand-ink, #182430)" d="M115 0 156.2 23.8 41.5 90 41.5 157.1 115 199.5 115 247.4 0 181 0 66.4Z" />
-      <path fill="#F4B143" d="M156.2 56 211 87.64 211 125.64 156.2 94 70 143.77 70 105.77Z" />
-      <path fill="var(--brand-ink, #182430)" d="M156.2 124 211 155.64 211 193.14 156.2 161.5ZM156.2 181.5 211 213.14 211 250.64 156.2 219Z" />
-    </svg>
+    <span
+      className={className}
+      aria-hidden="true"
+      style={{
+        display: "inline-block",
+        flex: "none",
+        width,
+        height,
+        background: "var(--brand-ink, #182430)",
+        WebkitMask: `url(${src}) center / contain no-repeat`,
+        mask: `url(${src}) center / contain no-repeat`,
+      }}
+    />
   );
 }
 
-/** Mark and name together, for the sidebar and sign-in pages. */
+export function BrandMark({ size = 28, className }: { size?: number; className?: string }) {
+  return masked("/two7-mark.png", Math.round(size * MARK_RATIO), size, className);
+}
+
+/** The two7design wordmark, for the sidebar and sign-in pages. */
 export function BrandLockup({ size = 28 }: { size?: number }) {
+  const h = Math.round(size * 0.8);
   return (
     <>
-      <BrandMark size={size} />
-      <span className="brand-name">Crewtavo</span>
+      {masked("/two7-wordmark.png", Math.round(h * WORD_RATIO), h)}
+      <span className="brand-name" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Field-27</span>
     </>
   );
 }

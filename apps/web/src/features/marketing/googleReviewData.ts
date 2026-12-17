@@ -47,11 +47,11 @@ export const waitingOnGoogle = (g: Pick<GoogleState, "state">) => g.state === "a
 
 /**
  * Replies (and Suggest a reply) go through the sign-in to Google: not while it's disconnected, needs
- * reconnecting or Google isn't letting Crewtavo in yet.
+ * reconnecting or Google isn't letting Field-27 in yet.
  */
 export const canReply = (g: Pick<GoogleState, "state">) => g.state !== "disconnected" && g.state !== "signin" && !waitingOnGoogle(g);
 
-/** Sync now, when asking Google again could bring something in: signed in, and Google letting Crewtavo in. */
+/** Sync now, when asking Google again could bring something in: signed in, and Google letting Field-27 in. */
 export const canSync = (g: Pick<GoogleState, "state">) => canReply(g);
 
 /**
@@ -123,7 +123,7 @@ export function problemCopy(g: GoogleState, timeZone: string): ProblemCopy | nul
         tone: "warning",
         title: message,
         body: admin
-          ? `Whoever owns ${g.own_app ? "your Google app's" : "this server's"} Google Cloud project asks Google for access with Google's form, using an email that manages your Business Profile. The profile needs to have been verified for 60 days or more, and Google takes about 2 weeks. Review asks keep working meanwhile, and Crewtavo checks again every 6 hours.`
+          ? `Whoever owns ${g.own_app ? "your Google app's" : "this server's"} Google Cloud project asks Google for access with Google's form, using an email that manages your Business Profile. The profile needs to have been verified for 60 days or more, and Google takes about 2 weeks. Review asks keep working meanwhile, and Field-27 checks again every 6 hours.`
           : "Review asks keep working meanwhile. An owner or admin can request access in Apps.",
         link: link("Open in Apps"),
       };
@@ -152,7 +152,7 @@ export function problemCopy(g: GoogleState, timeZone: string): ProblemCopy | nul
     case "location":
       return { tone: "warning", title: message, body: admin ? "" : "An owner or admin can fix this in Apps.", link: link("Open in Apps") };
     case "error":
-      return { tone: "warning", title: message, body: g.next_sync_at ? `Crewtavo tries again at ${formatTime(g.next_sync_at, timeZone)}.` : "Crewtavo tries again soon.", link: null };
+      return { tone: "warning", title: message, body: g.next_sync_at ? `Field-27 tries again at ${formatTime(g.next_sync_at, timeZone)}.` : "Field-27 tries again soon.", link: null };
     case "disconnected":
       return {
         tone: "info",

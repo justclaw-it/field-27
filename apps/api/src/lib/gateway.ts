@@ -43,7 +43,7 @@ export function gateway(
     routes.get(`/auth/v1/.well-known/${doc}`, async (c) => {
       const issuer = `${(env.APP_URL ?? new URL(c.req.url).origin).replace(/\/$/, "")}/auth/v1`;
       const metadata = await authMetadata([`${stack.auth.replace(/\/$/, "")}/.well-known/${doc}`], stack.auth, issuer);
-      if (!metadata) return c.json({ message: "This part of Crewtavo is still starting. Try again in a moment." }, 503);
+      if (!metadata) return c.json({ message: "This part of Field-27 is still starting. Try again in a moment." }, 503);
       return c.json(metadata, 200, { "Cache-Control": "public, max-age=300" });
     });
   }
@@ -90,7 +90,7 @@ export function gateway(
       return c.json({ statusCode: "403", error: "Forbidden", message: NO_S3 }, 403);
     }
     if (copiesAsPerson(c.req.raw, jwtSecret)) {
-      return c.json({ statusCode: "403", error: "Forbidden", message: "Crewtavo copies and moves stored files itself. Upload the file where you want it instead." }, 403);
+      return c.json({ statusCode: "403", error: "Forbidden", message: "Field-27 copies and moves stored files itself. Upload the file where you want it instead." }, 403);
     }
     if (unsizedUpload(c.req.raw)) {
       return c.json({ statusCode: "411", error: "Length Required", message: "Send the file's size (Content-Length) with the upload, or send it as a form." }, 411);
@@ -159,7 +159,7 @@ const registersApp = (request: Request) => request.method.toUpperCase() === "POS
  * What a change to the signed-in person's account may carry (Auth's PUT /user). Never an email or
  * phone: Auth takes a new one at once (MAILER_AUTOCONFIRM), with nothing sent to the old address, so
  * whoever held a session for 15 minutes after a sign-in link could move the account to themselves
- * for good. Crewtavo itself never changes them there, and a request that asks for one is refused
+ * for good. Field-27 itself never changes them there, and a request that asks for one is refused
  * (NO_SIGN_IN_CHANGE) rather than answered as done with the email or phone left out.
  */
 const USER_FIELDS = ["password", "nonce", "data", "channel", "code_challenge", "code_challenge_method"];
@@ -167,12 +167,12 @@ const USER_FIELDS = ["password", "nonce", "data", "channel", "code_challenge", "
 export const PASSWORD_LINK_SECONDS = 15 * 60;
 export const PASSWORD_LINK_STALE = "That link was opened more than 15 minutes ago. Use Forgot password on the sign-in page to get a new one.";
 export const PASSWORD_TOO_SHORT = "Use at least 8 characters for your password.";
-export const NO_SIGN_IN_CHANGE = "Crewtavo doesn't change the email or phone someone signs in with.";
+export const NO_SIGN_IN_CHANGE = "Field-27 doesn't change the email or phone someone signs in with.";
 
 /**
  * A new password straight through Auth (PUT /auth/v1/user with a password) only within 15 minutes of
  * opening a reset, invitation or sign-in link (the app's "Choose a new password" screen). Anywhere
- * else it's changed in Crewtavo with the current one (POST /api/account/password), so a leftover or
+ * else it's changed in Field-27 with the current one (POST /api/account/password), so a leftover or
  * stolen session can't set its own and then pass every password check (lib/auth.ts confirmPassword).
  * Auth reads the body's names whatever their case, so it gets exactly what was checked here, in a
  * body with one spelling of each field, as the sign-in guard does.
@@ -241,13 +241,13 @@ export function storesFile(request: Request): boolean {
 /** Storage's S3 address (s3/...), as Storage's router reads the path. */
 const S3 = /^\/storage\/v1\/s3(?:\/|$)/;
 
-export const NO_S3 = "Crewtavo doesn't use Storage's S3 address. Open and upload files in Crewtavo.";
+export const NO_S3 = "Field-27 doesn't use Storage's S3 address. Open and upload files in Field-27.";
 
 /**
  * A request to Storage's S3 address, to read or to write. Storage takes those from anyone signed in
  * (their token as the S3 session token, with the public anon key). An upload there would go in past
  * the storage limits (lib/storageLimits.ts), and a file read there can be asked for as any type,
- * web page included, from this server's own address. Nothing in Crewtavo uses it, so it's closed.
+ * web page included, from this server's own address. Nothing in Field-27 uses it, so it's closed.
  */
 export function throughS3(request: Request): boolean {
   const path = routedPath(new URL(request.url).pathname);
@@ -265,7 +265,7 @@ function asServer(request: Request, secret: string | null | undefined): boolean 
 const COPY_OR_MOVE = /^\/storage\/v1\/object\/(?:copy|move)\/?$/;
 
 /**
- * A copy or a move asked for by anyone but this server. Crewtavo copies and moves stored files only
+ * A copy or a move asked for by anyone but this server. Field-27 copies and moves stored files only
  * as itself (Drive's restore from the Trash, for one), and a person's copy would put a file into a
  * folder the storage limits guard without the limits seeing it (lib/storageLimits.ts), so people
  * can't.
@@ -348,6 +348,6 @@ async function forward(request: Request, upstream: string, prefix: string, visit
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
   } catch (error) {
     console.error(`Gateway: ${target.host} didn't answer`, (error as Error).message);
-    return Response.json({ message: "This part of Crewtavo is still starting. Try again in a moment." }, { status: 503 });
+    return Response.json({ message: "This part of Field-27 is still starting. Try again in a moment." }, { status: 503 });
   }
 }

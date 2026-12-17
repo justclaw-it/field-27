@@ -59,7 +59,7 @@ export interface SubLogin {
   /** Their own clock, for an office that also wants their hours. */
   uses_clock: boolean;
   /**
-   * A sign-in Crewtavo made for this sub (false: someone's own account, which signs in with its own
+   * A sign-in Field-27 made for this sub (false: someone's own account, which signs in with its own
    * password and is told at its own address, as it always has).
    */
   own_sign_in?: boolean;
@@ -438,7 +438,7 @@ export function SessionProvider({ children, requireCompany = true }: { children:
       <Before>
         <SetupGate>
           <Centered>
-            <ErrorState title={t("Can't reach Crewtavo")} error={config.error} onRetry={() => config.refetch()} />
+            <ErrorState title={t("Can't reach Field-27")} error={config.error} onRetry={() => config.refetch()} />
           </Centered>
         </SetupGate>
       </Before>
@@ -483,7 +483,7 @@ export function SessionProvider({ children, requireCompany = true }: { children:
   if (membership.terms_accepted === false && (membership.role === "owner" || membership.role === "admin")) {
     return <Before><TermsPage companyName={membership.company.name} onAccepted={() => me.refetch()} onSignOut={signOut} /></Before>;
   }
-  // On Railway the owner connects it first (required: the warnings before Railway stops Crewtavo
+  // On Railway the owner connects it first (required: the warnings before Railway stops Field-27
   // need it), then, just after setting up, may pick a web address (skippable).
   if (requireCompany && membership.role === "owner" && config.data.platform === "railway" && (membership.railway_needed || membership.company.settings?.railway_setup === "pending")) {
     return <Before><RailwaySetupPage companyName={membership.company.name} tradePreset={membership.company.trade_preset} currency={membership.company.currency} ownerName={me.data.profile.full_name} ownerEmail={me.data.profile.email} needed={Boolean(membership.railway_needed)} inSetup={membership.company.settings?.railway_setup === "pending"} onDone={() => me.refetch()} onSignOut={signOut} /></Before>;

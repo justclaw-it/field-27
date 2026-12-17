@@ -1,5 +1,5 @@
 /**
- * The Stripe key on the Apps page: changing it asks for the person's Crewtavo password (sent with
+ * The Stripe key on the Apps page: changing it asks for the person's Field-27 password (sent with
  * the key, the key field staying a password field nobody's browser fills in), a full live secret
  * key is warned about while it's typed but still taken, and once one is connected the Stripe card
  * asks for a restricted key instead.
@@ -34,9 +34,9 @@ const app = (id: string, extra: Partial<AppRow> = {}) =>
   ({ id, name: id === "stripe" ? "Stripe" : "Anthropic", category: "Payments", auth: "api_key", available: true, redirect_uri: null, status: "connected", account_label: "Radford Lawn Care", ...extra }) as AppRow;
 
 describe("the Stripe key card", () => {
-  it("asks for the Crewtavo password, and the key field stays a password field browsers don't fill", () => {
+  it("asks for the Field-27 password, and the key field stays a password field browsers don't fill", () => {
     const html = render(createElement(KeyCard, { app: app("stripe", { stripe: STRIPE }), onSaved: () => undefined }));
-    expect(text(html)).toContain("Your Crewtavo password");
+    expect(text(html)).toContain("Your Field-27 password");
     expect(text(html)).toContain("No password yet? Set one under Settings → Profile.");
     expect(html).toMatch(/<input[^>]*type="password"[^>]*autoComplete="current-password"/);
     expect(html).toMatch(/<input[^>]*type="password"[^>]*autoComplete="off"[^>]*aria-label="Key from Stripe"/);
@@ -46,7 +46,7 @@ describe("the Stripe key card", () => {
 
   it("doesn't ask for a password for the other apps' keys", () => {
     const html = render(createElement(KeyCard, { app: app("anthropic"), onSaved: () => undefined }));
-    expect(text(html)).not.toContain("Your Crewtavo password");
+    expect(text(html)).not.toContain("Your Field-27 password");
     expect(html).not.toContain("current-password");
   });
 
@@ -69,12 +69,12 @@ describe("the Stripe card", () => {
 });
 
 describe("uninstalling Stripe", () => {
-  // Said before, not only in the notice after: disconnecting voids the open Stripe invoices Crewtavo
+  // Said before, not only in the notice after: disconnecting voids the open Stripe invoices Field-27
   // made and lets go of every saved card (leaveAccount in the API's integrations/stripe.ts).
   it("says first that open Stripe invoices are voided and saved cards removed, ending autopay", () => {
     const words = stripeUninstallWords();
-    expect(words).toContain("Crewtavo's webhook comes out of your Stripe account, and new invoices and payments stop showing up here.");
-    expect(words).toContain("The open invoices Crewtavo made in Stripe are voided there, so clients can't pay them online; what they owe here doesn't change.");
+    expect(words).toContain("Field-27's webhook comes out of your Stripe account, and new invoices and payments stop showing up here.");
+    expect(words).toContain("The open invoices Field-27 made in Stripe are voided there, so clients can't pay them online; what they owe here doesn't change.");
     expect(words).toContain("Every card and bank account clients saved is removed, which ends autopay for them until they set it up again.");
     expect(words).toContain("Nothing already recorded is deleted.");
   });

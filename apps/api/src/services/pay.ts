@@ -2,7 +2,7 @@
  * Pay periods: each person on the team's approved hours and pay for a stretch of dates, their piece
  * pay (job pay done in it, per square, per job or per day) and commission (earned in it, from the
  * database's ledger: 20261211140000_commissions.sql), and marking them paid once the business
- * has paid them (through its own payroll or bank: Crewtavo moves no money). Subs aren't in them, even
+ * has paid them (through its own payroll or bank: Field-27 moves no money). Subs aren't in them, even
  * with their hours kept: they're paid by the job. Marking someone paid marks their piece
  * pay in the period paid with it, and taking the mark back puts it back to done: the database does
  * both (20261025003003_piece_pay_periods.sql). Periods can overlap ("Last week", then "Last 2

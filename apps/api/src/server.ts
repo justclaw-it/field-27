@@ -3,7 +3,7 @@
  * scheduler for background tasks (Railway cron jobs can't run more often than every 5 minutes,
  * and automations need every minute).
  *
- * In a Crewtavo instance (JWT_SECRET set; see lib/stack.ts and deploy/README.md) it is also the
+ * In a Field-27 instance (JWT_SECRET set; see lib/stack.ts and deploy/README.md) it is also the
  * gateway to the instance's own Supabase services, and it applies database migrations as it starts:
  * /api/health answers 503 until they're done, so Railway keeps the previous deployment serving.
  *
@@ -12,8 +12,8 @@
  *   CREWTAVO_SCHEDULER=off  don't run background tasks here (for extra replicas)
  *   CREWTAVO_LOG_TASKS=1    log every background task run, even when it had nothing to do
  *   APP_URL           public address; defaults to https://$RAILWAY_PUBLIC_DOMAIN on Railway (see readEnv)
- *   CREWTAVO_SENTRY_DSN     report errors to your own Sentry or GlitchTip rather than Crewtavo's (lib/monitoring.ts)
- *   CREWTAVO_USAGE_REPORTS=off  no anonymous usage or error reports to Crewtavo (services/usageReports.ts)
+ *   CREWTAVO_SENTRY_DSN     report errors to your own Sentry or GlitchTip rather than Field-27's (lib/monitoring.ts)
+ *   CREWTAVO_USAGE_REPORTS=off  no anonymous usage or error reports to Field-27 (services/usageReports.ts)
  *   CREWTAVO_VISITOR_IP     where visitors' addresses come from, behind other proxies (lib/visitor.ts)
  *   CREWTAVO_VERSION        the release, reported by /api/health (the Docker image sets it)
  */
@@ -129,7 +129,7 @@ server.get("*", (c) => {
 });
 
 const listener = serve({ fetch: server.fetch, port, hostname: "0.0.0.0" }, () => {
-  console.log(`Crewtavo listening on port ${port}${env.APP_URL ? ` (${env.APP_URL})` : ""}`);
+  console.log(`Field-27 listening on port ${port}${env.APP_URL ? ` (${env.APP_URL})` : ""}`);
 });
 closeAfterUnreadBodies(listener as HttpServer);
 
@@ -202,7 +202,7 @@ async function migrate(again = false): Promise<void> {
       firstInstall = status.firstInstall ?? firstInstall;
       // Ready can come with a problem that doesn't stop it (newer_database). Error monitoring hears
       // of it too: nobody may be reading this instance's log.
-      if (status.ok && status.problem) reportError(new Error(`Crewtavo ${version} started on a database a newer version has updated (${status.detail ?? "no detail"})`), { startup: status.problem });
+      if (status.ok && status.problem) reportError(new Error(`Field-27 ${version} started on a database a newer version has updated (${status.detail ?? "no detail"})`), { startup: status.problem });
       setStartup(
         status.ok
           ? { state: "ready", ...(status.problem ? { problem: status.problem, detail: status.detail } : {}) }
@@ -275,7 +275,7 @@ function scheduleNext() {
 
 void migrate().then(async () => {
   void describeRecovery(env).then((line) => line && console.log(line), () => undefined);
-  // Errors go to Crewtavo's tracker only as the businesses here allow (lib/monitoring.ts): read
+  // Errors go to Field-27's tracker only as the businesses here allow (lib/monitoring.ts): read
   // now, then every hour, in every process (the scheduler may be off in this one).
   if (toCrewtavo(env)) {
     const refresh = () => refreshErrorReports(adminClient(env)).catch(() => undefined);

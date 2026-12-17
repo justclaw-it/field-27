@@ -1,7 +1,7 @@
 /**
  * Signing in with a code by text or email, for a sub on a new phone (docs/subcontractors-plan.md §7,
  * phases E and E2): the number, address and code as typed or pasted, the countdown to sending a new
- * code, which way and step shows with texting on and off, what someone sees when this Crewtavo can't
+ * code, which way and step shows with texting on and off, what someone sees when this Field-27 can't
  * text, the sign-in itself (redeemed like an emailed link), the sub's own notes on getting back in,
  * the office's line on the sub's Sign-in card, and the office's setting for which countries' numbers
  * get codes.
@@ -94,7 +94,7 @@ describe("the code", () => {
     expect(codeDigits("123456")).toBe("123456");
     expect(codeDigits("123 456")).toBe("123456");
     expect(codeDigits("123-456")).toBe("123456");
-    expect(codeDigits("123456 is your sign-in code for Uniform Roofing on Crewtavo. It runs out in 10 minutes.")).toBe("123456");
+    expect(codeDigits("123456 is your sign-in code for Uniform Roofing on Field-27. It runs out in 10 minutes.")).toBe("123456");
     expect(codeDigits("12a")).toBe("12");
   });
 
@@ -109,7 +109,7 @@ describe("the code", () => {
   it("takes the code, not a company name's digits, from the whole email pasted in", () => {
     const { text } = signInCodeEmail({ code: "042517", companyName: "A1 Roofing", name: "Al" });
     expect(codeDigits(text)).toBe("042517");
-    expect(codeDigits("042517 is your sign-in code for 4 Seasons Lawn on Crewtavo.")).toBe("042517");
+    expect(codeDigits("042517 is your sign-in code for 4 Seasons Lawn on Field-27.")).toBe("042517");
     // A longer run of digits isn't a code on its own; the digits typed are still taken.
     expect(codeDigits("1234567")).toBe("123456");
   });
@@ -148,7 +148,7 @@ describe("sending a new code", () => {
 });
 
 describe("which step shows", () => {
-  it("offers a code by text on the sign-in page when this Crewtavo can text, by email when it can only email, or else the office", () => {
+  it("offers a code by text on the sign-in page when this Field-27 can text, by email when it can only email, or else the office", () => {
     expect(newPhoneOffer({ sms: true })).toBe("text");
     expect(newPhoneOffer({ sms: true, emailCodes: true })).toBe("text");
     expect(newPhoneOffer({ sms: false, emailCodes: true })).toBe("email");
@@ -196,9 +196,9 @@ describe("which step shows", () => {
   });
 
   it("tells someone without texting how to get back in", () => {
-    // On the sign-in page in place of the link, and after asking on a Crewtavo that turns out not to text.
+    // On the sign-in page in place of the link, and after asking on a Field-27 that turns out not to text.
     expect(ASK_THE_OFFICE).toBe("On a new phone? Ask the office to text you a new sign-in link.");
-    expect(TEXTING_OFF).toBe("This Crewtavo isn't set up to send texts yet. On a new phone? Ask the office to text you a new sign-in link.");
+    expect(TEXTING_OFF).toBe("This Field-27 isn't set up to send texts yet. On a new phone? Ask the office to text you a new sign-in link.");
   });
 });
 
@@ -209,7 +209,7 @@ describe("asking for a code", () => {
     expect(sent).toEqual([{ url: "/api/auth/text-code", body: { phone: "+15405550101" } }]);
   });
 
-  it("goes to the texting-off step when this Crewtavo can't text", async () => {
+  it("goes to the texting-off step when this Field-27 can't text", async () => {
     answer = () => new Response(JSON.stringify({ sent: false, reason: "sms_off" }));
     expect(afterAsking(await askForCode("+15405550101"), "+15405550101", 1000)).toEqual({ step: "off" });
   });
@@ -235,9 +235,9 @@ describe("the sub's Signing in note on their profile", () => {
   const emailOnly = { text: false, email: true };
   const neither = { text: false, email: false };
 
-  it("points to the code by text when this Crewtavo can text", () => {
+  it("points to the code by text when this Field-27 can text", () => {
     const note = signingInNote("Uniform Roofing", textOnly);
-    expect(note).toContain("On a new phone, open Crewtavo and tap Get a sign-in code by text.");
+    expect(note).toContain("On a new phone, open Field-27 and tap Get a sign-in code by text.");
     expect(note).toContain("the number Uniform Roofing has for you");
     expect(note).toContain("If no code comes, ask Uniform Roofing for a new sign-in link.");
     expect(note).not.toContain("email");
@@ -249,10 +249,10 @@ describe("the sub's Signing in note on their profile", () => {
     expect(note).toContain("No number on file? Tap Get a code by email instead, and we'll email one to the address they have.");
   });
 
-  it("points to the code by email when this Crewtavo can't text but the company's email goes out", () => {
+  it("points to the code by email when this Field-27 can't text but the company's email goes out", () => {
     const note = signingInNote("Uniform Roofing", emailOnly);
     expect(note).toBe(
-      "There's no password. You stay signed in on this phone until you sign out. On a new phone, open Crewtavo and tap Get a sign-in code by email. We'll email a code to the address Uniform Roofing has for you. If no code comes, ask Uniform Roofing for a new sign-in link.",
+      "There's no password. You stay signed in on this phone until you sign out. On a new phone, open Field-27 and tap Get a sign-in code by email. We'll email a code to the address Uniform Roofing has for you. If no code comes, ask Uniform Roofing for a new sign-in link.",
     );
     expect(note).not.toContain("text a code");
   });
@@ -265,16 +265,16 @@ describe("the sub's Signing in note on their profile", () => {
 });
 
 describe("the sub's Sign out? question", () => {
-  it("points to the code by text when this Crewtavo can text", () => {
-    expect(signOutNote("Uniform Roofing", { text: true, email: false })).toBe("There's no password. To get back in, open Crewtavo and tap Get a sign-in code by text.");
+  it("points to the code by text when this Field-27 can text", () => {
+    expect(signOutNote("Uniform Roofing", { text: true, email: false })).toBe("There's no password. To get back in, open Field-27 and tap Get a sign-in code by text.");
   });
 
   it("names both ways when both go out", () => {
-    expect(signOutNote("Uniform Roofing", { text: true, email: true })).toBe("There's no password. To get back in, open Crewtavo and get a sign-in code by text or by email.");
+    expect(signOutNote("Uniform Roofing", { text: true, email: true })).toBe("There's no password. To get back in, open Field-27 and get a sign-in code by text or by email.");
   });
 
   it("points to the code by email when only email goes out", () => {
-    expect(signOutNote("Uniform Roofing", { text: false, email: true })).toBe("There's no password. To get back in, open Crewtavo and tap Get a sign-in code by email.");
+    expect(signOutNote("Uniform Roofing", { text: false, email: true })).toBe("There's no password. To get back in, open Field-27 and tap Get a sign-in code by email.");
   });
 
   it("says to ask the office for a new link when no code can go", () => {
@@ -302,7 +302,7 @@ describe("the Home Screen app on an iPhone, for a sub", () => {
 describe("which ways a signed-in sub has", () => {
   const both = { has_phone: true, has_email: true };
 
-  it("texts when this Crewtavo texts, and emails only when their company's email goes out", () => {
+  it("texts when this Field-27 texts, and emails only when their company's email goes out", () => {
     expect(subCodeWays({ sms: true, emailCodes: true, email: true }, both)).toEqual({ text: true, email: true });
     // Some other company here has a mailbox, but theirs doesn't and there's no sender for all.
     expect(subCodeWays({ sms: true, emailCodes: true, email: false }, both)).toEqual({ text: true, email: false });
@@ -329,7 +329,7 @@ describe("which ways a signed-in sub has", () => {
     expect(signOutNote("Uniform Roofing", emailOnly)).toBe("There's no password. To get back in, ask Uniform Roofing to text you a new sign-in link.");
     // Texting on, but no number on their record: email it is.
     const noPhone = subCodeWays({ sms: true, emailCodes: true, email: true }, { has_phone: false, has_email: true });
-    expect(signOutNote("Uniform Roofing", noPhone)).toBe("There's no password. To get back in, open Crewtavo and tap Get a sign-in code by email.");
+    expect(signOutNote("Uniform Roofing", noPhone)).toBe("There's no password. To get back in, open Field-27 and tap Get a sign-in code by email.");
     expect(signingInNote("Uniform Roofing", noPhone)).toContain("tap Get a sign-in code by email. We'll email a code to the address Uniform Roofing has for you.");
   });
 });
@@ -549,7 +549,7 @@ describe("the countries whose numbers get codes", () => {
     expect(signInPhoneNote("+44 7700 900123", ["44"], true)?.ok).toBe(true);
   });
 
-  it("says nothing about codes without a number, or when this Crewtavo can't text", () => {
+  it("says nothing about codes without a number, or when this Field-27 can't text", () => {
     expect(signInPhoneNote("", [], true)).toBeNull();
     expect(signInPhoneNote(null, [], true)).toBeNull();
     expect(signInPhoneNote("540-555-0101 x23", [], false)).toBeNull();

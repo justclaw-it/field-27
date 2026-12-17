@@ -1,5 +1,5 @@
 /**
- * Setup's live preview: the business's first quote as its clients will see it, at this Crewtavo's own
+ * Setup's live preview: the business's first quote as its clients will see it, at this Field-27's own
  * address. The name writes itself in as it's typed; picking a trade drops in four of that trade's
  * own services at its starting prices, and counts up what else it starts with. The client is a
  * sample, and says so.
@@ -96,7 +96,7 @@ export interface QuoteProps {
   logo?: string | null;
 }
 
-/** The quote itself, in a browser window at this Crewtavo's address. */
+/** The quote itself, in a browser window at this Field-27's address. */
 export function QuoteWindow({ business, owner, currency, preset, tradeName, fresh, logo }: QuoteProps) {
   const money = moneyIn(currency);
   const lines = preset ? sampleLines(preset) : [];

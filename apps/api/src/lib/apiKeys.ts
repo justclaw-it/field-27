@@ -6,8 +6,8 @@
  * A key acts for its business, not a person, with the server's own key (adminClient), every query
  * scoped to the key's company: it reads what the API offers and adds records only in the areas it was
  * given (packages/core/src/api.ts). It's limited to API_KEY_PER_MINUTE requests a minute, and it's
- * never anyone's sign-in: Crewtavo's other routes (requireUser) refuse it, so it gets no link that
- * opens Crewtavo without signing in, as an AI assistant gets none (noAssistants.ts).
+ * never anyone's sign-in: Field-27's other routes (requireUser) refuse it, so it gets no link that
+ * opens Field-27 without signing in, as an AI assistant gets none (noAssistants.ts).
  */
 import { API_KEY_PER_MINUTE, API_KEY_PREFIX, API_KEY_SHOWN, toApiKeyAccess, type ApiKeyAccess } from "@crewtavo/core";
 import { createMiddleware } from "hono/factory";
@@ -44,8 +44,8 @@ export async function hashApiKey(key: string): Promise<string> {
 /** Whether a bearer token is shaped like one of our keys (not a sign-in's token). */
 export const looksLikeApiKey = (token: string | null | undefined): token is string => Boolean(token && /^ctk_[0-9a-f]{48}$/.test(token));
 
-export const NO_KEY = "Send your Crewtavo API key as a bearer token: Authorization: Bearer ctk_… An owner or admin makes keys in Settings → API and webhooks.";
-export const BAD_KEY = "That API key isn't one Crewtavo knows. It may have been revoked, or copied only in part.";
+export const NO_KEY = "Send your Field-27 API key as a bearer token: Authorization: Bearer ctk_… An owner or admin makes keys in Settings → API and webhooks.";
+export const BAD_KEY = "That API key isn't one Field-27 knows. It may have been revoked, or copied only in part.";
 export const TOO_MANY = `This API key has made more than ${API_KEY_PER_MINUTE} requests in the last minute. Wait a minute and try again.`;
 
 /** A key's last use is written at most once a minute, not on every request. */
@@ -66,7 +66,7 @@ export const requireApiKey = createMiddleware<AppEnv>(async (c, next) => {
     .select("id, company_id, name, level, areas, revoked_at, last_used_at")
     .eq("key_hash", await hashApiKey(token))
     .maybeSingle();
-  if (error) throw new HttpError(503, "Crewtavo couldn't check the key just now. Try again in a moment.");
+  if (error) throw new HttpError(503, "Field-27 couldn't check the key just now. Try again in a moment.");
   if (!key || key.revoked_at) throw new HttpError(401, BAD_KEY);
   if (!(await allow(c.env, `api-key:${key.id}`, API_KEY_PER_MINUTE, 60))) {
     c.header("Retry-After", "60");

@@ -1,5 +1,5 @@
 /**
- * Inventory (Apps → Inventory - Crewtavo): Install and Uninstall, and a purchase order's paper: its
+ * Inventory (Apps → Inventory - Field-27): Install and Uninstall, and a purchase order's paper: its
  * PDF, and sending it to the supplier (services/purchaseOrders.ts). Everything else (locations,
  * stock, moves, counts, restock levels, suppliers and orders) is read and saved from the pages
  * themselves, under the database's own rules (supabase/migrations/20261210100000_inventory.sql).

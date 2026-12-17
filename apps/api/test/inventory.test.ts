@@ -119,7 +119,7 @@ beforeEach(() => {
 
 describe("Inventory on the Apps page", () => {
   it("is a built-in app", () => {
-    expect(CATALOG.find((a) => a.id === "inventory")).toMatchObject({ name: "Inventory - Crewtavo", category: "Team", auth: "builtin" });
+    expect(CATALOG.find((a) => a.id === "inventory")).toMatchObject({ name: "Inventory - Field-27", category: "Team", auth: "builtin" });
   });
 
   it("installs and uninstalls through the database, for owners and admins", async () => {
@@ -349,7 +349,7 @@ describe("the assistant's inventory tools", () => {
     await inventoryTools.receive_purchase_order.run(ctx(), { order_id: ORDER, parts: [{ part: "valve", quantity: 1 }], location: "shop" });
     expect(world.db.rpcs.at(-1)!.args.p_items).toEqual([{ line_id: "l2", quantity: 1, location_id: SHOP }]);
     // Orders are the office's with Job costs and profit.
-    await expect(inventoryTools.receive_purchase_order.run(ctx("crew_lead", ["job_costs"]), { order_id: ORDER, all: true })).rejects.toThrow(/Your role in Crewtavo doesn't allow that/);
+    await expect(inventoryTools.receive_purchase_order.run(ctx("crew_lead", ["job_costs"]), { order_id: ORDER, all: true })).rejects.toThrow(/Your role in Field-27 doesn't allow that/);
   });
 
   it("start a restock order for what's low, and say when nothing is", async () => {

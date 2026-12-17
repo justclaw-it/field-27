@@ -54,7 +54,7 @@ export function start({ dsn, environment, release, anonymous }: MonitoringConfig
       if (!on) return null;
       // The page as its route ("/book/:company/:form"), then emails, phone numbers and tokens masked.
       const safe = scrubEvent(safeEvent(event, site));
-      // To Crewtavo's own tracker, this server's web address is taken out wherever it appears.
+      // To Field-27's own tracker, this server's web address is taken out wherever it appears.
       return anonymous ? anonymizeEvent(safe, [location.host]) : safe;
     },
   });

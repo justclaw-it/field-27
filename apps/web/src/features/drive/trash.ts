@@ -1,5 +1,5 @@
 /**
- * The Trash, for everywhere in Crewtavo (supabase/migrations/20261028000300_drive.sql): a file someone
+ * The Trash, for everywhere in Field-27 (supabase/migrations/20261028000300_drive.sql): a file someone
  * deletes waits there for TRASH_DAYS, then the server's nightly purge deletes it for good. The
  * browser never deletes a stored file. Moving a plan file, one of its versions or a folder to the
  * Trash and putting things back go through the database's drive_* functions, which decide who may.

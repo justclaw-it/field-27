@@ -449,7 +449,7 @@ function SignScreen({ quote, takeoff }: { quote: EstimateQuote; takeoff: Takeoff
                 </div>
               ))}
 
-            {/* Nothing about email when this Crewtavo can't send it. */}
+            {/* Nothing about email when this Field-27 can't send it. */}
             {canEmail ? (
               <label className={styles.check}>
                 <input type="checkbox" checked={emailCopy} onChange={(e) => setEmailCopy(e.target.checked)} />

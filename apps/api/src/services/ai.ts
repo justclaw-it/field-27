@@ -1,11 +1,11 @@
 /**
- * Crewtavo's own AI: rewriting messages, drafting quote text, answering from SOPs, reading
+ * Field-27's own AI: rewriting messages, drafting quote text, answering from SOPs, reading
  * receipts. Every feature asks through `complete` or `readDocument`, saying who is asking, and
  * which service answers is decided here, in this order:
  *
  *   1. the asking person's own ChatGPT plan, when they connected one and it's working
  *      (integrations/chatgptPlan.ts). Only for what that person asks for themselves while signed
- *      in: never for someone else's ask, and never for what Crewtavo does by itself.
+ *      in: never for someone else's ask, and never for what Field-27 does by itself.
  *   2. the company's own key: its Claude key (Apps → Claude) or its OpenAI key (Apps → ChatGPT).
  *      With both, the one the company chose (settings.ai.service), and Claude until it chooses.
  *   3. the deployment's Claude key (ANTHROPIC_API_KEY), for a company with neither.
@@ -30,7 +30,7 @@ import { claudeTokens, holdToBudget, openAiTokens, recordAiUse, type OpenAiUsage
 
 /**
  * Who an ask is for: the company, and the person who asked for it themselves while signed in.
- * `userId` is null for anything Crewtavo does by itself (a quote drafted as a request comes in) or
+ * `userId` is null for anything Field-27 does by itself (a quote drafted as a request comes in) or
  * for somebody else.
  */
 export interface Asker {
@@ -159,7 +159,7 @@ export async function checkAnthropicKey(env: Env, apiKey: string): Promise<strin
     if (error instanceof Anthropic.AuthenticationError) return "Anthropic turned the Claude key down. Check that it was copied correctly on the Apps page, or make a new one in the Claude Console.";
     if (noSuchModel(error)) return cantUseModel(env);
     if (error instanceof Anthropic.RateLimitError) return "Anthropic is busy right now. Try again in a minute.";
-    return "Crewtavo couldn't reach Anthropic to check the Claude key. Try again in a minute.";
+    return "Field-27 couldn't reach Anthropic to check the Claude key. Try again in a minute.";
   }
 }
 

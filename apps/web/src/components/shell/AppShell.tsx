@@ -206,7 +206,7 @@ export function AppShell() {
   // A sub has My day, My jobs, My paperwork and their profile: no search, Create, messages or More.
   const sub = isSub(session);
   const assistant = useAssistantPanel(sub, location.pathname);
-  // A sub on a sign-in Crewtavo made for them has no password: to get back in they ask for a code by
+  // A sub on a sign-in Field-27 made for them has no password: to get back in they ask for a code by
   // text or email, or, when neither goes out or their record has nothing to send it to, a new link
   // from the office. So they're asked first, and told how. (Someone's own account has its password.)
   const signOut = async () => {
@@ -390,7 +390,7 @@ export function AppShell() {
 
       {/* Closed, or on Measure, each icon names itself on hover, beside it (Tooltips). */}
       <aside className="sidebar" id="sidebar" aria-label={t("Primary")} lang={shellLang} data-tip={icons ? "right" : undefined}>
-        <Link to={sub ? "/field" : "/"} className="brand" aria-label={t("Crewtavo home")} viewTransition>
+        <Link to={sub ? "/field" : "/"} className="brand" aria-label={t("Field-27 home")} viewTransition>
           <BrandLockup size={30} />
         </Link>
         <CreateMenu />

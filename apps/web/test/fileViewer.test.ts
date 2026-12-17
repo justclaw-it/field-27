@@ -71,7 +71,7 @@ describe("panning and zooming a picture", () => {
 });
 
 describe("pdf.js's stylesheet", () => {
-  it("drops the rules for pdf.js's own app that would restyle Crewtavo", () => {
+  it("drops the rules for pdf.js's own app that would restyle Field-27", () => {
     expect(isForeignPdfRule(".dialog")).toBe(true);
     expect(isForeignPdfRule(".dialog .mainContainer *:focus-visible")).toBe(true);
     expect(isForeignPdfRule(".primaryButton, .secondaryButton")).toBe(true);

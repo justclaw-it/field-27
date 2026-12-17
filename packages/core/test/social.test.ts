@@ -37,7 +37,7 @@ import { localTime } from "../src/time";
 const NY = "America/New_York";
 
 describe("captions", () => {
-  it("fit the strictest network chosen, never more than Crewtavo keeps", () => {
+  it("fit the strictest network chosen, never more than Field-27 keeps", () => {
     expect(captionLimit(["facebook"])).toBe(CAPTION_MAX);
     expect(captionLimit(["facebook", "instagram"])).toBe(2200);
     expect(captionLimit(["facebook", "google"])).toBe(1500);
@@ -195,7 +195,7 @@ describe("the review card", () => {
     expect(cut.lines).toHaveLength(5);
   });
 
-  it("is in the brand colour, with the words that read best on it, else Crewtavo's", () => {
+  it("is in the brand colour, with the words that read best on it, else Field-27's", () => {
     expect(cardColors(null)).toMatchObject({ background: "#0f2a35", text: "#ffffff", brand: false });
     expect(cardColors("#F7E9A0")).toMatchObject({ background: "#f7e9a0", text: "#182430", brand: true });
     expect(cardColors("#1f4e79")).toMatchObject({ text: "#ffffff", brand: true });

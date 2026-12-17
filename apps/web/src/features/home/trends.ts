@@ -28,7 +28,7 @@ export type Trends = Record<Stage, StageTrend>;
 
 const STAGES: Stage[] = ["requests", "quoted", "jobs", "invoiced"];
 
-/** Weeks of line behind each figure, and the fewest worth drawing: fewer weeks of work in Crewtavo than that and there's no line. */
+/** Weeks of line behind each figure, and the fewest worth drawing: fewer weeks of work in Field-27 than that and there's no line. */
 export const TREND_WEEKS = 8;
 export const MIN_TREND_WEEKS = 4;
 
@@ -36,7 +36,7 @@ export const MIN_TREND_WEEKS = 4;
  * Each stage's seven-day totals and this month against the same days of last month (the 1st to
  * today's date, as "vs. Nov 1–11" says). The weeks run back from today, so the last is a whole week
  * rather than a Monday's few hours. Weeks before anything came into any stage are left off, so a
- * business new to Crewtavo doesn't get a flat line of weeks it wasn't using it; with fewer than
+ * business new to Field-27 doesn't get a flat line of weeks it wasn't using it; with fewer than
  * MIN_TREND_WEEKS left there's no line at all.
  */
 export function stageTrends(days: WorkflowDay[], today: string, weeks = TREND_WEEKS): Trends {

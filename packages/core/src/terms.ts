@@ -7,7 +7,7 @@
 export const TERMS_VERSION = "2026-11-14";
 
 /**
- * Google's own terms for the Google Maps features and content in Crewtavo (Google's satellite
+ * Google's own terms for the Google Maps features and content in Field-27 (Google's satellite
  * imagery, address suggestions and the like). Google asks that an app's terms say they apply and
  * link to them: TERMS does, and Settings → Maps under the Google key.
  */

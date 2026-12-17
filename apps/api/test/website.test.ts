@@ -142,7 +142,7 @@ describe("a website's address", () => {
     expect(readBackend("collections: []\n")).toEqual({ backend: null, repo: null, branch: null });
   });
 
-  it("can be shown in Crewtavo unless the site says otherwise", () => {
+  it("can be shown in Field-27 unless the site says otherwise", () => {
     expect(framingOf({}, CREWTAVO)).toBe("ok");
     expect(framingOf({ "x-frame-options": "SAMEORIGIN" }, CREWTAVO)).toBe("blocked");
     expect(framingOf({ "content-security-policy": "default-src 'self'; frame-ancestors 'self'" }, CREWTAVO)).toBe("blocked");
@@ -157,7 +157,7 @@ describe("a website's address", () => {
 });
 
 describe("checking a website's editor", () => {
-  it("finds Sveltia, where it saves, and that Crewtavo can show it", async () => {
+  it("finds Sveltia, where it saves, and that Field-27 can show it", async () => {
     const found = await checkSite(at("greenlawn.example"), CREWTAVO);
     expect(found).toMatchObject({ enabled: true, admin_url: at("greenlawn.example", "/admin/"), cms: "sveltia", backend: "github", repo: "greenlawn/website", branch: "main", framing: "ok" });
     expect(internet.requests).toEqual([at("greenlawn.example", "/admin/"), at("greenlawn.example", "/admin/config.yml")]);

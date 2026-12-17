@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Marketing (Apps → Crewtavo - Marketing): installing it (POST /marketing/enabled),
+ * Field-27 - Marketing (Apps → Field-27 - Marketing): installing it (POST /marketing/enabled),
  * campaigns (send, schedule, test, AI drafts), automated campaigns (PUT /campaigns/automated/:key
  * edits each one's rule, POST …/test sends a test), review requests and when they're asked
  * automatically (PUT /reviews/asks edits the two starter rules), referral links, and asking for
@@ -142,7 +142,7 @@ const TEST_TEXTS_AN_HOUR = 20;
 /**
  * Text yourself the campaign's text: your own mobile number from your profile, or `to`. It reads as
  * the clients' will (the business's name first, "Reply STOP to opt out." last), with "[Test]" in
- * front, and its link goes to Crewtavo, not anyone's Client Hub. Billed by the texting service as
+ * front, and its link goes to Field-27, not anyone's Client Hub. Billed by the texting service as
  * any text is.
  *
  * `to` can be anyone's number, so a test is held to what a real text is: a number that asked not to
@@ -163,7 +163,7 @@ marketing.post("/campaigns/:id/test-text", requireUser, requireCompany(OFFICE, "
   if (await numberOptedOut(admin, c.var.companyId, to)) throw new HttpError(400, numberStoppedRefusal(to));
   // Counted only for a text that would go, and refused when it can't be counted: each one is billed.
   if (!(await allowStrict(c.env, `test-text:${c.var.companyId}`, TEST_TEXTS_AN_HOUR, 60 * 60))) {
-    throw new HttpError(429, `That's ${TEST_TEXTS_AN_HOUR} test texts in an hour, which is the most Crewtavo sends. Try again in a little while.`);
+    throw new HttpError(429, `That's ${TEST_TEXTS_AN_HOUR} test texts in an hour, which is the most Field-27 sends. Try again in a little while.`);
   }
   const company = await companyForTexts(admin, c.var.companyId);
   const text = `[Test] ${renderCampaignText(campaign.sms_body, me.full_name, company, appUrl(c))}`;

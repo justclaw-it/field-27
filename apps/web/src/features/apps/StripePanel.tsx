@@ -38,7 +38,7 @@ export function StripePanel({ app, onChanged }: { app: AppRow; onChanged: () => 
             <Icon name="alert" size={16} />
             <div className="grow">
               <div>Stripe can't reach this address, so payments won't show up on their own.</div>
-              Once Crewtavo has a public https address, connect the key again.
+              Once Field-27 has a public https address, connect the key again.
             </div>
           </div>
         )}
@@ -73,7 +73,7 @@ export function StripePanel({ app, onChanged }: { app: AppRow; onChanged: () => 
           <Fact label="Mode" tone="warning">{!details.livemode && "Test mode"}</Fact>
           <Fact label="Last heard">{app.last_sync_at && timeAgo(app.last_sync_at)}</Fact>
         </Facts>
-        {/* Stripe's own Billing emails would double up on Crewtavo's receipts and failed-payment notices. */}
+        {/* Stripe's own Billing emails would double up on Field-27's receipts and failed-payment notices. */}
         {details.own && details.autopay && <p className={kit.note}>In Stripe, turn off emails about failed payments and receipts, so clients don't get two.</p>}
       </Section>
 

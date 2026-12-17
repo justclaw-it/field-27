@@ -278,7 +278,7 @@ export function RichTextEditor({
     const chain = focus().extendMarkRange("link");
     if (!url) chain.unsetLink().run();
     else {
-      // A pasted address of a screen in Crewtavo keeps just its path, so it opens here and not in a new tab.
+      // A pasted address of a screen in Field-27 keeps just its path, so it opens here and not in a new tab.
       const own = url.startsWith(`${location.origin}/`) ? url.slice(location.origin.length) : url;
       const href = isAppPath(own) || /^(https?:|mailto:|tel:)/i.test(own) ? own : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(own) ? `mailto:${own}` : `https://${own}`;
       // With nothing selected, the link's text is what was picked (a guide's title) or the address; typing after it isn't part of the link.

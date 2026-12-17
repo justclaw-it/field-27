@@ -1,8 +1,8 @@
 /**
  * Connecting Railway, for the step the owner is asked at sign-in until it's done
- * (features/setup/RailwaySetupPage.tsx) and for Settings → Hosting: why Crewtavo needs it, Login
+ * (features/setup/RailwaySetupPage.tsx) and for Settings → Hosting: why Field-27 needs it, Login
  * with Railway beside a sketch of Railway's screen, and a project token for when Railway won't do
- * that. It says plainly that Crewtavo never sees billing, so Railway's own spending limit is set in
+ * that. It says plainly that Field-27 never sees billing, so Railway's own spending limit is set in
  * Railway (Settings → Hosting shows where, once connected).
  */
 import type { AddressOverview } from "@crewtavo/core/address";
@@ -12,7 +12,7 @@ import styles from "./WebAddressSettings.module.css";
 
 type Railway = NonNullable<AddressOverview["railway"]>;
 
-export const TOKEN_INTRO = "With a project token, Crewtavo shows what it costs, warns you before the trial runs out, and sets up your web address, the same as logging in.";
+export const TOKEN_INTRO = "With a project token, Field-27 shows what it costs, warns you before the trial runs out, and sets up your web address, the same as logging in.";
 
 export function RailwayConnect({ railway, returnTo }: { railway: Railway; returnTo: RailwayReturn }) {
   return (
@@ -30,7 +30,7 @@ export function RailwayConnect({ railway, returnTo }: { railway: Railway; return
         <div className={styles.split}>
           <div className="stack-sm">
             <span className={styles.lead}>
-              Railway runs Crewtavo and bills you for it. Once you log in, Crewtavo shows what it costs under Settings → Hosting and warns you before your trial runs out or the bill
+              Railway runs Field-27 and bills you for it. Once you log in, Field-27 shows what it costs under Settings → Hosting and warns you before your trial runs out or the bill
               goes over your plan, so it never stops by surprise. It can set up your own web address too.
             </span>
             <ConnectRailway returnTo={returnTo} projectName={railway.projectName} />
@@ -43,7 +43,7 @@ export function RailwayConnect({ railway, returnTo }: { railway: Railway; return
       <span className={styles.lockNote}>
         <Icon name="lock" size={13} />
         <span>
-          Crewtavo only uses {railway.projectName ? <strong>{railway.projectName}</strong> : "its own project"}, and never sees your card or billing, so it can't set a spending limit for you:
+          Field-27 only uses {railway.projectName ? <strong>{railway.projectName}</strong> : "its own project"}, and never sees your card or billing, so it can't set a spending limit for you:
           once you're in, Settings → Hosting shows where to set one in Railway. You can take the access back any time there too.
         </span>
       </span>

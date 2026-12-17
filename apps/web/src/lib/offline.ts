@@ -10,7 +10,7 @@
  *
  * Photos added to a visit wait the same way, in storage that holds pictures (lib/offlinePhotos.ts).
  *
- * They go out while Crewtavo is on the screen: as it opens, when the connection is back, and when it
+ * They go out while Field-27 is on the screen: as it opens, when the connection is back, and when it
  * comes back on the screen. Put away, one already waiting there waits (React Query carries on with a
  * paused action only on a visible page), though one put back from the phone's storage goes once
  * there's signal; closed, nothing sends them (that would take the person's sign-in in the service
@@ -319,7 +319,7 @@ let telling = Promise.resolve();
 
 /**
  * Tells the service worker how many of this person's field actions are waiting and, while some are,
- * asks to hear when there's signal (Background Sync, on Android): if Crewtavo isn't open then, it
+ * asks to hear when there's signal (Background Sync, on Android): if Field-27 isn't open then, it
  * says so with a notification. Once none are left, that notification goes. Without Background Sync
  * (iPhones) only the count is kept, and the queue goes out the next time the app is open.
  */
@@ -332,7 +332,7 @@ function tellServiceWorker(userId: string, waiting: number) {
       if (waiting) await cache.put(entry, new Response(String(waiting)));
       else await cache.delete(entry);
       // The worker's own notification, in the app's language: it can't read the app's (public/sw.js).
-      const words = (n: number) => t.plural(n, { one: "{count} update is waiting to be sent. Open Crewtavo to send them.", other: "{count} updates are waiting to be sent. Open Crewtavo to send them." }, { count: n === 1 ? 1 : "{count}" });
+      const words = (n: number) => t.plural(n, { one: "{count} update is waiting to be sent. Open Field-27 to send them.", other: "{count} updates are waiting to be sent. Open Field-27 to send them." }, { count: n === 1 ? 1 : "{count}" });
       await (await caches.open(WORDS_CACHE)).put("/waiting", new Response(JSON.stringify({ one: words(1), other: words(2) })));
       const registration = (await navigator.serviceWorker.getRegistration()) as SyncRegistration | undefined;
       if (!registration) return;
@@ -416,7 +416,7 @@ export function startOfflineCache(queryClient: QueryClient, userId: string, keep
   const onVisibility = () => {
     if (document.visibilityState === "visible") return void checkServer();
     flush();
-    // Put away with updates waiting: ask again to hear when there's signal, in case Crewtavo is closed
+    // Put away with updates waiting: ask again to hear when there's signal, in case Field-27 is closed
     // by then. Counted again first: one may have gone out since the last count.
     tell(true);
   };

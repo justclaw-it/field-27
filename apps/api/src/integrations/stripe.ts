@@ -1,6 +1,6 @@
 /**
  * Stripe for a company. A company connects its own key on the Apps page, usually a restricted key
- * from the form the page opens in Stripe (Crewtavo adds the webhook to its Stripe account), or a
+ * from the form the page opens in Stripe (Field-27 adds the webhook to its Stripe account), or a
  * deployment sets STRIPE_SECRET_KEY for everyone. Then:
  *   - a sent invoice gets a matching Stripe invoice, kept in step by the outbox (syncStripeInvoice)
  *     or made when the client goes to pay from the Client Hub (stripeCheckout);
@@ -11,7 +11,7 @@
  *     the old account's invoices with the old key (leaveAccount);
  *   - autopay (docs/autopay-plan.md): clients save a card on Stripe's page, finished work is charged
  *     to it as a charge_automatically Stripe invoice, tips go on it after paying, and the office
- *     refunds from Crewtavo. Only with the company's own key.
+ *     refunds from Field-27. Only with the company's own key.
  * Uses the admin client; every query filters by company.
  */
 import { memberPermissions, OFFICE, taxName, taxNumber, taxNumberLabel, type Role } from "@crewtavo/core";
@@ -93,7 +93,7 @@ export interface StripeAccess {
   /** The company's own key, from the Apps page (rather than the deployment's). */
   own: boolean;
   webhookSecret?: string;
-  /** The Stripe account the key reaches (acct_...), when Crewtavo knows it. */
+  /** The Stripe account the key reaches (acct_...), when Field-27 knows it. */
   account?: string | null;
 }
 
@@ -159,7 +159,7 @@ interface StripeAccount {
 const reachable = (base: string) => /^https:\/\//.test(base) && !/^https:\/\/(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(base);
 
 /**
- * Check a secret key, add Crewtavo's webhook in that Stripe account, and store both encrypted.
+ * Check a secret key, add Field-27's webhook in that Stripe account, and store both encrypted.
  * Without a public address (local development) the key is saved without a webhook, unless
  * Lookalyke stands in for Stripe (LOOKALYKE_URL), which can deliver to a local address. A key that
  * replaces another only takes over once its webhook is in and saved, so one that can't add it
@@ -191,7 +191,7 @@ export async function connectStripe(env: Env, admin: Db, input: { companyId: str
   const url = `${input.baseUrl}/api/webhooks/stripe/${input.companyId}`;
   // Lookalyke's fake (development only) can reach a local address, as Twilio's does (lib/twilio.ts).
   if (reachable(input.baseUrl) || (env.LOOKALYKE_URL && /^https?:\/\//.test(input.baseUrl))) {
-    const endpoint = { url, enabled_events: STRIPE_EVENTS, description: "Crewtavo: invoices, payments and deposits", metadata: { crewtavo_company_id: input.companyId } };
+    const endpoint = { url, enabled_events: STRIPE_EVENTS, description: "Field-27: invoices, payments and deposits", metadata: { crewtavo_company_id: input.companyId } };
     try {
       // Webhooks an earlier try left at this address go. The one in use stays until the new one is saved.
       for await (const found of stripeList<{ id: string; url: string }>(env, key, "/v1/webhook_endpoints")) {
@@ -206,7 +206,7 @@ export async function connectStripe(env: Env, admin: Db, input: { companyId: str
       });
     } catch (error) {
       if (error instanceof StripeError && (error.status === 401 || error.status === 403)) {
-        throw new HttpError(400, `That key can't add a webhook. Make a new one with Get a key from Stripe, which gives it everything Crewtavo needs.${unchanged}`);
+        throw new HttpError(400, `That key can't add a webhook. Make a new one with Get a key from Stripe, which gives it everything Field-27 needs.${unchanged}`);
       }
       throw new HttpError(400, `Stripe wouldn't add the webhook: ${(error instanceof Error ? error.message : String(error)).replace(/\.$/, "")}.${unchanged}`);
     }
@@ -254,7 +254,7 @@ export async function connectStripe(env: Env, admin: Db, input: { companyId: str
 
 /**
  * Before the company's own key is forgotten: settle its Stripe account's invoices (unless the
- * server's key, used from then on, reaches the same account) and take Crewtavo's webhook out.
+ * server's key, used from then on, reaches the same account) and take Field-27's webhook out.
  * `settled` can finish after the response.
  */
 export async function disconnectStripe(env: Env, admin: Db, companyId: string, secret: StoredSecret): Promise<{ settled: Promise<void> }> {
@@ -278,7 +278,7 @@ async function sameWebhook(env: Env, key: string, previous: StoredSecret | null,
   );
 }
 
-/** Best effort: take Crewtavo's webhook out of the Stripe account (with `fallbackKey` if the secret's key no longer works). */
+/** Best effort: take Field-27's webhook out of the Stripe account (with `fallbackKey` if the secret's key no longer works). */
 export async function removeStripeWebhook(env: Env, secret: StoredSecret, fallbackKey?: string) {
   if (!secret.api_key || !secret.extra?.webhook_id) return;
   const path = `/v1/webhook_endpoints/${secret.extra.webhook_id}`;
@@ -330,8 +330,8 @@ async function movesAccount(before: Ctx, key: string, account: string | null): P
 
 /**
  * The key in use is being switched for another Stripe account's (or test for live), or
- * disconnected, and Crewtavo won't hear from that account again. Its invoices stop counting as live
- * here at once; then, with the old key: open ones Crewtavo made are voided there, so nobody pays
+ * disconnected, and Field-27 won't hear from that account again. Its invoices stop counting as live
+ * here at once; then, with the old key: open ones Field-27 made are voided there, so nobody pays
  * where nobody's listening (ones paid meanwhile are recorded instead), and a bank payment still
  * clearing is left alone, so the client isn't asked to pay twice, with a note telling the office to
  * record it once it clears. Invoices made in Stripe are the business's own and stay as they are.
@@ -366,7 +366,7 @@ async function settleLeft(old: Ctx, rows: Array<Linked & { invoice_id: string | 
   }
 }
 
-/** A bank payment on its way in a Stripe account Crewtavo is leaving: recorded if it's done, otherwise the office follows it. */
+/** A bank payment on its way in a Stripe account Field-27 is leaving: recorded if it's done, otherwise the office follows it. */
 async function stillClearing(old: Ctx, row: Linked & { invoice_id: string | null }) {
   if (!row.stripe_id || !row.invoice_id) return;
   const current = await fetchInvoice(old.env, old.key, row.stripe_id);
@@ -376,13 +376,13 @@ async function stillClearing(old: Ctx, row: Linked & { invoice_id: string | null
   await noteOnClient(old.admin, {
     company_id: old.companyId, client_id: invoice.client_id, invoice_id: invoice.id, key: `${row.stripe_id}:left`, subject: "Bank payment still clearing",
     body:
-      `A bank payment for invoice #${invoice.number} was still clearing in the Stripe account Crewtavo used before, so it won't show up here on its own. Check it in that Stripe account, and record the payment here once it clears. ` +
+      `A bank payment for invoice #${invoice.number} was still clearing in the Stripe account Field-27 used before, so it won't show up here on its own. Check it in that Stripe account, and record the payment here once it clears. ` +
       `The client can't pay this invoice online for the next ${CLEARING_DAYS} days while it might still clear; after that they can again, in case it bounced.`,
   });
 }
 
 // ---------------------------------------------------------------------------------------------
-// Crewtavo invoices in Stripe
+// Field-27 invoices in Stripe
 // ---------------------------------------------------------------------------------------------
 
 type Billable = BillableInvoice & { id: string; status: string; notes: string | null; client_id: string; due_on: string | null };
@@ -415,9 +415,9 @@ interface Linked {
 const LINKED = "id, stripe_id, origin, status, amount_due, tip_amount, hosted_url, created_at, livemode, stripe_account, detached_at, collection, purpose";
 
 /**
- * Whether a Stripe invoice is in the account (and mode) the key in use reaches, as far as Crewtavo
+ * Whether a Stripe invoice is in the account (and mode) the key in use reaches, as far as Field-27
  * can tell. Ones made with a key since switched for another account's, or test for live, aren't:
- * this key can't void them, and Crewtavo no longer hears when they're paid.
+ * this key can't void them, and Field-27 no longer hears when they're paid.
  */
 const inUse = (ctx: Ctx, row: Linked) =>
   !row.detached_at && row.livemode === ctx.livemode && (!row.stripe_account || !ctx.account || row.stripe_account === ctx.account);
@@ -438,8 +438,8 @@ const CLEARING_DAYS = 30;
 
 /**
  * A bank payment on its way: don't ask for the money again. That holds for one in a Stripe account
- * Crewtavo has since left too, as it may still clear there, but only as long as one can take:
- * Crewtavo doesn't hear if it bounces there, and the office was told to record it if it clears
+ * Field-27 has since left too, as it may still clear there, but only as long as one can take:
+ * Field-27 doesn't hear if it bounces there, and the office was told to record it if it clears
  * (stillClearing). Test money never holds up a live key.
  */
 const waiting = (row: { status: string; livemode: boolean; detached_at: string | null }, livemode: boolean) =>
@@ -497,7 +497,7 @@ async function customerFor(ctx: Ctx, clientId: string, again = false): Promise<s
 
 /**
  * Make the Stripe invoice for what's owed now (plus a tip), finalized but not emailed by Stripe:
- * Crewtavo sends the invoice, and the Client Hub's Pay button opens Stripe's page for it.
+ * Field-27 sends the invoice, and the Client Hub's Pay button opens Stripe's page for it.
  * Returns null when another request is already making one. Callers keep it to at least what
  * Stripe can charge (minimumCharge).
  *
@@ -535,7 +535,7 @@ async function createStripeInvoice(
       currency: ctx.currency,
       auto_advance: false,
       pending_invoice_items_behavior: "exclude",
-      // No coupon the business attached to the customer in Stripe: the items already have Crewtavo's
+      // No coupon the business attached to the customer in Stripe: the items already have Field-27's
       // discounts, and Stripe taking another off would leave the invoice here partly paid.
       discounts: "",
       ...(automatic
@@ -548,7 +548,7 @@ async function createStripeInvoice(
       description: invoice.notes?.slice(0, 1500) || undefined,
       custom_fields: [
         { name: "Invoice", value: `#${invoice.number}` },
-        // A VAT or GST/HST number goes on the invoice Stripe shows the client, as on Crewtavo's own.
+        // A VAT or GST/HST number goes on the invoice Stripe shows the client, as on Field-27's own.
         ...(ctx.taxNumber ? [{ name: taxNumberLabel(ctx.taxName), value: ctx.taxNumber }] : []),
       ],
       metadata: {
@@ -603,7 +603,7 @@ const fetchInvoice = (env: Env, key: string, id: string) => stripeApi<StripeInvo
 
 /**
  * Void an open Stripe invoice. False when it turns out to be paid (and that's recorded instead).
- * One this key can't find was made in another Stripe account (from before Crewtavo noted which):
+ * One this key can't find was made in another Stripe account (from before Field-27 noted which):
  * there's nothing here to void, so it's let go of.
  */
 async function voidStripeInvoice(ctx: Ctx, row: Linked): Promise<boolean> {
@@ -700,7 +700,7 @@ export async function syncStripeInvoice(env: Env, admin: Db, companyId: string, 
 }
 
 /**
- * Before handing out a Stripe invoice's page: one whose account Crewtavo can't compare with the
+ * Before handing out a Stripe invoice's page: one whose account Field-27 can't compare with the
  * key's (made before it noted accounts, or with a key that can't read its account) is looked up
  * with the key in use first, and let go of if Stripe can't find it there.
  */
@@ -923,7 +923,7 @@ async function autopaySettled(ctx: Ctx, invoiceId: string, invoice: StripeInvoic
 }
 
 /**
- * A payment on one of our Stripe invoices, as a Crewtavo payment (with its tip and fee). Stripe puts
+ * A payment on one of our Stripe invoices, as a Field-27 payment (with its tip and fee). Stripe puts
  * the client's balance there on the invoice when it's finalized: credit they had pays part of it,
  * and what they owed from before is added to what they're charged. Only the invoice's own money is
  * booked to it; what was owed from before is the client's, without an invoice (`<charge>:before`,
@@ -1109,7 +1109,7 @@ export async function handleStripeEvent(env: Env, admin: Db, route: WebhookRoute
   if (!key) return null;
 
   if (event.type === "setup_intent.succeeded" || event.type === "setup_intent.setup_failed") {
-    // Other setups in the business's Stripe account are none of Crewtavo's.
+    // Other setups in the business's Stripe account are none of Field-27's.
     if (object.metadata?.crewtavo_kind !== "autopay" || !object.metadata?.crewtavo_client_id || !autopayCompany) return null;
     return (await setupFinished(env, admin, autopayCompany, access!, { setupIntent: object.id as string, object })) ? autopayCompany : null;
   }
@@ -1226,7 +1226,7 @@ interface BookingSession {
   payment_intent: string | { id: string; latest_charge?: string | (StripeCharge & { created?: number }) | null } | null;
 }
 
-/** Crewtavo's metadata on a booking's page, for this company and booking. */
+/** Field-27's metadata on a booking's page, for this company and booking. */
 const bookingFor = (metadata: Record<string, string> | null | undefined, companyId: string, bookingId: string) =>
   metadata?.crewtavo_kind === "booking" && metadata.crewtavo_company_id === companyId && metadata.crewtavo_booking_id === bookingId;
 
@@ -1560,7 +1560,7 @@ export async function importFromStripe(env: Env, admin: Db, companyId: string, s
     for await (const invoice of stripeList<StripeInvoice>(ctx.env, ctx.key, "/v1/invoices", { created, expand: ["data.charge.balance_transaction"] })) {
       if (invoice.status !== "draft") invoices.push(invoice);
     }
-    // Oldest first, so Crewtavo's invoice numbers follow the order they were sent.
+    // Oldest first, so Field-27's invoice numbers follow the order they were sent.
     for (const invoice of invoices.reverse()) {
       if (invoice.metadata?.crewtavo_invoice_id) {
         // One of ours; catch up on a payment whose webhook never arrived.
@@ -1645,7 +1645,7 @@ const reason = (error: { message: string }) => error.message.replace(/\.\s*$/, "
 
 // ---- What the key can do -------------------------------------------------------------------
 
-/** The Stripe integration's settings Crewtavo keeps. */
+/** The Stripe integration's settings Field-27 keeps. */
 interface StripeSettings {
   webhook?: boolean;
   livemode?: boolean;
@@ -1725,7 +1725,7 @@ export async function stripeCapabilities(env: Env, admin: Db, companyId: string,
   const access = await stripeAccess(env, admin, companyId);
   if (!access) return { connected: false, own: false, livemode: false, autopay: false, refunds: false, webhook_current: false };
   const livemode = access.key.includes("_live_");
-  // The server's shared key: autopay and refunds from Crewtavo need the company's own.
+  // The server's shared key: autopay and refunds from Field-27 need the company's own.
   if (!access.own) return { connected: true, own: false, livemode, autopay: false, refunds: false, webhook_current: true };
   let settings = (await stripeSettingsOf(admin, companyId)) ?? {};
   const webhook = Boolean(access.webhookSecret) && settings.webhook !== false;
@@ -1752,7 +1752,7 @@ export async function stripeCapabilities(env: Env, admin: Db, companyId: string,
   };
 }
 
-/** Bring Crewtavo's webhook up to date with STRIPE_EVENTS without a new key. False when it can't. */
+/** Bring Field-27's webhook up to date with STRIPE_EVENTS without a new key. False when it can't. */
 export async function refreshStripeWebhook(env: Env, admin: Db, companyId: string): Promise<boolean> {
   try {
     const secret = await loadSecret(env, admin, companyId, "stripe");
@@ -1899,7 +1899,7 @@ export async function finishStripeSetup(env: Env, admin: Db, companyId: string, 
   return saveSetup(ctx, clientId, si, setupVia(session.metadata));
 }
 
-/** Crewtavo's autopay metadata, for this company. */
+/** Field-27's autopay metadata, for this company. */
 const setupFor = (metadata: Record<string, string> | null | undefined, companyId: string) =>
   metadata?.crewtavo_kind === "autopay" && metadata.crewtavo_company_id === companyId && Boolean(metadata.crewtavo_client_id);
 
@@ -2058,7 +2058,7 @@ async function detachInStripe(ctx: Ctx, stripeId: string) {
   }
 }
 
-/** Take a saved method off here, and in Stripe when Crewtavo saved it (the office's Remove card, or a client changing card). */
+/** Take a saved method off here, and in Stripe when Field-27 saved it (the office's Remove card, or a client changing card). */
 export async function detachPaymentMethod(env: Env, admin: Db, companyId: string, methodId: string, reason: "client" | "office" | "replaced"): Promise<void> {
   const { data: method, error } = await admin.from("client_payment_methods").select("id, stripe_payment_method_id, source, status").eq("company_id", companyId).eq("id", methodId).maybeSingle();
   fail(error);
@@ -2185,7 +2185,7 @@ async function paidHere(ctx: Ctx, paid: StripeInvoice, chargeId: string, pm: str
 
 /**
  * Charge a claimed autopay charge's invoice to the saved method, once. Makes (or reuses) its
- * charge_automatically Stripe invoice while the Crewtavo invoice is still a draft, has `markSent`
+ * charge_automatically Stripe invoice while the Field-27 invoice is still a draft, has `markSent`
  * mark it sent, then pays it off session.
  */
 export async function chargeInvoiceAutomatically(
@@ -2407,7 +2407,7 @@ export async function autopayStripeCheck(env: Env, admin: Db, companyId: string,
   return "open";
 }
 
-/** Why a bank payment in a Stripe account Crewtavo left is called off (as autopay_account_left says it). */
+/** Why a bank payment in a Stripe account Field-27 left is called off (as autopay_account_left says it). */
 const LEFT_ACCOUNT = "The Stripe account it was in was switched away from. Check it there";
 
 /**
@@ -2415,7 +2415,7 @@ const LEFT_ACCOUNT = "The Stripe account it was in was switched away from. Check
  * in case a webhook never came. A bank payment can take days, so a slow one is only looked at,
  * never called off. One whose Stripe invoice is marked paid here already (it settled on an invoice
  * voided meanwhile, before settling finished the charge) is applied again, which finishes it. One
- * in a Stripe account Crewtavo has since left (or with Stripe disconnected) can't be read back: once
+ * in a Stripe account Field-27 has since left (or with Stripe disconnected) can't be read back: once
  * past the days a bank payment can take, it has cleared or bounced there, so it's called off, as
  * leaving the account does for one older than that, rather than wait here for good (the office was
  * told to check it there). Returns how many changed.
@@ -2705,7 +2705,7 @@ export async function refundStripePayment(env: Env, admin: Db, companyId: string
     );
   } catch (problem) {
     if (!(problem instanceof StripeError)) throw problem;
-    if (problem.code === "resource_missing") throw new HttpError(409, "This payment was made in a Stripe account Crewtavo no longer uses. Refund it in that Stripe account.");
+    if (problem.code === "resource_missing") throw new HttpError(409, "This payment was made in a Stripe account Field-27 no longer uses. Refund it in that Stripe account.");
     if (keyTurnedDown(problem)) {
       await keyRefused(ctx, "refunds", problem);
       throw new HttpError(409, KEY_CANT);
@@ -2763,7 +2763,7 @@ const CARD_LOOKUPS = 200;
 
 /**
  * Cards customers saved in Stripe ("Bring in your Stripe history"), for autopay. A customer matches a
- * client by the link Crewtavo keeps, else by an email exactly one customer and one client have (a
+ * client by the link Field-27 keeps, else by an email exactly one customer and one client have (a
  * shared household or office address matches nobody). Saved as brought in from Stripe; no
  * agreement is made, so nothing is charged until the client confirms or the owner records that they
  * agreed.

@@ -3,7 +3,7 @@
  * review as its card, or words alone), a preview of what posts (the server's own card, or the photos
  * as Instagram gets them when they're padded), the caption with Suggest a caption, where it goes,
  * and when (now, or a date and time in the company's time zone). Save draft, Post now (after a
- * confirm, since it's public) or Schedule post, and Share elsewhere for anywhere Crewtavo doesn't post.
+ * confirm, since it's public) or Schedule post, and Share elsewhere for anywhere Field-27 doesn't post.
  *
  * Photos picked before it opened (a post being changed, a job's or client's Photos card) are read by
  * id, so they show and can be taken off even when they aren't among the newest; any that can't be
@@ -407,7 +407,7 @@ export function SocialComposer({ open, onClose, state, post, start }: { open: bo
           {unreachable && (
             <div className="callout callout-warning">
               <Icon name="alert" size={16} />
-              <div className="grow">Crewtavo's address isn't public, so Meta and Google can't fetch the pictures. Save it as a draft, or use Share elsewhere. Words alone can still post.</div>
+              <div className="grow">Field-27's address isn't public, so Meta and Google can't fetch the pictures. Save it as a draft, or use Share elsewhere. Words alone can still post.</div>
             </div>
           )}
           <div ref={errorRef} style={{ scrollMarginBottom: 96 }}>

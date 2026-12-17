@@ -80,7 +80,7 @@ export const OTHER_SCREENS: NavItem[] = [
   { to: "/marketing?tab=referrals", label: msg("Referrals"), icon: "gift", roles: ["admin", "office"], perm: "marketing", feature: "marketing", keywords: "marketing referral credits refer a friend rewards" },
   { to: "/marketing?tab=social", label: msg("Social posts"), icon: "share", roles: ["admin", "office"], perm: "marketing", feature: "marketing", keywords: "marketing social facebook instagram google posts photos share" },
   { to: "/marketing?tab=promos", label: msg("Promo codes"), icon: "tag", roles: ["admin", "office"], perm: "marketing", feature: "marketing", keywords: "marketing promo promos codes coupons discounts" },
-  // Every file deleted in Crewtavo waits here, for the whole team, whether or not Drive is installed.
+  // Every file deleted in Field-27 waits here, for the whole team, whether or not Drive is installed.
   { to: "/drive/trash", label: msg("Trash"), icon: "trash", keywords: "deleted files removed photos restore undo undelete recycle bin get back" },
   { to: "/clients/duplicates", label: msg("Possible duplicates"), icon: "users", roles: ["admin", "office"], perm: "invoices", keywords: "duplicate clients merge combine same email phone address" },
   { to: "/subs/1099", label: msg("Year-end totals"), icon: "dollar", roles: ["admin", "office"], perm: "subs", countries: ["US"], keywords: "1099 nec subcontractors subs paid this year tax report" },

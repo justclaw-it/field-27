@@ -32,7 +32,7 @@ import { flatPicture, tilePixels } from "./tileCheck";
 
 /** "naip", "usgs-naip", "usgs", "terrain", "esri", "google", "street", or "state:VA". */
 export type ImageryId = "naip" | "usgs-naip" | "usgs" | "terrain" | "esri" | "google" | "street" | `state:${string}`;
-/** What someone picked: a source, or Auto (the Crewtavo map). */
+/** What someone picked: a source, or Auto (the Field-27 map). */
 export type ImageryChoice = ImageryId | "auto";
 export const AUTO_NAME = "Auto";
 

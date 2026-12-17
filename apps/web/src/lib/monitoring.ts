@@ -1,17 +1,17 @@
 /**
  * Error reporting to Sentry, or to any Sentry-compatible service such as a self-hosted GlitchTip:
- * the server's own (CREWTAVO_SENTRY_DSN), or on a released server Crewtavo's, as its owners allow
+ * the server's own (CREWTAVO_SENTRY_DSN), or on a released server Field-27's, as its owners allow
  * (the API decides, in /api/config: apps/api/src/lib/monitoring.ts). The SDK (sentry.ts) is
  * downloaded only then, so it never adds to the main bundle. Before anything leaves the browser,
  * reportSafe.ts keeps what the page showed and its addresses out (an element's kind, a screen's
- * route), scrubEvent strips personal data, and for Crewtavo's, anonymizeEvent takes out this
+ * route), scrubEvent strips personal data, and for Field-27's, anonymizeEvent takes out this
  * server's address.
  */
 export interface MonitoringConfig {
   dsn: string;
   environment: string;
   release?: string | null;
-  /** Going to Crewtavo's own error tracker: nothing may say whose server it was. */
+  /** Going to Field-27's own error tracker: nothing may say whose server it was. */
   anonymous?: boolean;
 }
 

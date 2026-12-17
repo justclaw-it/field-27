@@ -39,7 +39,7 @@ beforeEach(() => vi.stubGlobal("location", { origin: "https://crew.example.com" 
 afterEach(() => vi.unstubAllGlobals());
 
 describe("the key", () => {
-  it("is the one the measuring map uses in this browser: the company's own, else this Crewtavo's browser key", () => {
+  it("is the one the measuring map uses in this browser: the company's own, else this Field-27's browser key", () => {
     expect(comparisonKey({ maps: { google_key: " AIzaOwn " } }, "AIzaInstance")).toBe("AIzaOwn");
     expect(comparisonKey({ maps: {} }, "AIzaInstance")).toBe("AIzaInstance");
     expect(comparisonKey({}, null)).toBeNull();

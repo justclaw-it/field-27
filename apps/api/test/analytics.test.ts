@@ -175,7 +175,7 @@ function browse(options: { href?: string; referrer?: string; attributes?: Record
 }
 
 describe("the script", () => {
-  it("is served from Crewtavo's own address, cached for an hour", async () => {
+  it("is served from Field-27's own address, cached for an hour", async () => {
     const res = await app.request("/v.js", {}, env);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("text/javascript");
@@ -301,7 +301,7 @@ describe("installing it", () => {
       fakeDb({ tables: { companies: () => ({ settings: { website_analytics: { enabled } } }), integrations: () => [], calendar_sources: () => [], integration_secrets: () => null } });
       const res = await app.request("/api/apps", { headers }, env);
       const listed = ((await res.json()) as { apps: Array<Record<string, unknown>> }).apps.find((a) => a.id === "website_analytics");
-      expect(listed).toMatchObject({ name: "Website Analytics - Crewtavo", category: "Team", auth: "builtin", available: true, status: enabled ? "connected" : "disconnected" });
+      expect(listed).toMatchObject({ name: "Website Analytics - Field-27", category: "Team", auth: "builtin", available: true, status: enabled ? "connected" : "disconnected" });
     }
   });
 
@@ -362,7 +362,7 @@ describe("checking the website", () => {
 
   it("says why it couldn't look", async () => {
     pages = { "/": { status: 403 } };
-    expect((await checkWebsite(at("greenlawn.example"), SCRIPT)).problem).toMatch(/didn't let Crewtavo look at it \(it answered 403\)/);
+    expect((await checkWebsite(at("greenlawn.example"), SCRIPT)).problem).toMatch(/didn't let Field-27 look at it \(it answered 403\)/);
     pages = { "/": { status: 500 } };
     expect((await checkWebsite(at("greenlawn.example"), SCRIPT)).problem).toMatch(/answered with an error \(500\)/);
     expect((await checkWebsite(at("nowhere.example"), SCRIPT)).problem).toMatch(/Couldn't find nowhere\.example/);

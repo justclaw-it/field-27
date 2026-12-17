@@ -188,7 +188,7 @@ describe("Google reviews", () => {
     expect(dialog).toContain("onClick={() => (twin ? setPicked({ id: c.id, display_name: c.display_name }) : onPick(c))}");
   });
 
-  it("follow the first sync on the app page, and move the banner on once a location is picked or Google lets Crewtavo in", () => {
+  it("follow the first sync on the app page, and move the banner on once a location is picked or Google lets Field-27 in", () => {
     const syncing = { stripe: undefined, google_business: { progress: { seen: 50, total: 145 } } } as never;
     expect(appsPollMs([syncing])).toBe(5000);
     expect(appsPollMs([{ stripe: undefined, google_business: { progress: null } } as never])).toBe(false);

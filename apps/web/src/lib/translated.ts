@@ -1,5 +1,5 @@
 /**
- * Keeps Crewtavo working while the browser translates the page (Chrome's and Edge's Translate, and
+ * Keeps Field-27 working while the browser translates the page (Chrome's and Edge's Translate, and
  * extensions that do the same). Translating takes each piece of text out of the page and puts
  * <font> elements of its own there instead. React still holds the text it put there, so the next
  * time that part of the screen changes (a button turning busy, a row going away) it asks the

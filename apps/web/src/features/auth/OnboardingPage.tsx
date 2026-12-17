@@ -44,7 +44,7 @@ export function searchTrades<T extends { name: string; description: string }>(tr
   return best ? trades.filter((_, i) => scores[i] === best) : [];
 }
 
-/** The currency a business in this time zone most likely charges in, of the ones Crewtavo offers; US dollars otherwise. */
+/** The currency a business in this time zone most likely charges in, of the ones Field-27 offers; US dollars otherwise. */
 export const currencyFor = (timeZone: string): string => currencyForCountry(countryFor(timeZone));
 
 /** "Eastern time (New York)": what the zone's called, and the city it's named for. */
@@ -212,7 +212,7 @@ export function OnboardingPage({ onCreated, onSignOut, ownerName = "" }: { onCre
       <SetupFrame at="terms" made={made} step="making" live={live} stage={stage(true, { counts: "count", start: 0.6 })}>
         <div role="status">
           <SetupTitle>Setting up {business}</SetupTitle>
-          <p className={o.lead}>A few seconds. Crewtavo moves on by itself.</p>
+          <p className={o.lead}>A few seconds. Field-27 moves on by itself.</p>
         </div>
         <ol className={o.tasks}>
           {parts.map((part, i) => {
@@ -371,7 +371,7 @@ export function OnboardingPage({ onCreated, onSignOut, ownerName = "" }: { onCre
           <label className={o.check}>
             <input type="checkbox" checked={reports} onChange={(e) => setReports(e.target.checked)} />
             <span>
-              Send Crewtavo anonymous usage and error reports
+              Send Field-27 anonymous usage and error reports
               <small>
                 Which parts you use and what goes wrong, never your clients&apos; details, amounts or messages. Turn it off any time in Settings.{" "}
                 <a href={USAGE_REPORTS_DOCS} target="_blank" rel="noopener noreferrer">What's in it</a>

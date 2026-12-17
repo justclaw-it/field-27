@@ -1,7 +1,7 @@
 /**
  * Autopay in the Client Hub (?view=autopay on the client's link): how it works, adding a card or
  * bank account on Stripe's page, and agreeing to the terms, in three steps. Once it's on: the card,
- * since when, changing it, and turning autopay off. Crewtavo never sees the card number: Stripe's
+ * since when, changing it, and turning autopay off. Field-27 never sees the card number: Stripe's
  * page takes it and comes back here with its session (session_id), which is finished once, then
  * dropped from the address. The server keeps the agreement with the words and the version agreed to.
  * While the business can't take autopay (available false), an agreement in force still shows, on

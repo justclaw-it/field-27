@@ -1,7 +1,7 @@
 /**
  * Settings → Your data → Usage and error reports: the owner's switch for the anonymous daily report
  * this business sends crewtavo.com (apps/api/src/services/usageReports.ts), and for the server's
- * errors going to Crewtavo's error tracker (apps/api/src/lib/monitoring.ts), and the report itself,
+ * errors going to Field-27's error tracker (apps/api/src/lib/monitoring.ts), and the report itself,
  * exactly as it would go now (GET /api/usage-reports). On unless the owner turns it off; the server's
  * host can turn them off for everyone (CREWTAVO_USAGE_REPORTS=off), and the demo and development
  * copies never send any.
@@ -23,7 +23,7 @@ interface UsageReportsState {
   /** "on", or why this server sends none. */
   server: "on" | "off" | "demo" | "dev";
   notice_at: string | null;
-  /** Where this server's errors go: Crewtavo's tracker, its own (CREWTAVO_SENTRY_DSN), or nowhere. */
+  /** Where this server's errors go: Field-27's tracker, its own (CREWTAVO_SENTRY_DSN), or nowhere. */
   errors: "crewtavo" | "own" | "off";
   docs: string;
   preview: UsageReport;
@@ -35,7 +35,7 @@ const WEEK = 7 * 86_400_000;
 const SERVER_OFF: Record<Exclude<UsageReportsState["server"], "on">, string> = {
   off: "Turned off for this whole server by whoever runs it (CREWTAVO_USAGE_REPORTS=off), so nothing is sent.",
   demo: "This is a demo, so nothing is sent.",
-  dev: "This is a development copy of Crewtavo, so nothing is sent.",
+  dev: "This is a development copy of Field-27, so nothing is sent.",
 };
 
 export function UsageReports() {
@@ -61,9 +61,9 @@ export function UsageReports() {
       ) : (
         <div className="set-stack">
           <p className="set-note">
-            Once a day, Crewtavo sends crewtavo.com an anonymous report: which parts of Crewtavo you use and where people hit problems, as counts and ranges. When something goes wrong, the error goes to Crewtavo&apos;s error tracker too, with emails, phone numbers and your web address taken out. Both are so the next version fixes what trips people up, and neither holds your clients&apos; details, amounts or messages.
+            Once a day, Field-27 sends crewtavo.com an anonymous report: which parts of Field-27 you use and where people hit problems, as counts and ranges. When something goes wrong, the error goes to Field-27&apos;s error tracker too, with emails, phone numbers and your web address taken out. Both are so the next version fixes what trips people up, and neither holds your clients&apos; details, amounts or messages.
           </p>
-          {s.errors === "own" && <p className="set-note">This server sends its errors to its own error tracker (CREWTAVO_SENTRY_DSN), not to Crewtavo.</p>}
+          {s.errors === "own" && <p className="set-note">This server sends its errors to its own error tracker (CREWTAVO_SENTRY_DSN), not to Field-27.</p>}
           <SwitchRow
             label="Send usage and error reports"
             hint={s.server !== "on" ? SERVER_OFF[s.server] : s.on && first && first > new Date() ? `The first one goes after ${formatDate(first)}.` : undefined}

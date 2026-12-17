@@ -45,7 +45,7 @@ export const DEFAULT_NOTIFICATION_PREFS: Record<NotificationChannel, Notificatio
  * notifications.kind -> topic. Automations use the subject's type (quote, invoice...) as the kind.
  */
 export function notificationTopic(kind: string): NotificationTopic {
-  // Snow tomorrow (Apps → Crewtavo - Snow) is schedule news: the crew may be going out.
+  // Snow tomorrow (Apps → Field-27 - Snow) is schedule news: the crew may be going out.
   if (kind === "snow") return "schedule";
   if (kind === "schedule" || kind === "client" || kind === "equipment" || kind === "time" || kind === "chat" || kind === "hosting" || kind === "subs" || kind === "jobs") return kind;
   // Team chat's reminders, and a scheduled message that couldn't be sent, come as Team chat does.

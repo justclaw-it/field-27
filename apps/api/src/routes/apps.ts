@@ -139,7 +139,7 @@ apps.get("/apps", requireUser, requireCompany(ADMINS, "apps"), async (c) => {
   const ollama = typeof ollamaUrl === "string" ? { cloud: ollamaUrl === OLLAMA_CLOUD, address: ollamaUrl === OLLAMA_CLOUD ? null : ollamaUrl } : null;
   // Without the company's email or the server's, the owners hear about Stripe changes on the bell only.
   const ownersEmailed = await emailReady(c.env, c.var.companyId);
-  // Crewtavo's own AI (services/ai.ts): which keys the company added, the one it chose when it has
+  // Field-27's own AI (services/ai.ts): which keys the company added, the one it chose when it has
   // both, and the service that answers now. The ChatGPT page also shows the model its key uses.
   const hasKey = (provider: string) => integrations.some((r) => r.provider === provider && r.status !== "disconnected");
   const aiKeys = { claude: hasKey("anthropic"), chatgpt: hasKey("chatgpt") };
@@ -190,7 +190,7 @@ apps.get("/apps", requireUser, requireCompany(ADMINS, "apps"), async (c) => {
 
 type IntegrationRow = { status: string; settings: unknown } | undefined;
 
-/** Where Twilio sends a number's incoming texts for this Crewtavo. */
+/** Where Twilio sends a number's incoming texts for this Field-27. */
 const twilioWebhook = (base: string) => `${base}/api/webhooks/twilio`;
 
 /**
@@ -428,7 +428,7 @@ apps.post("/apps/:provider/disconnect", requireUser, requireCompany(ADMINS, "app
   if (secret && provider === "stripe") runInBackground(c, (await disconnectStripe(c.env, admin, c.var.companyId, secret)).settled);
   else if (secret && provider === "meta") metaSignedOut = await signOutMeta(c.env, secret);
   else if (secret?.api_key && provider === "quo") {
-    // Quo stops sending here: the webhook Crewtavo made goes, if Quo still has it.
+    // Quo stops sending here: the webhook Field-27 made goes, if Quo still has it.
     const { data } = await admin.from("integrations").select("settings").match({ company_id: c.var.companyId, provider }).maybeSingle();
     const hook = (data?.settings as unknown as QuoSettings | null)?.webhook_id;
     if (hook) await deleteQuoWebhook(c.env, secret.api_key, hook).catch((error) => console.error("Couldn't take the webhook out of Quo", error instanceof Error ? error.message : error));
@@ -747,13 +747,13 @@ apps.put("/apps/ollama/server", requireUser, requireCompany(ADMINS, "apps"), asy
 });
 
 /**
- * Twilio: point the company's number's incoming texts at this Crewtavo (the number's "A message
+ * Twilio: point the company's number's incoming texts at this Field-27 (the number's "A message
  * comes in" webhook), so replies land in Messages without anyone pasting the address into Twilio.
  * Only when asked: it replaces wherever the number sent them before.
  */
 apps.post("/apps/twilio/webhook", requireUser, requireCompany(ADMINS, "apps"), async (c) => {
   const base = appUrl(c);
-  if (!base.startsWith("https://")) throw new HttpError(400, "Twilio can only send texts to a public https address, and this Crewtavo doesn't have one yet.");
+  if (!base.startsWith("https://")) throw new HttpError(400, "Twilio can only send texts to a public https address, and this Field-27 doesn't have one yet.");
   const admin = adminClient(c.env);
   forgetTwilio(c.var.companyId);
   const account = await companyTwilio(c.env, c.var.companyId);
@@ -774,13 +774,13 @@ apps.post("/apps/twilio/webhook", requireUser, requireCompany(ADMINS, "apps"), a
 
 const PASSWORD = z.object({ password: z.string().min(1).max(200) });
 
-/** The Stripe account the company's own key reaches now (its name as Crewtavo shows it, and its acct_ id), or null without one. */
+/** The Stripe account the company's own key reaches now (its name as Field-27 shows it, and its acct_ id), or null without one. */
 async function stripeAccount(admin: Db, companyId: string): Promise<{ label: string; id: string | null } | null> {
   const { data } = await admin.from("integrations").select("status, account_label, external_account_id").match({ company_id: companyId, provider: "stripe" }).maybeSingle();
   return data && data.status !== "disconnected" ? { label: data.account_label ?? "Stripe account", id: data.external_account_id ?? null } : null;
 }
 
-const IF_NOT_YOU = "If this wasn't you, sign in, disconnect Stripe on the Apps page, change your password, and delete the Crewtavo key in your Stripe dashboard.";
+const IF_NOT_YOU = "If this wasn't you, sign in, disconnect Stripe on the Apps page, change your password, and delete the Field-27 key in your Stripe dashboard.";
 
 /**
  * A security change on record in the activity, and on the bell of every active owner, the person
@@ -846,7 +846,7 @@ export async function emailOwners(
   const { data: company } = await admin.from("companies").select("name, timezone, country").eq("id", companyId).maybeSingle();
   const companyName = company?.name ?? "your company";
   const when = new Date().toLocaleString(dateTag(company?.country), { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone: company?.timezone || "UTC" });
-  const text = `${note.title} in Crewtavo for ${companyName}.\n\nWho: ${note.who.full_name || note.who.email} (${note.who.email})\nWhen: ${when}\n${note.details}\n\n${note.ifNotYou}\n\n${appUrl(c)}${note.link}`;
+  const text = `${note.title} in Field-27 for ${companyName}.\n\nWho: ${note.who.full_name || note.who.email} (${note.who.email})\nWhen: ${when}\n${note.details}\n\n${note.ifNotYou}\n\n${appUrl(c)}${note.link}`;
   const { data: people } = await admin.from("profiles").select("email").in("user_id", ownerIds);
   for (const person of people ?? []) {
     if (!person.email) continue;

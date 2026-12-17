@@ -4,7 +4,7 @@
  * (apps/api/src/routes/signInCodes.ts). A right code comes back as a one-time sign-in token, redeemed
  * the way emailed sign-in links are (redeemEmailLink in lib/emailLink.ts). Unlike a link, this works
  * inside an app added to the Home Screen, which keeps its own sign-in. Texts come first; email is the
- * way in when this Crewtavo can't text, and for a sub with no phone on file when it can.
+ * way in when this Field-27 can't text, and for a sub with no phone on file when it can.
  */
 import { emailKey } from "@crewtavo/core/email";
 import { phoneDisplay, phoneE164 } from "@crewtavo/core/phone";
@@ -22,7 +22,7 @@ export type CodeWay = "text" | "email";
 
 /**
  * Where the sign-in with a code stands: typing the number or address, typing the code that went to
- * it (`address` as the API takes it, `sentAt` for the countdown), or this Crewtavo can't text.
+ * it (`address` as the API takes it, `sentAt` for the countdown), or this Field-27 can't text.
  */
 export type CodeStep = { step: "address" } | { step: "code"; address: string; sentAt: number } | { step: "off" };
 
@@ -34,14 +34,14 @@ export function afterAsking(answer: { sent: boolean }, address: string, now: num
 type CodeFeatures = Partial<Pick<AppConfig["features"], "sms" | "smsCodes" | "emailCodes" | "email">> | undefined;
 
 /**
- * Whether this Crewtavo texts sign-in codes at all, before anyone is known: its own Twilio account
+ * Whether this Field-27 texts sign-in codes at all, before anyone is known: its own Twilio account
  * or any company's (features.smsCodes). A server from before companies had their own says only `sms`.
  */
 const textsCodes = (features: CodeFeatures) => Boolean(features?.smsCodes ?? features?.sms);
 
 /**
- * What the sign-in page offers someone on a new phone: a code by text, by email (this Crewtavo can't
- * text but can email), or asking the office. It goes by the whole Crewtavo, since nobody is known yet.
+ * What the sign-in page offers someone on a new phone: a code by text, by email (this Field-27 can't
+ * text but can email), or asking the office. It goes by the whole Field-27, since nobody is known yet.
  */
 export function newPhoneOffer(features: CodeFeatures): CodeWay | "ask_office" {
   if (textsCodes(features)) return "text";
@@ -54,7 +54,7 @@ export const emailInstead = (features: CodeFeatures) => Boolean(textsCodes(featu
 /**
  * The links under the sign-in form for someone on a new phone, first one first: a code by text and,
  * when email codes go out too, a smaller one by email for a sub with no phone on file; a code by email
- * alone when this Crewtavo can't text; or, with neither, asking the office.
+ * alone when this Field-27 can't text; or, with neither, asking the office.
  */
 export function newPhoneOffers(features: CodeFeatures): Array<{ way: CodeWay; label: string }> | "ask_office" {
   const offer = newPhoneOffer(features);
@@ -65,9 +65,9 @@ export function newPhoneOffers(features: CodeFeatures): Array<{ way: CodeWay; la
 }
 
 /**
- * How a signed-in sub gets back in on a new phone: by text when this Crewtavo texts and their record
+ * How a signed-in sub gets back in on a new phone: by text when this Field-27 texts and their record
  * has a number codes go to, and by email when their company's email goes out (its own mailbox, or this
- * Crewtavo's sender) and their record has an email. A session's features are already its company's
+ * Field-27's sender) and their record has an email. A session's features are already its company's
  * (companyFeatures in lib/api.ts). With neither, they need a new link from the office.
  */
 export const subCodeWays = (features: CodeFeatures, sub: Pick<SubLogin, "has_phone" | "has_email"> | null | undefined) => ({
@@ -100,8 +100,8 @@ export function homeScreenSignInNote(features: CodeFeatures, sub: Pick<SubLogin,
 /** Shown with t(), as the next two are. */
 export const ASK_THE_OFFICE = msg("On a new phone? Ask the office to text you a new sign-in link.");
 
-/** After asking for a code on a Crewtavo that can't text (the API's { sent: false, reason: "sms_off" }). */
-export const TEXTING_OFF = msg("This Crewtavo isn't set up to send texts yet. On a new phone? Ask the office to text you a new sign-in link.");
+/** After asking for a code on a Field-27 that can't text (the API's { sent: false, reason: "sms_off" }). */
+export const TEXTING_OFF = msg("This Field-27 isn't set up to send texts yet. On a new phone? Ask the office to text you a new sign-in link.");
 
 /** Under the code: what to do when nothing comes, since the answer never says whether the number or address has a sign-in. */
 export const NOTHING_CAME: Record<CodeWay, string> = {
@@ -112,17 +112,17 @@ export const NOTHING_CAME: Record<CodeWay, string> = {
 /** The sub's Profile → Signing in: how to get back in on a new phone. */
 export function signingInNote(companyName: string, ways: CodeWays): string {
   const company = companyName;
-  if (ways.text && ways.email) return t("There's no password. You stay signed in on this phone until you sign out. On a new phone, open Crewtavo and tap Get a sign-in code by text. We'll text a code to the number {company} has for you. No number on file? Tap Get a code by email instead, and we'll email one to the address they have. If no code comes, ask {company} for a new sign-in link.", { company });
-  if (ways.text) return t("There's no password. You stay signed in on this phone until you sign out. On a new phone, open Crewtavo and tap Get a sign-in code by text. We'll text a code to the number {company} has for you. If no code comes, ask {company} for a new sign-in link.", { company });
-  if (ways.email) return t("There's no password. You stay signed in on this phone until you sign out. On a new phone, open Crewtavo and tap Get a sign-in code by email. We'll email a code to the address {company} has for you. If no code comes, ask {company} for a new sign-in link.", { company });
+  if (ways.text && ways.email) return t("There's no password. You stay signed in on this phone until you sign out. On a new phone, open Field-27 and tap Get a sign-in code by text. We'll text a code to the number {company} has for you. No number on file? Tap Get a code by email instead, and we'll email one to the address they have. If no code comes, ask {company} for a new sign-in link.", { company });
+  if (ways.text) return t("There's no password. You stay signed in on this phone until you sign out. On a new phone, open Field-27 and tap Get a sign-in code by text. We'll text a code to the number {company} has for you. If no code comes, ask {company} for a new sign-in link.", { company });
+  if (ways.email) return t("There's no password. You stay signed in on this phone until you sign out. On a new phone, open Field-27 and tap Get a sign-in code by email. We'll email a code to the address {company} has for you. If no code comes, ask {company} for a new sign-in link.", { company });
   return t("There's no password. You stay signed in on this phone until you sign out. On a new phone, ask {company} to text you a new sign-in link.", { company });
 }
 
 /** The "Sign out?" question a sub is asked first, since there's no password: how they get back in. */
 export function signOutNote(companyName: string, ways: CodeWays): string {
-  if (ways.text && ways.email) return t("There's no password. To get back in, open Crewtavo and get a sign-in code by text or by email.");
-  if (ways.text) return t("There's no password. To get back in, open Crewtavo and tap Get a sign-in code by text.");
-  if (ways.email) return t("There's no password. To get back in, open Crewtavo and tap Get a sign-in code by email.");
+  if (ways.text && ways.email) return t("There's no password. To get back in, open Field-27 and get a sign-in code by text or by email.");
+  if (ways.text) return t("There's no password. To get back in, open Field-27 and tap Get a sign-in code by text.");
+  if (ways.email) return t("There's no password. To get back in, open Field-27 and tap Get a sign-in code by email.");
   return t("There's no password. To get back in, ask {company} to text you a new sign-in link.", { company: companyName });
 }
 
@@ -156,7 +156,7 @@ const WHOLE_CODE = new RegExp(`(?<![0-9])[0-9]{${SIGN_IN_CODE_DIGITS}}(?![0-9])`
 
 /**
  * The code from what was typed or pasted. The whole text or email pasted in ("123456 is your sign-in
- * code…", or "…sign in to A1 Roofing on Crewtavo:" and the code on its own line) gives the 6 digits
+ * code…", or "…sign in to A1 Roofing on Field-27:" and the code on its own line) gives the 6 digits
  * that stand on their own, so a company name's digits aren't taken for the code's. Otherwise its
  * digits, at most 6, so "123 456" or "123-456" works too.
  */
@@ -193,7 +193,7 @@ export const resendLabel = (seconds: number) => (seconds > 0 ? t("Send a new cod
  */
 export const codeProblem = (error: unknown) => (error instanceof Error && error.message ? translateError(getLocale(), error.message) : t("Something went wrong. Try again."));
 
-/** Texts a code to the number, if it belongs to a sub's sign-in. `sent` is false when this Crewtavo can't text. */
+/** Texts a code to the number, if it belongs to a sub's sign-in. `sent` is false when this Field-27 can't text. */
 export const askForCode = (phone: string) => api.post<{ sent: boolean; reason?: string }>("/auth/text-code", { phone });
 
 /** Emails a code to the address, if it's the one the office keeps for a sub's sign-in. Always `sent`, either way. */

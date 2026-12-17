@@ -89,11 +89,11 @@ describe("what's on for a business", () => {
     expect(companyFeatures(off, {}).sms).toBe(false);
     // The server's account texts for every business that hasn't connected its own.
     expect(companyFeatures({ ...off, sms: true }, { sms_connected: false }).sms).toBe(true);
-    // Whether the sign-in page offers a code by text is the whole Crewtavo's, as for email.
+    // Whether the sign-in page offers a code by text is the whole Field-27's, as for email.
     expect(companyFeatures({ ...off, smsCodes: true }, {})).toMatchObject({ sms: false, smsCodes: true });
   });
 
-  it("keeps whether a sub can get a sign-in code by email, which is for the whole Crewtavo", () => {
+  it("keeps whether a sub can get a sign-in code by email, which is for the whole Field-27", () => {
     expect(companyFeatures({ ...off, emailCodes: true }, {}).emailCodes).toBe(true);
     expect(companyFeatures({ ...off, emailCodes: false }, { email_connected: true })).toMatchObject({ emailCodes: false, email: true });
   });

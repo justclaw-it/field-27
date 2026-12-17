@@ -1,18 +1,18 @@
 /**
  * The instance's own web address (Settings → Web address): what the screen and the API share.
- * An owner picks an address like crm.theirbusiness.com; Crewtavo adds it on Railway (or says what
+ * An owner picks an address like crm.theirbusiness.com; Field-27 adds it on Railway (or says what
  * to do elsewhere), checks the DNS records as they go in, and switches APP_URL over once the new
  * address answers. DNS provider instructions live in dns.ts.
  */
 
 export type AddressPlatform = "railway" | "compose" | "server";
 
-/** waiting: records going in / Railway verifying. switching: APP_URL is changing and Crewtavo restarting. */
+/** waiting: records going in / Railway verifying. switching: APP_URL is changing and Field-27 restarting. */
 export type AddressStatus = "waiting" | "switching" | "done" | "failed";
 
 export interface DnsRecordCheck {
   type: "CNAME" | "TXT" | "A" | "AAAA";
-  /** Why it's there: sends visitors to Crewtavo, or proves to Railway the domain is theirs. */
+  /** Why it's there: sends visitors to Field-27, or proves to Railway the domain is theirs. */
   purpose: "route" | "verify";
   /** The full name, e.g. app.example.com or _railway-verify.app.example.com. */
   name: string;
@@ -31,7 +31,7 @@ export interface DnsRecordCheck {
 export interface AddressChange {
   domain: string;
   status: AddressStatus;
-  /** Crewtavo has Railway access and will finish the switch itself. */
+  /** Field-27 has Railway access and will finish the switch itself. */
   automatic: boolean;
   started_at: string;
   updated_at: string;
@@ -42,20 +42,20 @@ export interface AddressChange {
   zone: string | null;
   provider: string | null;
   records: DnsRecordCheck[];
-  /** Railway's HTTPS certificate for the address, when Crewtavo can see it. */
+  /** Railway's HTTPS certificate for the address, when Field-27 can see it. */
   certificate: "pending" | "issued" | "failed" | null;
-  /** https://domain answers as this Crewtavo. */
+  /** https://domain answers as this Field-27. */
   reachable: boolean;
   /** APP_URL is already the new address. */
   live: boolean;
 }
 
 export interface AddressOverview {
-  /** The address Crewtavo uses in links and emails (APP_URL). */
+  /** The address Field-27 uses in links and emails (APP_URL). */
   current: string | null;
   platform: AddressPlatform;
   railway: {
-    /** Crewtavo holds Railway access for this project right now. */
+    /** Field-27 holds Railway access for this project right now. */
     connected: boolean;
     /** Login with Railway can be offered (false once Railway refused to register this instance). */
     oauth: boolean;
@@ -67,7 +67,7 @@ export interface AddressOverview {
     /** Why the last Railway sign-in didn't work, until one does. */
     error: string | null;
     /**
-     * Domains on the crewtavo service in Railway that Crewtavo doesn't use yet, such as one just
+     * Domains on the crewtavo service in Railway that Field-27 doesn't use yet, such as one just
      * bought there: Railway runs their DNS, so switching needs no records. Empty unless connected.
      */
     domains: Array<{ domain: string; verified: boolean; certificate: "pending" | "issued" | "failed" }>;
@@ -77,7 +77,7 @@ export interface AddressOverview {
   change: AddressChange | null;
 }
 
-/** POST /api/address/check: what Crewtavo can tell about an address before starting. */
+/** POST /api/address/check: what Field-27 can tell about an address before starting. */
 export interface AddressCheck {
   domain: string;
   zone: string | null;
@@ -105,11 +105,11 @@ export interface DnsProvider {
   /** How the provider's Name/Host box works, e.g. "GoDaddy adds your domain itself: type just app". */
   hostNote: string | null;
   rootCname: boolean;
-  /** Anything worth knowing, e.g. Cloudflare's proxy. Shown through providerNote (dns.ts), which words it for where Crewtavo runs. */
+  /** Anything worth knowing, e.g. Cloudflare's proxy. Shown through providerNote (dns.ts), which words it for where Field-27 runs. */
   note?: string;
 }
 
-// Core builds without DOM or Node types; every runtime Crewtavo runs in has URL.
+// Core builds without DOM or Node types; every runtime Field-27 runs in has URL.
 declare const URL: new (input: string) => { hostname: string; username: string; password: string; port: string };
 
 const RAILWAY_HOSTS = /(^|\.)(railway\.app|railway\.internal|rlwy\.net)$/;
@@ -154,7 +154,7 @@ export function addressProblem(domain: string): string | null {
 }
 
 /**
- * The name Crewtavo goes on in front of the business's domain: crm.theirbusiness.com. A name under
+ * The name Field-27 goes on in front of the business's domain: crm.theirbusiness.com. A name under
  * the domain leaves their website and email at the domain itself as they are.
  */
 export const ADDRESS_PREFIX = "crm";

@@ -1,12 +1,12 @@
 /**
- * Usage reports: once a day each business on a Crewtavo server sends crewtavo.com an anonymous
- * report of which parts of Crewtavo it uses and where people ran into problems, so the next
+ * Usage reports: once a day each business on a Field-27 server sends crewtavo.com an anonymous
+ * report of which parts of Field-27 it uses and where people ran into problems, so the next
  * version can fix what trips people up (apps/api/src/services/usageReports.ts sends it; the
  * website's Worker keeps it). It's on unless the owner turns it off in Settings → Your data, or the
  * server sets CREWTAVO_USAGE_REPORTS=off. https://crewtavo.com/docs/hosting/usage-reports/ lists
  * every field.
  *
- * Everything in it is a yes or no, a range, a name Crewtavo itself chose (an app, a screen's
+ * Everything in it is a yes or no, a range, a name Field-27 itself chose (an app, a screen's
  * address with its ids taken out), or a count. Never a name, client, address, amount, message,
  * note, IP address, error message or stack trace: buildUsageReport only takes values of those kinds,
  * and cuts anything long.
@@ -19,7 +19,7 @@ export const USAGE_REPORTS_DOCS = "https://crewtavo.com/docs/hosting/usage-repor
 export const USAGE_NOTICE_DAYS = 7;
 
 /**
- * Crewtavo's own error tracker (Sentry): where a released server sends its errors, and the web app's,
+ * Field-27's own error tracker (Sentry): where a released server sends its errors, and the web app's,
  * under the same consent as the usage report (errorReportsOn), unless the server sends them to its
  * own (CREWTAVO_SENTRY_DSN). Each event is scrubbed (privacy.ts scrubEvent) and has the server's web
  * address taken out (anonymizeEvent). A DSN only lets errors be sent, and is meant to be public.
@@ -204,7 +204,7 @@ export function noticeWaitOver(settings: UsageReportSettings, now: Date): boolea
 }
 
 /**
- * Whether the businesses on a server let its errors go to Crewtavo (ERROR_REPORTS): none of their
+ * Whether the businesses on a server let its errors go to Field-27 (ERROR_REPORTS): none of their
  * owners turned reports off, and each was asked during setup or was told on the bell a week ago, as
  * for the usage report. A server with no business yet (its first-run setup) sends them.
  */

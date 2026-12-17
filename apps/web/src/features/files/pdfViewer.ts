@@ -3,7 +3,7 @@
  * is opened in the file viewer. The viewer module reads pdf.js from globalThis.pdfjsLib the moment it
  * loads, so that's set first.
  *
- * Its stylesheet also styles pdf.js's full app, under class names Crewtavo uses for its own things
+ * Its stylesheet also styles pdf.js's full app, under class names Field-27 uses for its own things
  * (.dialog, .sidebar), and sets the page's color scheme to follow the device. Put on the page as is,
  * it would restyle every dialog and the sidebar for the rest of the visit, so those rules are taken
  * out of it first.
@@ -35,7 +35,7 @@ export function loadPdfViewer(): Promise<PdfKit> {
 
 /**
  * Rules for parts of pdf.js's app the file viewer doesn't use (its dialogs, sidebars, menus and
- * buttons), several under the same class names as Crewtavo's own.
+ * buttons), several under the same class names as Field-27's own.
  */
 const FOREIGN = /(?:^|[\s,>+~(])(?:\.dialog|\.sidebar|\.toggle-button|\.messageBar|\.popupMenu|\.primaryButton|\.secondaryButton|\.treeView|\.newBadge|button\.hasPopupMenu|#outerContainer|#viewsManager)(?![\w-])/;
 

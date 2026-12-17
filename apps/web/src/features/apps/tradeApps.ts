@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Paving, Roofing, Snow and Inventory on their Apps pages: Install turns the section on, and
+ * Field-27 - Paving, Roofing, Snow and Inventory on their Apps pages: Install turns the section on, and
  * Uninstall takes it out of the sidebar and keeps everything (POST /api/paving/enabled and
  * /api/roofing/enabled, /api/snow/enabled and /api/inventory/enabled, public.trade_app_set_enabled). Any business can have either or both: the
  * trade only picks starter prices and terms.

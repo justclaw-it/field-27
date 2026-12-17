@@ -34,7 +34,7 @@ const teamScope = (c: Context<AppEnv>): TeamScope => ({ db: c.var.db, env: c.env
 /**
  * What the web app's Google Drive picker needs, all of it public: the OAuth client it signs in with,
  * the browser key, and the Google Cloud project's number (a client ID starts with it), which lets
- * Crewtavo read the files people pick. Null until GOOGLE_CLIENT_ID and GOOGLE_PICKER_API_KEY are set.
+ * Field-27 read the files people pick. Null until GOOGLE_CLIENT_ID and GOOGLE_PICKER_API_KEY are set.
  */
 function googlePicker(env: Env): { clientId: string; apiKey: string; appId: string } | null {
   const appId = env.GOOGLE_CLIENT_ID?.match(/^\d+/)?.[0];
@@ -46,7 +46,7 @@ function googlePicker(env: Env): { clientId: string; apiKey: string; appId: stri
 account.get("/config", async (c) =>
   c.json(
     {
-      // In a Crewtavo instance this server is the gateway, so the browser uses its own address ("").
+      // In a Field-27 instance this server is the gateway, so the browser uses its own address ("").
       supabaseUrl: c.env.CREWTAVO_GATEWAY ? "" : c.env.SUPABASE_URL,
       supabaseKey: publishableKey(c.env),
       singleCompany: c.env.CREWTAVO_SINGLE_COMPANY === "1",
@@ -59,7 +59,7 @@ account.get("/config", async (c) =>
       // Google sign-in app. Null when it isn't set up.
       googlePicker: googlePicker(c.env),
       turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? null,
-      // Error reporting for the web app: the server's own, or Crewtavo's, anonymously, as the owners
+      // Error reporting for the web app: the server's own, or Field-27's, anonymously, as the owners
       // allow (lib/monitoring.ts). DSNs are meant to be public.
       sentry: webSentry(c.env),
       features: {
@@ -68,7 +68,7 @@ account.get("/config", async (c) =>
         email: emailConfigured(c.env),
         sms: smsConfigured(c.env),
         // Whether the sign-in page offers a sub a sign-in code by email (services/signInCodes.ts): the
-        // way in when this Crewtavo can't text, and the one for a sub with no phone on file when it can.
+        // way in when this Field-27 can't text, and the one for a sub with no phone on file when it can.
         emailCodes: await emailCodesOffered(c.env),
         // And a code by text: with the server's Twilio account, or any company's own (the same service).
         smsCodes: await textCodesOffered(c.env),
@@ -139,7 +139,7 @@ account.get("/me", requireUser, async (c) => {
       ]).then(([apps, terms, railway]) => [must(apps), must(terms), must(railway)] as const)
     : [[], [], []];
   const withMailbox = new Set(connected.filter((r) => r.provider === "email").map((r) => r.company_id));
-  // A key of the company's own for Crewtavo's AI: Claude's or OpenAI's (services/ai.ts).
+  // A key of the company's own for Field-27's AI: Claude's or OpenAI's (services/ai.ts).
   const withAiKey = new Set(connected.filter((r) => r.provider === "anthropic" || r.provider === "chatgpt").map((r) => r.company_id));
   const withFal = new Set(connected.filter((r) => r.provider === "fal").map((r) => r.company_id));
   // (One connected with its Account SID: a key saved the old way never sent anything.) Or its Quo number.
@@ -194,7 +194,7 @@ account.get("/me", requireUser, async (c) => {
 });
 
 /**
- * Whether this is a sign-in Crewtavo made for this sub, and nobody's sign-in elsewhere (`ours` in
+ * Whether this is a sign-in Field-27 made for this sub, and nobody's sign-in elsewhere (`ours` in
  * services/subAccess.ts): codes go only to those, and notices go to the office's record for them.
  */
 const ownSignIn = (appMetadata: unknown, companyId: string, subId: string, memberships: ReadonlyArray<{ company_id: string }>) =>
@@ -297,12 +297,12 @@ account.post("/companies", requireUser, async (c) => {
   const { data: mine, error: mineError } = await adminClient(c.env).from("memberships").select("role").eq("user_id", c.var.userId);
   if (mineError) throw dbError(mineError);
   if (isSubLogin(c.var.appMetadata) && !mine?.some((m) => m.role !== "subcontractor")) {
-    throw new HttpError(403, "This sign-in is for your work with another business. To run your own business on Crewtavo, use a different email address.");
+    throw new HttpError(403, "This sign-in is for your work with another business. To run your own business on Field-27, use a different email address.");
   }
-  // A Crewtavo instance belongs to one business; everyone after the owner joins it by invite.
+  // A Field-27 instance belongs to one business; everyone after the owner joins it by invite.
   if (c.env.CREWTAVO_SINGLE_COMPANY === "1") {
     const { data: existing } = await adminClient(c.env).from("companies").select("id").limit(1);
-    if (existing?.length) throw new HttpError(403, "This Crewtavo already has a business. Ask its owner to invite you.");
+    if (existing?.length) throw new HttpError(403, "This Field-27 already has a business. Ask its owner to invite you.");
   }
   let preset: TradePreset;
   try {
@@ -763,7 +763,7 @@ async function photoTarget(c: Context<AppEnv>): Promise<string> {
   // Their photo is their account's, in every business they're in: one that isn't only this one's isn't this company's to change (as with reset links, routes/recovery.ts).
   const elsewhere = await adminClient(c.env).from("memberships").select("company_id").eq("user_id", parsed.data).neq("company_id", companyId).limit(1);
   if (elsewhere.error) throw dbError(elsewhere.error);
-  if (elsewhere.data.length) throw new HttpError(403, "This person also uses Crewtavo with another business, so they change their own photo.");
+  if (elsewhere.data.length) throw new HttpError(403, "This person also uses Field-27 with another business, so they change their own photo.");
   return parsed.data;
 }
 
@@ -792,7 +792,7 @@ account.post("/team/:userId/invite-link", requireUser, requireCompany(ADMINS, "t
   if (invite.status !== "pending") {
     throw invite.status === "joined"
       ? new HttpError(400, "They've already set up their account. If they can't get in, use Reset password.")
-      : new HttpError(403, "This person also uses Crewtavo with another business, so they need to use Forgot password on the sign-in screen.");
+      : new HttpError(403, "This person also uses Field-27 with another business, so they need to use Forgot password on the sign-in screen.");
   }
 
   const link = await welcomeLink(c.env, appUrl(c), invite.email);
@@ -860,7 +860,7 @@ async function emailSignInLink(env: Env, home: string, email: string, kind: "rec
     }
   }
   if (!sender && emailConfigured(env)) {
-    sender = { id: null, name: onlyCompany?.name ?? "Crewtavo", email: onlyCompany?.email ?? null };
+    sender = { id: null, name: onlyCompany?.name ?? "Field-27", email: onlyCompany?.email ?? null };
   }
   if (!sender) {
     const fallback = kind === "recovery"
@@ -877,8 +877,8 @@ async function emailSignInLink(env: Env, home: string, email: string, kind: "rec
   }
   const link = await emailAuthLink(env, data.properties.hashed_token, kind);
   const text = kind === "recovery"
-    ? `Someone asked to reset the password for your ${sender.name} account on Crewtavo. Choose a new password here:\n\n${link}\n\nIf that wasn't you, ignore this email. Your password stays the same.`
-    : `Here's your link to sign in to ${sender.name} on Crewtavo. It works once and expires soon:\n\n${link}\n\nIf you didn't ask for it, ignore this email.`;
+    ? `Someone asked to reset the password for your ${sender.name} account on Field-27. Choose a new password here:\n\n${link}\n\nIf that wasn't you, ignore this email. Your password stays the same.`
+    : `Here's your link to sign in to ${sender.name} on Field-27. It works once and expires soon:\n\n${link}\n\nIf you didn't ask for it, ignore this email.`;
   const message = { to: email, subject: kind === "recovery" ? `Reset your ${sender.name} password` : `Your ${sender.name} sign-in link`, ...renderEmail({ companyName: sender.name, text }), replyTo: sender.email ?? undefined, fromName: sender.name };
   let result = await sendEmail(env, message, sender.id, { adminAccount });
   // The company mailbox didn't take it: the install's own email still can (Supabase's mailer can't

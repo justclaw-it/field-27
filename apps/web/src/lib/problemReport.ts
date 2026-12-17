@@ -11,7 +11,8 @@ import { scrubText } from "@crewtavo/core/privacy";
 import { screenOf } from "@crewtavo/core/usageReport";
 import { activeCompany, api } from "./api";
 
-const ISSUES = "https://github.com/jviars/crewtavo/issues/new";
+/** Two7 Design support for business owners and admins. */
+export const SUPPORT_EMAIL = "mike@two7.design";
 /** GitHub fills a form from the address, which has a limit of its own: leave room for the rest. */
 const MAX_LOGS = 3000;
 
@@ -41,11 +42,19 @@ export function bugReportUrl(details: ProblemDetails = {}, agent = typeof naviga
   if (device) params.device = device;
   if (details.error) {
     params.title = `Something went wrong on ${screen ?? "a screen"}`;
-    params.what = `Crewtavo showed "Something went wrong" on the ${screen ?? ""} screen.\n\nWhat I was doing just before:\n`;
+    params.what = `Field-27 showed "Something went wrong" on the ${screen ?? ""} screen.\n\nWhat I was doing just before:\n`;
     const logs = [screen && `Screen: ${screen}`, details.at && `Time: ${details.at.toISOString()}`, scrubText(details.error)].filter(Boolean).join("\n");
     params.logs = logs.length > MAX_LOGS ? `${logs.slice(0, MAX_LOGS)}\n[cut]` : logs;
   }
-  return `${ISSUES}?${new URLSearchParams(params)}`;
+  // Field-27: problem reports go to Two7 Design support by email, not to a public GitHub issue.
+  const subject = params.title ?? "Field-27 problem report";
+  const body = [
+    params.what ?? "What happened:\n",
+    params.version && `Version: ${params.version}`,
+    params.device && `Device: ${params.device}`,
+    params.logs && `\n${params.logs}`,
+  ].filter(Boolean).join("\n");
+  return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 /** The release this server runs ("0.5.75"), or "" when it can't be read. */

@@ -1,5 +1,5 @@
 /**
- * Crewtavo's service worker.
+ * Field-27's service worker.
  *   - Push: shows notifications sent by the server (schedule changes, client messages...) and opens
  *     the right screen when one is tapped.
  *   - Offline (production builds, registered as /sw.js?cache=1): the app itself opens with no
@@ -13,7 +13,7 @@
  *     one is new.
  *   - Updates waiting: the app sends the crew's queued changes while it's on the screen
  *     (src/lib/offline.ts). Where there's Background Sync (Android), it asks to hear when the phone
- *     has signal; if Crewtavo isn't on the screen then, a notification says how many are waiting
+ *     has signal; if Field-27 isn't on the screen then, a notification says how many are waiting
  *     and opens the app.
  */
 // A new name empties what older versions kept (stored pictures, before /storage/ was left out). It
@@ -41,7 +41,7 @@ const NAVIGATE_WAIT = 4000;
 /** Where the page that old files were last cleared for is noted (pruneAssets). */
 const PRUNED_FOR = "/pruned-for";
 const ours = (w) => new URL(w.url).origin === self.location.origin;
-/** A window running Crewtavo itself, which sends the crew's queued updates. */
+/** A window running Field-27 itself, which sends the crew's queued updates. */
 const appWindow = (w) => ours(w) && !CLIENT_PAGES.test(new URL(w.url).pathname);
 
 self.addEventListener("install", (event) => {
@@ -108,7 +108,7 @@ self.addEventListener("fetch", (event) => {
 
 /**
  * A page where a script, stylesheet or picture was asked for: never kept in its place. Kept, it
- * would be handed back for good, and that screen would say "Crewtavo was updated. Reload" until the
+ * would be handed back for good, and that screen would say "Field-27 was updated. Reload" until the
  * phone's site data was cleared.
  */
 const isPage = (response) => (response.headers.get("content-type") ?? "").includes("text/html");
@@ -196,7 +196,7 @@ async function pruneAssets(cache, loaded) {
 }
 
 self.addEventListener("push", (event) => {
-  let message = { title: "Crewtavo", body: "", link: "/", tag: undefined };
+  let message = { title: "Field-27", body: "", link: "/", tag: undefined };
   try {
     message = { ...message, ...event.data.json() };
   } catch {
@@ -220,7 +220,7 @@ self.addEventListener("notificationclick", (event) => {
     (async () => {
       const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       if (event.notification.tag === SYNC_TAG) {
-        // Updates waiting go out once Crewtavo is back on the screen, whatever it shows. Loading My day
+        // Updates waiting go out once Field-27 is back on the screen, whatever it shows. Loading My day
         // instead would lose what's only on that screen (a note typed, checklist answers not saved).
         const app = windows.find(appWindow);
         if (app) await app.focus();
@@ -243,12 +243,12 @@ self.addEventListener("notificationclick", (event) => {
   );
 });
 
-// Background Sync (Android): the phone has signal again and crew updates wait to be sent. Crewtavo
+// Background Sync (Android): the phone has signal again and crew updates wait to be sent. Field-27
 // sends them itself while it's on the screen, so then this fails on purpose: the browser tries it
 // again in a few minutes, in case the app is put away or closed by then. Put away (in a pocket,
 // behind another app), an action that was already waiting there waits to be back on the screen
 // (React Query carries on with a paused action only on a visible page); closed, it can't send.
-// Either way a notification says how many are waiting, and opening Crewtavo sends them. (One put
+// Either way a notification says how many are waiting, and opening Field-27 sends them. (One put
 // back from the phone's storage does go while put away; the app takes it off the count as it goes.)
 self.addEventListener("sync", (event) => {
   if (event.tag !== SYNC_TAG) return;
@@ -260,12 +260,12 @@ self.addEventListener("sync", (event) => {
       const onScreen = (w) => appWindow(w) && (w.visibilityState === "visible" || w.focused);
       if (windows.some(onScreen)) {
         if (event.lastChance) return;
-        throw new Error("Crewtavo is open on the screen: it sends them itself.");
+        throw new Error("Field-27 is open on the screen: it sends them itself.");
       }
       // In the app's language when it left its words (src/lib/offline.ts tellServiceWorker), else English.
       const words = await waitingWords();
-      await self.registration.showNotification("Crewtavo", {
-        body: words ? (waiting === 1 ? words.one : words.other.replace("{count}", String(waiting))) : `${waiting === 1 ? "1 update is" : `${waiting} updates are`} waiting to be sent. Open Crewtavo to send them.`,
+      await self.registration.showNotification("Field-27", {
+        body: words ? (waiting === 1 ? words.one : words.other.replace("{count}", String(waiting))) : `${waiting === 1 ? "1 update is" : `${waiting} updates are`} waiting to be sent. Open Field-27 to send them.`,
         tag: SYNC_TAG,
         icon: "/icon-192.png",
         badge: "/icon-192.png",

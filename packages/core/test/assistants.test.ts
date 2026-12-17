@@ -75,7 +75,7 @@ describe("assistant access", () => {
     // What clients pay is money too: the price list, job prices and extra work.
     for (const money of ["quotes", "invoices", "pay", "promos", "prices"] as const) expect(mayChange(access, money), money).toBe(false);
     expect(describeAssistantAccess(access)).toBe("Full access, no money");
-    expect(assistantRefusal("invoices", false, access)).toBe("This assistant can't change money: prices, quotes, invoices, payments, pay, promo codes or parts orders. To let it, give it Full access in Crewtavo, under Settings → AI assistants.");
+    expect(assistantRefusal("invoices", false, access)).toBe("This assistant can't change money: prices, quotes, invoices, payments, pay, promo codes or parts orders. To let it, give it Full access in Field-27, under Settings → AI assistants.");
     expect(assistantRefusal("prices", false, access)).toBe(MONEY_REFUSAL);
     expect(assistantRefusal("prices", true, { level: "read", areas: [] })).toMatch(/^This assistant can't change prices\./);
   });
@@ -197,7 +197,7 @@ describe("guides from Markdown", () => {
     expect(note.text).toBe("Gate code 4411\nPile snow west of the lot\nKeep the fire lane clear\nhttps://youtu.be/dQw4w9WgXcQ");
   });
 
-  it("shows an AI chat answer's links to Crewtavo's screens and its tables, and only there", () => {
+  it("shows an AI chat answer's links to Field-27's screens and its tables, and only there", () => {
     const answer = markdownToGuide("Free tomorrow:\n\n| Crew | After |\n|---|---|\n| [Marco](/jobs/1) | 1 pm |\n| Sam | **2 pm** |\n\nSee [the job](/jobs/1), not [this](//evil.test).", { chat: true });
     expect(answer.html).toBe(
       "<p>Free tomorrow:</p><table><thead><tr><th>Crew</th><th>After</th></tr></thead><tbody><tr><td><a href=\"/jobs/1\">Marco</a></td><td>1 pm</td></tr><tr><td>Sam</td><td><strong>2 pm</strong></td></tr></tbody></table>" +

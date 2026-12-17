@@ -1,8 +1,8 @@
 /**
  * App icons and the directory's cards (App-Directory.dc.html). Another company's app shows its own logo
- * on a white tile, like a phone's home screen (see assets/apps/README.md). An app built into Crewtavo
+ * on a white tile, like a phone's home screen (see assets/apps/README.md). An app built into Field-27
  * is one of a family in the logo's colors: its menu icon, filled, in the logo's amber on its navy, so
- * the nine read as Crewtavo's and can still be told apart at a glance. Flat: a hairline, no shadow.
+ * the nine read as Field-27's and can still be told apart at a glance. Flat: a hairline, no shadow.
  */
 import { Link } from "react-router-dom";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -27,7 +27,7 @@ import zohoLogo from "@/assets/apps/zoho.svg";
 import { APP_INFO, categoryName, infoFor, type AppRow } from "./catalog";
 import { dateLocale } from "@/lib/format";
 
-/** The apps built into Crewtavo, each with the icon its screen has in the menu (components/shell/nav.ts). */
+/** The apps built into Field-27, each with the icon its screen has in the menu (components/shell/nav.ts). */
 export const OWN_ICONS: Record<string, IconName> = {
   team_chat: "chat",
   website_analytics: "metrics",
@@ -105,8 +105,8 @@ export function AppIcon({ id, name, size = "md" }: { id: string; name: string; s
   );
 }
 
-/** An app's name where Crewtavo is already said around it: "Team Chat", not "Team Chat - Crewtavo". */
-export const shortName = (app: Pick<AppRow, "name">) => app.name.replace(/\s+-\s+Crewtavo$/, "");
+/** An app's name where Field-27 is already said around it: "Team Chat", not "Team Chat - Field-27". */
+export const shortName = (app: Pick<AppRow, "name">) => app.name.replace(/\s+-\s+Field-27$/, "");
 
 /** Installed (or how many calendars), or needs attention: said on the right of the app's row. */
 export function appState(app: AppRow, installed: boolean): { tone: "good" | "danger"; label: string } | null {

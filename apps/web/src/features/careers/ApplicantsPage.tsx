@@ -1,5 +1,5 @@
 /**
- * Applicants (Apps → Crewtavo - Careers): everyone who applied through the website's careers form,
+ * Applicants (Apps → Field-27 - Careers): everyone who applied through the website's careers form,
  * or that the office added (a walk-in, a call, a job board), newest first, with where each stands.
  */
 import { APPLICANT_STATUSES, FILE_ACCEPT, fileSize, OPEN_STATUSES } from "@crewtavo/core/careers";

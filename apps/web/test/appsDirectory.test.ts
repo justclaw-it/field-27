@@ -1,6 +1,6 @@
 /**
  * The Apps directory (features/apps/AppsPage.tsx, App-Directory.dc.html): what each app's row says
- * on its right, its name where Crewtavo is already said, and what the search finds.
+ * on its right, its name where Field-27 is already said, and what the search finds.
  */
 import { describe, expect, it } from "vitest";
 import { appState, OWN_ICONS, shortName } from "../src/features/apps/AppIcon";
@@ -30,8 +30,8 @@ describe("an app's row in the directory", () => {
     expect(appState(app({ calendar_errors: 1 }), false)?.tone).toBe("danger");
   });
 
-  it("drops \" - Crewtavo\" from a built-in app's name, under Built by Crewtavo", () => {
-    expect(shortName({ name: "Team Chat - Crewtavo" })).toBe("Team Chat");
+  it("drops \" - Field-27\" from a built-in app's name, under Built by Field-27", () => {
+    expect(shortName({ name: "Team Chat - Field-27" })).toBe("Team Chat");
     expect(shortName({ name: "Facebook & Instagram" })).toBe("Facebook & Instagram");
   });
 

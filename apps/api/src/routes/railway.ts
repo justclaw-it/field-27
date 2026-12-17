@@ -1,5 +1,5 @@
 /**
- * Crewtavo's connection to its own Railway project (services/railway.ts), made in setup or from
+ * Field-27's connection to its own Railway project (services/railway.ts), made in setup or from
  * Settings → Web address or Hosting.
  *   POST   /api/railway/connect   Login with Railway: returns Railway's consent page (password)
  *   GET    /api/railway/callback  Railway sends the browser back here
@@ -14,7 +14,7 @@
  *   POST   /api/railway/storage/move       move them into a Railway bucket, or carry on with a move waiting on Railway
  *   POST   /api/railway/storage/move-back  move them back to the volume
  * Only owners and admins, only in an instance on Railway. Connecting asks for the person's password,
- * as choosing a web address does (routes/address.ts): with Railway access Crewtavo switches its
+ * as choosing a web address does (routes/address.ts): with Railway access Field-27 switches its
  * address by itself, and the address is where every reset, invite and client link points. A sign-in
  * with the password in the last 10 minutes counts as having given it (freshPassword): in setup the
  * owner made their account and signed in moments before, and asking again reads as a mistake.
@@ -46,7 +46,7 @@ const COOKIE_PATH = "/api/railway";
 const callbackUrl = (base: string) => `${base}${COOKIE_PATH}/callback`;
 
 const onRailway = createMiddleware<AppEnv>(async (c, next) => {
-  if (c.env.CREWTAVO_SINGLE_COMPANY !== "1" || platformOf(c.env) !== "railway") throw new HttpError(404, "This Crewtavo doesn't run on Railway.");
+  if (c.env.CREWTAVO_SINGLE_COMPANY !== "1" || platformOf(c.env) !== "railway") throw new HttpError(404, "This Field-27 doesn't run on Railway.");
   await next();
 });
 const admins = [onRailway, requireUser, requireCompany(ADMINS, "settings")] as const;
@@ -84,7 +84,7 @@ railway.post("/railway/connect", ...admins, async (c) => {
   await confirmConnect(c, password);
   const admin = adminClient(c.env);
   const { data: company } = await admin.from("companies").select("name").eq("id", c.var.companyId).maybeSingle();
-  const client = await railwayClient(c.env, admin, c.var.companyId, callbackUrl(appUrl(c)), `Crewtavo for ${company?.name ?? "your business"}`).catch(plain);
+  const client = await railwayClient(c.env, admin, c.var.companyId, callbackUrl(appUrl(c)), `Field-27 for ${company?.name ?? "your business"}`).catch(plain);
   const { verifier, challenge } = await pkce();
   const nonce = randomId();
   const state = await signToken(c.env, { company: c.var.companyId, user: c.var.userId, purpose: "railway", return_to, nonce, exp: Math.floor(Date.now() / 1000) + 600 });
@@ -110,7 +110,7 @@ railway.get("/railway/callback", onRailway, async (c) => {
 
   const admin = adminClient(c.env);
   try {
-    const client = await railwayClient(c.env, admin, state.company, callbackUrl(appUrl(c)), "Crewtavo");
+    const client = await railwayClient(c.env, admin, state.company, callbackUrl(appUrl(c)), "Field-27");
     const access = await exchangeCode(client, query.code, verifier);
     await saveRailwayAccess(c.env, admin, state.company, state.user, access);
     forgetHosting();
@@ -145,7 +145,7 @@ railway.delete("/railway", ...admins, async (c) => {
   return c.json(await addressOverview(c.env, admin, c.var.companyId));
 });
 
-/** The largest file this Crewtavo takes, and raising it to 200 MB for plan sets (services/uploads.ts). */
+/** The largest file this Field-27 takes, and raising it to 200 MB for plan sets (services/uploads.ts). */
 railway.get("/railway/uploads", ...admins, async (c) => c.json(await uploadLimit(c.env, adminClient(c.env), c.var.companyId).catch(plain)));
 railway.post("/railway/uploads", ...admins, async (c) => c.json(await raiseUploadLimit(c.env, adminClient(c.env), c.var.companyId).catch(plain)));
 
@@ -168,7 +168,7 @@ railway.post("/railway/later", ...admins, async (c) => {
   return c.json({ ok: true });
 });
 
-/** Settings → Hosting: this Crewtavo's Railway usage, plan and trial (services/hosting.ts). */
+/** Settings → Hosting: this Field-27's Railway usage, plan and trial (services/hosting.ts). */
 railway.get("/railway/usage", ...admins, async (c) =>
   c.json(await hostingOverview(c.env, adminClient(c.env), c.var.companyId, { fresh: c.req.query("fresh") === "1" }).catch(plain)),
 );

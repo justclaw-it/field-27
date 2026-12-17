@@ -10,9 +10,9 @@
  * seen paused, so a paused account's attempts never reach GoTrue.
  *
  * An emailed link's token is a different matter. GoTrue makes it from the address and a 6-digit
- * code, so by itself it's no harder to guess than the code. Every link Crewtavo sends therefore
+ * code, so by itself it's no harder to guess than the code. Every link Field-27 sends therefore
  * carries this server's signature of the token (sealAuthToken), and a token only reaches GoTrue
- * with it (guardLink). Nothing else is redeemed here: not a code typed with an email (Crewtavo
+ * with it (guardLink). Nothing else is redeemed here: not a code typed with an email (Field-27
  * checks its own codes, services/signInCodes.ts), and not a link GoTrue's own mailer made.
  */
 import type { Env } from "../env";
@@ -51,10 +51,10 @@ export function authRoute(url: URL, prefix: string): string {
   return path.replace(/\/+/g, "/").replace(/\/$/, "").toLowerCase();
 }
 
-/** Auth's own emails (a reset, a sign-in link or code, another copy of one): Crewtavo sends its own. */
+/** Auth's own emails (a reset, a sign-in link or code, another copy of one): Field-27 sends its own. */
 const AUTH_MAIL = new Set(["/recover", "/otp", "/magiclink", "/resend"]);
 export const sendsAuthMail = (route: string) => AUTH_MAIL.has(route);
-export const NO_AUTH_MAIL = "Crewtavo sends sign-in links itself. Use Forgot password on the sign-in page.";
+export const NO_AUTH_MAIL = "Field-27 sends sign-in links itself. Use Forgot password on the sign-in page.";
 export const LINK_EXPIRED = "Email link is invalid or has expired";
 
 const signature = async (env: Env, tokenHash: string, type: string) => (await keyedHash(env, `auth-link/v1:${type}:${tokenHash}`)).slice(0, 40);

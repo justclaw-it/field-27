@@ -683,7 +683,7 @@ describe("storage limits at the gateway", () => {
     ] as const) {
       const res = await copy(path, bearer);
       expect(res.status, `${path} as ${bearer === ana ? "a person" : bearer ? "anon" : "nobody"}`).toBe(403);
-      expect((await res.json()).message).toBe("Crewtavo copies and moves stored files itself. Upload the file where you want it instead.");
+      expect((await res.json()).message).toBe("Field-27 copies and moves stored files itself. Upload the file where you want it instead.");
     }
     expect(reached).toEqual([]);
     expect((await copy("/storage/v1/object/copy", service)).status).toBe(200);
@@ -765,7 +765,7 @@ describe("a new password straight through Auth", () => {
     expect(JSON.parse((await res.json()).text)).toEqual({ data: { full_name: "Ana" } });
   });
 
-  it("wants 8 characters or more, as Crewtavo does, whatever Auth was set up with", async () => {
+  it("wants 8 characters or more, as Field-27 does, whatever Auth was set up with", async () => {
     const res = await put(session("recovery", 60), JSON.stringify({ password: "1234567" }));
     expect(res.status).toBe(422);
     expect((await res.json()).msg).toBe(PASSWORD_TOO_SHORT);

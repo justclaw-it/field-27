@@ -9,7 +9,7 @@ interface StripeInvoiceRow {
 /**
  * Made in Stripe and still open there: Stripe asks the client for all of it, so a payment is
  * recorded by marking it paid in Stripe, not here (the database refuses one too). One in a Stripe
- * account Crewtavo has since left isn't followed any more, so it doesn't count.
+ * account Field-27 has since left isn't followed any more, so it doesn't count.
  */
 export const paidInStripe = (rows: StripeInvoiceRow[]) =>
   rows.some((s) => s.origin === "stripe" && ["creating", "open", "processing"].includes(s.status) && !s.detached_at);
@@ -26,7 +26,7 @@ export const RECORD_IN_STRIPE =
 const CLEARING_DAYS = 30;
 
 /**
- * A bank payment on its way through Stripe, if any. `left` when it's in a Stripe account Crewtavo
+ * A bank payment on its way through Stripe, if any. `left` when it's in a Stripe account Field-27
  * has since left, so it won't show up here on its own; and past the days one can take, it has
  * cleared or bounced there, so it no longer counts (the Client Hub takes payments again).
  */
@@ -43,7 +43,7 @@ export function bankPayment<T extends StripeInvoiceRow>(rows: T[], now = Date.no
 export function bankPaymentNote(bank: { amount_due: number; processing_at?: string | null; left: boolean }, timeZone: string): string {
   const amount = formatMoneyCents(bank.amount_due);
   if (bank.left) {
-    return `A bank payment of ${amount} was still clearing in the Stripe account Crewtavo used before, so it won't show up here on its own. Check it in that Stripe account, and record it here once it clears.`;
+    return `A bank payment of ${amount} was still clearing in the Stripe account Field-27 used before, so it won't show up here on its own. Check it in that Stripe account, and record it here once it clears.`;
   }
   return `A bank payment of ${amount} for this invoice is on its way through Stripe${started(bank.processing_at, timeZone)}. It usually clears in a few business days and shows up here when it does. If you record another payment, the client may end up paying twice.`;
 }

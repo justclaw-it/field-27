@@ -4,7 +4,7 @@
  *
  *   - Texts: every text the number sent or got since the day picked (Quo's list, 50 at a time,
  *     newest first), on the timeline of the client whose number it was, marked as from Quo's
- *     history. Texts Crewtavo itself sent through Quo (quo_sent) are already there and are skipped.
+ *     history. Texts Field-27 itself sent through Quo (quo_sent) are already there and are skipped.
  *   - Calls, while calls are kept: each with Quo's summary and a voicemail's words.
  *   - Nobody is told and nothing is acted on: no STOP, no notices, no automations. A number that
  *     isn't a client's or a contact's is left in Quo and counted.
@@ -112,7 +112,7 @@ async function importTexts(env: Env, admin: Db, account: QuoAccount, state: QuoI
     }, fetcher);
     const items = (page.data ?? []).filter((m): m is QuoMessage & { id: string } => Boolean(m.id));
     const ids = items.map((m) => m.id);
-    // Already here: filed by the webhook, sent by Crewtavo, or brought in before.
+    // Already here: filed by the webhook, sent by Field-27, or brought in before.
     const [{ data: kept, error: keptError }, { data: ours, error: oursError }] = ids.length
       ? await Promise.all([
           admin.from("messages").select("external_id").eq("company_id", account.companyId).in("external_id", ids),

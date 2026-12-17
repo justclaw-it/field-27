@@ -265,7 +265,7 @@ describe("connecting it on the Apps page", () => {
     expect([res.status, (await res.json()).error]).toEqual([400, "Twilio takes your Account SID, Auth Token and number."]);
   });
 
-  it("points the number's incoming texts at this Crewtavo when asked", async () => {
+  it("points the number's incoming texts at this Field-27 when asked", async () => {
     const { state, connect } = fakeDb();
     await connect(ALDER, SID_A, "token-a-secret", "+15405550100");
     const t = twilio();
@@ -304,7 +304,7 @@ describe("sending a text", () => {
     ]);
   });
 
-  it("asks Twilio to report what became of a text kept on a timeline, where Twilio can reach this Crewtavo", async () => {
+  it("asks Twilio to report what became of a text kept on a timeline, where Twilio can reach this Field-27", async () => {
     const { connect } = fakeDb();
     await connect(ALDER, SID_A, "token-a-secret", "+15405550100");
     const t = twilio();

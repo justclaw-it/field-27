@@ -24,7 +24,7 @@ describe("a guide shared by link", () => {
   const page = readFileSync(new URL("../src/features/public/SharedGuidePage.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../src/features/kb/kb.module.css", import.meta.url), "utf8");
 
-  it("wears the business's color from the client kit (its navy when it has none), never Crewtavo's green", () => {
+  it("wears the business's color from the client kit (its navy when it has none), never Field-27's green", () => {
     expect(page).toContain("style={brandStyle(d?.company.color)}");
     expect(page).toContain("<ClientHeader");
     expect(page).not.toMatch(/#3b7d23/i);

@@ -1,6 +1,6 @@
 /**
  * An AI assistant's send_quote and send_invoice (assistant-tools/quotes.ts, invoices.ts): only to the
- * client and their contacts on file, in Crewtavo's usual words, and never the link itself, so text
+ * client and their contacts on file, in Field-27's usual words, and never the link itself, so text
  * it reads (a client's note, a website form) can't have it send anything anywhere else
  * (services/sales.ts assistantSendSchema and sendTo). The Data API is stubbed through fetch.
  */

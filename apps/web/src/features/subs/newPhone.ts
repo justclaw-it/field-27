@@ -1,15 +1,15 @@
 /**
  * How a sub with a sign-in gets back in on a new phone, for their Sign-in card (docs/subcontractors-plan.md
- * §7): a code by text to the number on their record (when this Crewtavo texts), a code by email to the
+ * §7): a code by text to the number on their record (when this Field-27 texts), a code by email to the
  * address on their record (when the company's email goes out), or, with neither, a new link from the office.
  */
 import { emailKey, isPlaceholderEmail } from "@crewtavo/core/email";
 import { phoneDisplay, phoneE164, textsCodesTo } from "@crewtavo/core/phone";
 
 export interface NewPhoneInput {
-  /** This Crewtavo texts. */
+  /** This Field-27 texts. */
   sms: boolean;
-  /** The company's email goes out: its own mailbox, or this Crewtavo's sender. */
+  /** The company's email goes out: its own mailbox, or this Field-27's sender. */
   email: boolean;
   phone: string | null | undefined;
   emailAddress: string | null | undefined;

@@ -6,7 +6,7 @@
  *
  * Previews are kept for each business in chat_link_previews (a week; a day for a page with nothing
  * to show), which only the server reads and writes. Asking for pages not kept yet is limited for
- * each person. Links to this Crewtavo's own records get their cards in the browser instead, read
+ * each person. Links to this Field-27's own records get their cards in the browser instead, read
  * with the viewer's own access (features/chat/LinkCards.tsx).
  */
 import { messageLinks } from "@crewtavo/core/chatContent";
@@ -36,7 +36,7 @@ chatLinks.get("/chat/preview", requireUser, requireCompany(), async (c) => {
   const message = await messageById(db, query.message);
   if (message.deleted_at || !messageLinks(message.body).includes(query.url)) throw new HttpError(404, "That link isn't in this message.");
   const url = previewable(query.url);
-  // Crewtavo's own pages aren't read from outside: records get cards of their own.
+  // Field-27's own pages aren't read from outside: records get cards of their own.
   if (!url || url.origin === new URL(appUrl(c)).origin) return c.json({ preview: null });
 
   const admin = adminClient(c.env);

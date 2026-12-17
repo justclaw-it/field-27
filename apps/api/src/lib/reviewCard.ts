@@ -2,7 +2,7 @@
  * A 4 or 5-star review as a square picture for the business's social pages (docs/marketing-plan.md,
  * phase E): the stars, the review's words set to fit, the reviewer's first name and last initial, and
  * the business's logo (on a white plate, since logos are made for light backgrounds) or its name, in
- * its brand colour or Crewtavo's. "Google review" is written out, without Google's logo.
+ * its brand colour or Field-27's. "Google review" is written out, without Google's logo.
  *
  * Drawn as SVG and turned into pixels by resvg in WebAssembly (@resvg/resvg-wasm, MPL-2.0) with the
  * Figtree font (OFL-1.1), then into a JPEG by the photo work's WebAssembly (lib/photos.ts): nothing

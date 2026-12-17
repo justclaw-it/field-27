@@ -75,7 +75,7 @@ describe("error reporting", () => {
   });
 });
 
-describe("error reports to Crewtavo's own tracker", () => {
+describe("error reports to Field-27's own tracker", () => {
   const released = { ...env, CREWTAVO_VERSION: "0.5.76", APP_URL: "https://ops.joesplumbing.com" } as Env;
 
   it("are what a released server without its own tracker sends, and nothing else does", () => {
@@ -83,7 +83,7 @@ describe("error reports to Crewtavo's own tracker", () => {
     for (const off of [{ CREWTAVO_USAGE_REPORTS: "off" }, { CREWTAVO_DEMO: "1" }, { CREWTAVO_VERSION: "dev" }, { CREWTAVO_VERSION: undefined }]) {
       expect(sentryOptions({ ...released, ...off } as Env)).toBeUndefined();
     }
-    // Its own tracker instead: none go to Crewtavo.
+    // Its own tracker instead: none go to Field-27.
     expect(sentryOptions({ ...released, CREWTAVO_SENTRY_DSN: "https://public@errors.example.com/1" })!.dsn).toBe("https://public@errors.example.com/1");
   });
 

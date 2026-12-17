@@ -35,7 +35,7 @@ describe("each day's bar", () => {
     ]);
   });
 
-  it("clips an entry to the window and marks a clock Crewtavo stopped until it's approved", () => {
+  it("clips an entry to the window and marks a clock Field-27 stopped until it's approved", () => {
     const [seg] = daySegments([entry({ start: 4, end: 8, auto_stopped_at: at(8) })], DAY, { from: 6, to: 18 }, DAY);
     expect(seg).toMatchObject({ left: 0, width: 2 / 12, stopped: true });
     const [approved] = daySegments([entry({ start: 4, end: 8, auto_stopped_at: at(8), approved_at: at(9) })], DAY, { from: 6, to: 18 }, DAY);

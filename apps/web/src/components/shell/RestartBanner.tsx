@@ -1,5 +1,5 @@
 /**
- * While Crewtavo restarts (a deploy, or Railway bringing it back), the proxy in front of it answers
+ * While Field-27 restarts (a deploy, or Railway bringing it back), the proxy in front of it answers
  * 502, 503 or 504 (isRestarting). Rather than every card shimmering and then failing on its own, one
  * banner says so, counts down, loads what's on the screen again, and says when it's back. A request
  * that gets no answer at all (status 0) is the offline pill's to explain, not this banner's.
@@ -14,10 +14,10 @@ import { t } from "@/lib/i18n";
 
 /** Seconds before it tries again by itself. */
 const COUNTDOWN = 8;
-/** How long "Crewtavo is back" stays up. */
+/** How long "Field-27 is back" stays up. */
 const BACK_FOR = 1500;
 
-/** Answered for Crewtavo while it restarts: the restart banner explains it, so a screen needn't. */
+/** Answered for Field-27 while it restarts: the restart banner explains it, so a screen needn't. */
 export const isRestartError = (error: unknown) => error instanceof ApiError && isRestarting(error.status);
 /** Why a query last failed: the error it's trying again after, or the one it gave up on. */
 const lastError = (q: Query) => q.state.fetchFailureReason ?? (q.state.status === "error" ? q.state.error : null);
@@ -30,7 +30,7 @@ const SHOWN: Keyframe = { opacity: 1, transform: "none" };
 export function RestartBanner() {
   const queryClient = useQueryClient();
   const ref = useRef<HTMLDivElement>(null);
-  /** The queries on the screen that Crewtavo's restart turned away, by queryHash, until they load. */
+  /** The queries on the screen that Field-27's restart turned away, by queryHash, until they load. */
   const waitingFor = useRef(new Set<string>());
   const phaseRef = useRef<Phase>("idle");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -128,13 +128,13 @@ export function RestartBanner() {
       {back ? (
         <>
           <Icon name="check" size={16} bold />
-          {t("Crewtavo is back")}
+          {t("Field-27 is back")}
         </>
       ) : (
         <>
           <Spinner size={14} />
           <span>
-            {t("Crewtavo is restarting.")} <span aria-hidden="true">{trying ? t("Trying again…") : t("Trying again in {seconds}s", { seconds })}</span>
+            {t("Field-27 is restarting.")} <span aria-hidden="true">{trying ? t("Trying again…") : t("Trying again in {seconds}s", { seconds })}</span>
             <span className="sr-only">{t("It tries again by itself.")}</span>
           </span>
           {/* While it tries it ignores presses but keeps focus (aria-disabled, not disabled). */}

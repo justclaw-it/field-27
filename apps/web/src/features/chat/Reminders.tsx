@@ -3,7 +3,7 @@
  * time picked. At that time the person hears of it on the bell, and by push (or email or text) as
  * their Team chat choices say: "Reminder: Dana Hale's message in #general", with its words and the
  * way back to it (apps/api/src/services/chatLater.ts). Their reminders still to come are listed from
- * the alarm by the channel list, to open or delete. There's no to-do list in Crewtavo: a reminder
+ * the alarm by the channel list, to open or delete. There's no to-do list in Field-27: a reminder
  * is how a message gets followed up.
  */
 import { chatPlainText } from "@crewtavo/core/chat";

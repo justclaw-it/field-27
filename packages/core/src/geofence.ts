@@ -4,7 +4,7 @@
  * them (remind) or starts their clock itself and, on the whole-day clock, moves it to travel as
  * they leave (clock), as their own tap would.
  *
- * Crewtavo is a web app, so the phone only says where it is while Crewtavo is open on it: phones
+ * Field-27 is a web app, so the phone only says where it is while Field-27 is open on it: phones
  * pause a web page in the background. Everything here is pure (fixes in, what to do out) so the
  * browser part only finds the position and carries out what this decides (features/field/
  * geofence.ts). The position is compared on the phone and never kept by this; a tap it makes saves
@@ -36,7 +36,7 @@
  *   One at a   Two visits at one address, or with circles that overlap: one is put to the person,
  *   time       and the other waits until that question is answered or dismissed, then gets its own.
  *
- * It all goes by when the phone notices, which is when Crewtavo is open on it: an arrival is
+ * It all goes by when the phone notices, which is when Field-27 is open on it: an arrival is
  * dated at the first fix there, not when they pulled in, and a departure at the first fix away.
  */
 import { haversineM } from "./geo";
@@ -59,7 +59,7 @@ export const GEOFENCE_MODE_HINTS: Record<GeofenceMode, string> = {
 
 /** Said with either choice that's on: what a web app can and can't do, and what that does to the times. */
 export const GEOFENCE_NOTE =
-  "This goes by when the phone notices, and it only notices while Crewtavo is open on it: phones pause it in the background. Someone who pulls in at 8:00 and opens Crewtavo at 8:40 is at the property from 8:40, and leaving is noticed when they next open it. For exact times, have the crew tap the clock.";
+  "This goes by when the phone notices, and it only notices while Field-27 is open on it: phones pause it in the background. Someone who pulls in at 8:00 and opens Field-27 at 8:40 is at the property from 8:40, and leaving is noticed when they next open it. For exact times, have the crew tap the clock.";
 
 export const GEOFENCE_RADIUS = { min: 100, max: 500, default: 200 } as const;
 

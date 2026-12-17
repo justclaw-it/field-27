@@ -1,7 +1,7 @@
 /**
  * Apps, laid out like an app store (App-Directory.dc.html; Mobbin: Canva's and Typeform's app
  * directories, Apple's App Store). Discover opens on one featured app with its screenshot, three
- * collections of apps that go together, then the apps built into Crewtavo and the ones it connects to,
+ * collections of apps that go together, then the apps built into Field-27 and the ones it connects to,
  * as cards. A rail on the left browses by category, what's installed and what needs attention; on a
  * phone it's a row of chips. Opening a card shows the app's own page (AppDetailPage) to install it.
  */
@@ -99,7 +99,7 @@ export function AppsPage() {
   if (!apps.allowed) return <NoAccess title="Apps" />;
 
   // A phone hides it (Mobile-Apps: the large title, then the search), while loading and when nothing matches too.
-  const lede = <span className="app-dir-lede">Turn on what's built into Crewtavo, and bring in the calendars, books and tools you already use.</span>;
+  const lede = <span className="app-dir-lede">Turn on what's built into Field-27, and bring in the calendars, books and tools you already use.</span>;
   const searchField = <SearchField value={term} onChange={search} placeholder="Search apps" label="Search apps" />;
   if (apps.isPending) {
     return (
@@ -190,7 +190,7 @@ function RailItem({ current, count, tone, onClick, children }: { current: boolea
   );
 }
 
-/** Discover: the featured app, the collections, then the built-in apps and the ones Crewtavo connects to. */
+/** Discover: the featured app, the collections, then the built-in apps and the ones Field-27 connects to. */
 function Discover({ apps, isInstalled, onCollection, card }: { apps: AppRow[]; isInstalled: (app: AppRow) => boolean; onCollection: (key: CollectionKey) => void; card: (app: AppRow) => ReactNode }) {
   const featured = featuredApp(apps, isInstalled);
   const own = apps.filter((a) => a.category === "Team");
@@ -224,7 +224,7 @@ function Discover({ apps, isInstalled, onCollection, card }: { apps: AppRow[]; i
 
       {own.length > 0 && (
         <section className="app-shelf" aria-labelledby="app-own">
-          <div className="app-shelf-head"><h2 id="app-own">Built by Crewtavo</h2><span className="app-shelf-note">Turn on, nothing to connect</span></div>
+          <div className="app-shelf-head"><h2 id="app-own">Built by Field-27</h2><span className="app-shelf-note">Turn on, nothing to connect</span></div>
           <ul className="app-grid">{own.map(card)}</ul>
         </section>
       )}
@@ -245,7 +245,7 @@ function Featured({ app, installed }: { app: AppRow; installed: boolean }) {
   return (
     <Link to={`/apps/${app.id}`} className="app-feature">
       <span className="app-feature-text">
-        <span className="app-feature-eyebrow">{app.category === "Team" ? "Built by Crewtavo" : `Featured · ${CATEGORY_LABELS[app.category]}`}</span>
+        <span className="app-feature-eyebrow">{app.category === "Team" ? "Built by Field-27" : `Featured · ${CATEGORY_LABELS[app.category]}`}</span>
         <span className="app-feature-name">
           <AppIcon id={app.id} name={app.name} size="lg" />
           <span className="app-feature-title">{shortName(app)}</span>

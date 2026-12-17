@@ -664,7 +664,7 @@ export async function sendSavedReport(env: Env, admin: Db, job: ReportJob): Prom
       `${report.name}, ${label}${doc.subject ? `, for ${doc.subject}` : ""}.`,
       doc.stats.map((s) => `${s.label}: ${s.value}${s.note ? ` (${s.note})` : ""}`).join("\n"),
       attached,
-      open ? `Open it in Crewtavo:\n${open}` : null,
+      open ? `Open it in Field-27:\n${open}` : null,
       `You get this ${when ? when.charAt(0).toLowerCase() + when.slice(1) : "when someone sends it"} because you're on its list in Metrics → Saved. ${stopUrl ? "To stop it, use the link below." : "To stop it, open it there."}`,
     ]
       .filter(Boolean)

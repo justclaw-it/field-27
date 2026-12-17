@@ -81,7 +81,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("a test text", () => {
-  it("goes to your own mobile number, as the clients would read it, with its link going to Crewtavo", async () => {
+  it("goes to your own mobile number, as the clients would read it, with its link going to Field-27", async () => {
     serve(world());
     const res = await call();
     expect([res.status, await res.json()]).toEqual([200, { sent: true, to: "540-555-0142" }]);
@@ -118,7 +118,7 @@ describe("a test text", () => {
     // The number texted STOP to this business.
     serve(world({ stops: [{ company_id: CO, phone_key: "5405550199" }] }));
     const stopped = await call({ to: "(540) 555-0199" });
-    expect([stopped.status, await stopped.json()]).toEqual([400, { error: "(540) 555-0199 asked not to be texted, so Crewtavo can't text it." }]);
+    expect([stopped.status, await stopped.json()]).toEqual([400, { error: "(540) 555-0199 asked not to be texted, so Field-27 can't text it." }]);
     // It's the phone of a client whose texts are off.
     serve(world({ clients: [{ id: "c1", company_id: CO, phone: "540.555.0188", sms_opt_out_at: "2026-12-01T15:00:00Z" }, { id: "c2", company_id: CO, phone: "540-555-0177", sms_opt_out_at: null }] }));
     expect((await call({ to: "+1 540 555 0188" })).status).toBe(400);
@@ -136,7 +136,7 @@ describe("a test text", () => {
     sendSms.mockClear();
     limiter.within = false;
     const res = await call({ to: "(540) 555-0199" });
-    expect([res.status, await res.json()]).toEqual([429, { error: "That's 20 test texts in an hour, which is the most Crewtavo sends. Try again in a little while." }]);
+    expect([res.status, await res.json()]).toEqual([429, { error: "That's 20 test texts in an hour, which is the most Field-27 sends. Try again in a little while." }]);
     expect(sendSms).not.toHaveBeenCalled();
   });
 

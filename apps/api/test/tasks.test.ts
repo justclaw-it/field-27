@@ -530,7 +530,7 @@ describe("the Trash", () => {
     const calls = serve(() => []);
     expect(await runTask("trash", env)).toEqual({ files: 0, folders: 0, other: 0, kept: 0 });
     // The database decides what's due (plan files, then Drive's folders, then files from the rest of
-    // Crewtavo); nothing is removed when nothing is.
+    // Field-27); nothing is removed when nothing is.
     expect(calls.map((c) => `${c.method} ${c.path}`)).toEqual(["POST rpc/trash_purge"]);
     expect(calls[0]!.body).toEqual({ p_cutoff: expect.stringMatching(/^\d{4}-\d\d-\d\dT/), p_limit: 1000 });
   });
@@ -612,7 +612,7 @@ describe("clients who haven't had a visit in a while", () => {
         if (call.path === "rpc/emit_inactive_clients") return call.body.p_company === "co-1" ? 3 : 1;
         return [];
       });
-      const sending = { ...env, APP_URL: "https://ops.example.com", RESEND_API_KEY: "re_test", EMAIL_FROM: "Crewtavo <noreply@example.com>" };
+      const sending = { ...env, APP_URL: "https://ops.example.com", RESEND_API_KEY: "re_test", EMAIL_FROM: "Field-27 <noreply@example.com>" };
       expect(await runTask("inactive", sending)).toEqual({ companies: 2, queued: 4, waiting: 0 });
       const rules = calls.find((c) => c.path === "automation_rules")!;
       expect([rules.url.searchParams.get("trigger"), rules.url.searchParams.get("enabled"), rules.url.searchParams.get("company.settings->marketing->>enabled")]).toEqual(["eq.client.inactive", "eq.true", "eq.true"]);

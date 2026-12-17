@@ -83,7 +83,7 @@ export function usePlanOnMap({
   saved: SavedPlan | null;
   /** A plan to put on straight away (from "Put on the map" on a Plans and files card). */
   open: string | null;
-  /** A plan added here was bigger than this Crewtavo takes (plans/UploadLimit.tsx). */
+  /** A plan added here was bigger than this Field-27 takes (plans/UploadLimit.tsx). */
   onTooLarge: (error: TooLargeError) => void;
 }) {
   const queryClient = useQueryClient();

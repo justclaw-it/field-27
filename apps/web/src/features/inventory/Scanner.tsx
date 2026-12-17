@@ -196,7 +196,7 @@ export function Scanner({ hint, onPart, onPlace, onStop }: {
       ) : (
         <p className={styles.scanNote}>
           <Icon name="camera" size={16} />
-          <span>{camera === "blocked" ? t("Crewtavo isn't allowed to use the camera. Allow it in your browser's settings, or use a photo or type the code.") : t("There's no camera here. Use a photo of the code, or type it.")}</span>
+          <span>{camera === "blocked" ? t("Field-27 isn't allowed to use the camera. Allow it in your browser's settings, or use a photo or type the code.") : t("There's no camera here. Use a photo of the code, or type it.")}</span>
         </p>
       )}
       {readerFailed && camera === "on" && <p className={styles.scanNote}><Icon name="alert" size={16} /><span>{t("This phone can't read codes. Type the code instead.")}</span></p>}

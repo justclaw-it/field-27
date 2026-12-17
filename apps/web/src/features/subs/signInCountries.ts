@@ -72,7 +72,7 @@ export const SUB_PHONE_HINT = "With the area code. Outside the US and Canada, st
  * What a sub's sign-in code by text does with the number the office keeps for them (the sub's
  * dialog and their Sign-in card): the number codes go to, as it was read, which catches a number
  * read as another one ("55 1234 5678" is a US number without its +52); or why none can go. Null
- * when there's nothing to say: no number, or this Crewtavo can't text.
+ * when there's nothing to say: no number, or this Field-27 can't text.
  */
 export function signInPhoneNote(phone: string | null | undefined, countries: readonly string[], sms: boolean): { ok: boolean; text: string } | null {
   if (!sms || !phone?.trim()) return null;

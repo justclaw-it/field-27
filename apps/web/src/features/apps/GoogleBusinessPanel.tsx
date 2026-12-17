@@ -33,7 +33,7 @@ interface Accounts { accounts: Array<{ name: string; title: string; locations: P
 const APIS = "My Business Account Management API, My Business Business Information API and Google My Business API";
 
 /**
- * Check again: Google is asked now whether it lets Crewtavo in (and a location is picked when there's
+ * Check again: Google is asked now whether it lets Field-27 in (and a location is picked when there's
  * only one), and the answer is said either way, so pressing it is never met with nothing.
  */
 export function useCheckAgain(onDone: () => void) {
@@ -41,8 +41,8 @@ export function useCheckAgain(onDone: () => void) {
     meta: { inline: true },
     mutationFn: () => api.get<Accounts>("/apps/google_business/locations"),
     onSuccess: (res) => {
-      if (!res.problem) toast.success("Google lets Crewtavo in now. Your reviews are on their way.");
-      else if (res.problem === "approval" || res.problem === "not_enabled") toast.info("Google still isn't letting Crewtavo in. Crewtavo checks again every 6 hours.");
+      if (!res.problem) toast.success("Google lets Field-27 in now. Your reviews are on their way.");
+      else if (res.problem === "approval" || res.problem === "not_enabled") toast.info("Google still isn't letting Field-27 in. Field-27 checks again every 6 hours.");
       onDone();
     },
   });
@@ -86,7 +86,7 @@ export function ApprovalCallout({ own, projectNumber, admin, notEnabled = false,
           <>
             <span>
               Whoever owns {project} Google Cloud project fills in Google's access request form, using an email that manages your Business Profile. The profile needs to have
-              been verified for 60 days or more, and Google takes about 2 weeks. Review asks keep working meanwhile, and Crewtavo checks again every 6 hours.
+              been verified for 60 days or more, and Google takes about 2 weeks. Review asks keep working meanwhile, and Field-27 checks again every 6 hours.
             </span>
             {projectNumber && (
               <span className={kit.inlineCopy}>
@@ -167,7 +167,7 @@ export function GoogleBeforeSignIn({ app, onConnect, connecting }: { app: AppRow
           <CopyRow label="Scope" value={BUSINESS_SCOPE} />
         </Step>
         <Step>
-          <span>Sign in with a Google account that manages your Business Profile. You can sign in before Google approves: Crewtavo checks every 6 hours and starts once it does.</span>
+          <span>Sign in with a Google account that manages your Business Profile. You can sign in before Google approves: Field-27 checks every 6 hours and starts once it does.</span>
           <Button variant="primary" loading={connecting} onClick={onConnect}>Sign in with Google</Button>
         </Step>
       </Steps>
@@ -178,7 +178,7 @@ export function GoogleBeforeSignIn({ app, onConnect, connecting }: { app: AppRow
 /**
  * Installed: what's in the way, the location, Google's review link and syncing. Signed in with no
  * location in use (none picked yet, the one picked lost, or one kept from before disconnecting that
- * this sign-in can't reach), the locations to pick from show, unless Google isn't letting Crewtavo
+ * this sign-in can't reach), the locations to pick from show, unless Google isn't letting Field-27
  * list them yet.
  */
 export function GoogleBusinessPanel({ app, onChanged, onReconnect, reconnecting }: { app: AppRow; onChanged: () => void; onReconnect: () => void; reconnecting: boolean }) {
@@ -190,7 +190,7 @@ export function GoogleBusinessPanel({ app, onChanged, onReconnect, reconnecting 
   if (!g || app.status === "disconnected") return null;
   const problem = g.problem;
   const waiting = problem === "approval" || problem === "not_enabled";
-  // Locations are listed through the sign-in, so not while it needs reconnecting or Google isn't letting Crewtavo in.
+  // Locations are listed through the sign-in, so not while it needs reconnecting or Google isn't letting Field-27 in.
   const listable = app.status === "connected" && !waiting;
   const pick = listable && (picking || problem === "pick" || !g.location);
 
@@ -235,7 +235,7 @@ export function GoogleBusinessPanel({ app, onChanged, onReconnect, reconnecting 
           <Icon name="alert" size={16} />
           <div className={cx("grow", kit.calloutBody)}>
             <div>{g.problem_message}</div>
-            {g.next_sync_at && <span>Crewtavo tries again at {formatTime(g.next_sync_at, session.company.timezone)}.</span>}
+            {g.next_sync_at && <span>Field-27 tries again at {formatTime(g.next_sync_at, session.company.timezone)}.</span>}
           </div>
         </div>
       )}
@@ -324,7 +324,7 @@ function LocationPicker({ current, kept, reviewCount, marketingOn, onDone, onCan
   if (list.isPending) return <RowsSkeleton rows={2} />;
   if (list.error) return <ErrorState compact error={list.error} onRetry={() => list.refetch()} />;
   const accounts = list.data.accounts.filter((a) => a.locations.length);
-  if (!accounts.length && list.data.problem && list.data.problem !== "pick") return <p className={kit.note}>Google isn't letting Crewtavo see your locations yet.</p>;
+  if (!accounts.length && list.data.problem && list.data.problem !== "pick") return <p className={kit.note}>Google isn't letting Field-27 see your locations yet.</p>;
   if (!accounts.length) {
     return (
       <div className={kit.form}>
@@ -337,7 +337,7 @@ function LocationPicker({ current, kept, reviewCount, marketingOn, onDone, onCan
     <form className={kit.form} onSubmit={submit}>
       <div>
         <p className={kit.label}>Pick your business's location</p>
-        <p className={kit.note}>Crewtavo brings in one location's reviews.</p>
+        <p className={kit.note}>Field-27 brings in one location's reviews.</p>
       </div>
       {accounts.map((account) => (
         <fieldset key={account.name} className={kit.choices}>

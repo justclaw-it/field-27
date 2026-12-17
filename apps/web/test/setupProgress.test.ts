@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { sampleLines } from "../src/features/setup/QuotePreview";
 import { groupMinutes, minutesLeft, railwayHanded, setupGroups, setupSteps, stepAfterTerms } from "../src/features/setup/SetupProgress";
 
-describe("setting Crewtavo up, counted as one", () => {
+describe("setting Field-27 up, counted as one", () => {
   it("starts a new instance with its owner's account and key file", () => {
     expect(setupSteps({ singleCompany: true, platform: "compose" })).toEqual(["owner", "keys", "name", "trade", "terms"]);
   });
@@ -17,7 +17,7 @@ describe("setting Crewtavo up, counted as one", () => {
     expect(steps).toEqual(["owner", "keys", "name", "trade", "terms", "address"]);
     // The token waits for the business, then was used for it: the same count from first screen to last.
     expect([railwayHanded({ railwayToken: "held" }), railwayHanded({ railwayToken: "used" })]).toEqual([true, true]);
-    // A Crewtavo deployed from Railway's own page wants one and never got it; an older one doesn't say.
+    // A Field-27 deployed from Railway's own page wants one and never got it; an older one doesn't say.
     expect([railwayHanded({ railwayToken: "wanted" }), railwayHanded({ railwayToken: null }), railwayHanded({}), railwayHanded(undefined)]).toEqual([false, false, false, false]);
     // Off Railway there's no step for it either way.
     expect(setupSteps({ singleCompany: true, platform: "compose" }, true)).toEqual(["owner", "keys", "name", "trade", "terms"]);

@@ -1,5 +1,5 @@
 /**
- * Crewtavo's AI chat (the API's routes/assistant.ts). Chats and their messages are read straight
+ * Field-27's AI chat (the API's routes/assistant.ts). Chats and their messages are read straight
  * from the database (each person sees only their own); an answer streams from the API as it's
  * written, into the same cache the thread reads, so a page or panel that opens mid-answer shows it.
  */

@@ -1,7 +1,7 @@
 /**
  * Apps → ChatGPT with the company's own OpenAI key (routes/apps.ts and routes/chatgpt.ts): the key
  * is checked with OpenAI before it's saved, the model is one OpenAI lists for it, and a company
- * with a Claude key too chooses which one Crewtavo's AI uses. Apps → Claude checks its key with
+ * with a Claude key too chooses which one Field-27's AI uses. Apps → Claude checks its key with
  * Anthropic the same way. OpenAI and Anthropic are a stubbed fetch and the database is kept in
  * memory: nothing reaches either.
  */
@@ -103,9 +103,9 @@ describe("saving the company's Claude key", () => {
 
   it("isn't saved unchecked when Anthropic can't be reached or is busy: it says to try again", async () => {
     anthropic("down");
-    expect(await answer(request("PUT", "/apps/anthropic/key", { api_key: CLAUDE_KEY }))).toEqual([400, { error: "Crewtavo couldn't reach Anthropic to check the Claude key. Try again in a minute." }]);
+    expect(await answer(request("PUT", "/apps/anthropic/key", { api_key: CLAUDE_KEY }))).toEqual([400, { error: "Field-27 couldn't reach Anthropic to check the Claude key. Try again in a minute." }]);
     anthropic(529, "overloaded_error");
-    expect(await answer(request("PUT", "/apps/anthropic/key", { api_key: CLAUDE_KEY }))).toEqual([400, { error: "Crewtavo couldn't reach Anthropic to check the Claude key. Try again in a minute." }]);
+    expect(await answer(request("PUT", "/apps/anthropic/key", { api_key: CLAUDE_KEY }))).toEqual([400, { error: "Field-27 couldn't reach Anthropic to check the Claude key. Try again in a minute." }]);
     anthropic(429, "rate_limit_error");
     expect(await answer(request("PUT", "/apps/anthropic/key", { api_key: CLAUDE_KEY }))).toEqual([400, { error: "Anthropic is busy right now. Try again in a minute." }]);
     expect(claudeRow()).toBeUndefined();
@@ -133,7 +133,7 @@ describe("saving the company's OpenAI key", () => {
     openai({ status: 403, error: { message: "Missing scopes: api.model.read" } });
     expect(await answer(request("PUT", "/apps/chatgpt/key", { api_key: KEY }))).toEqual([400, { error: "That OpenAI key isn't allowed to list models. Give it All permissions, or Read on Models, at platform.openai.com/api-keys." }]);
     openai({ status: 503, error: {} });
-    expect(await answer(request("PUT", "/apps/chatgpt/key", { api_key: KEY }))).toEqual([400, { error: "Crewtavo couldn't reach OpenAI to check the key. Try again in a minute." }]);
+    expect(await answer(request("PUT", "/apps/chatgpt/key", { api_key: KEY }))).toEqual([400, { error: "Field-27 couldn't reach OpenAI to check the key. Try again in a minute." }]);
     openai({ object: "list", data: [{ id: "text-embedding-9-large" }] });
     expect((await answer(request("PUT", "/apps/chatgpt/key", { api_key: KEY })))[1].error).toMatch(/can't use any of OpenAI's text models/);
     expect(row()).toBeUndefined();

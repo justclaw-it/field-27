@@ -3,7 +3,7 @@
  * (apps/web/src/features/quotes), with the totals worked out by the database (quote_totals) and
  * sending through services/sales.ts. Quotes are money: "Full access, no money" doesn't change them.
  * A quote can offer two or three options made from packages (quote_options): assistants read them,
- * and say which one the client chose, but the options themselves are made and edited in Crewtavo.
+ * and say which one the client chose, but the options themselves are made and edited in Field-27.
  * A quote an assistant marks approved keeps the contract it was sent with, as the office's "Mark
  * approved" does (services/contracts.ts manualApproval). Quote templates (quotes.is_template) are
  * listed apart, and new quotes start from them as "New from template" does (duplicate_quote).
@@ -40,7 +40,7 @@ const quoteLine = z.object({
     .max(40)
     .nullable()
     .optional()
-    .describe("Lines that share a group are one choice: the client picks one of them, and the first starts picked. For Good, Better and Best versions of the whole job, offer options from packages in Crewtavo instead."),
+    .describe("Lines that share a group are one choice: the client picks one of them, and the first starts picked. For Good, Better and Best versions of the whole job, offer options from packages in Field-27 instead."),
 });
 
 async function quoteLines(ctx: ToolContext, quoteId: string, lines: ReadonlyArray<z.infer<typeof quoteLine>>) {
@@ -77,7 +77,7 @@ async function quoteLines(ctx: ToolContext, quoteId: string, lines: ReadonlyArra
   });
 }
 
-/** Lines are replaced whole; a quote that offers options keeps its lines on them, so it's edited in Crewtavo. */
+/** Lines are replaced whole; a quote that offers options keeps its lines on them, so it's edited in Field-27. */
 async function replaceLines(ctx: ToolContext, quoteId: string, lines: ReadonlyArray<z.infer<typeof quoteLine>>) {
   const made = await quoteLines(ctx, quoteId, lines);
   const { error } = await ctx.db.from("quote_line_items").delete().eq("quote_id", quoteId);
@@ -91,7 +91,7 @@ async function replaceLines(ctx: ToolContext, quoteId: string, lines: ReadonlyAr
 /** The sending the quote and invoice screens do, as an assistant: only to addresses on file (services/sales.ts). */
 const salesScope = (ctx: ToolContext) => ({ db: ctx.db, env: ctx.env, companyId: ctx.companyId, baseUrl: (ctx.env.APP_URL ?? ctx.origin).replace(/\/$/, ""), noMoney: !seesInvoices(ctx.role, ctx.permissions), assistant: true });
 
-const OFFERS_OPTIONS = "This quote offers options; edit its lines in Crewtavo.";
+const OFFERS_OPTIONS = "This quote offers options; edit its lines in Field-27.";
 /** Approving a quote that's signed (or a job) already: its approval stays the client's. */
 const ALREADY_ANSWERED = "The client has already answered this quote";
 
@@ -223,7 +223,7 @@ export const quoteTools = {
   }),
   update_quote: tool({
     description:
-      "Change a quote or a quote template: title, message, how long it's valid, sales tax, discount, the deposit asked for (an amount, or a percent of the total that follows it as the total changes, and as the client picks an option and add-ons), custom fields, or its lines (lines replaces them all; not on a quote that offers options, whose lines are edited in Crewtavo). Send only what changes. An amount for the deposit is never more than the quote's total (with options, its cheapest option's price): a larger one is lowered to it, and the answer says so.",
+      "Change a quote or a quote template: title, message, how long it's valid, sales tax, discount, the deposit asked for (an amount, or a percent of the total that follows it as the total changes, and as the client picks an option and add-ons), custom fields, or its lines (lines replaces them all; not on a quote that offers options, whose lines are edited in Field-27). Send only what changes. An amount for the deposit is never more than the quote's total (with options, its cheapest option's price): a larger one is lowered to it, and the answer says so.",
     input: z.object({
       quote_id: z.uuid(),
       title: z.string().trim().min(1).max(200).optional(),
@@ -261,13 +261,13 @@ export const quoteTools = {
   }),
   send_quote: tool({
     description:
-      "Send a quote to the client by email (default) or text, in Crewtavo's usual words, with their link to review, choose options and approve it. It goes to the client and their contacts ticked for emails or texts, or to the ones recipients names from the client's own email or phone and their contacts' (get_client, 10 at most). An assistant never sends one to any other address, or to one an assistant put on file (the person sends those from Crewtavo), never with words of its own, and doesn't get the link. It's then marked sent.",
+      "Send a quote to the client by email (default) or text, in Field-27's usual words, with their link to review, choose options and approve it. It goes to the client and their contacts ticked for emails or texts, or to the ones recipients names from the client's own email or phone and their contacts' (get_client, 10 at most). An assistant never sends one to any other address, or to one an assistant put on file (the person sends those from Field-27), never with words of its own, and doesn't get the link. It's then marked sent.",
     input: z.object({ quote_id: z.uuid(), ...assistantSendSchema.shape, ...companyArg }).strict(),
     area: "quotes",
     // It goes out with the server's own email and texting, so the role is checked here, as POST /quotes/:id/send does.
     run: async (ctx, { quote_id, company_id: _, ...body }) => {
       requireRole(ctx, SALES, "sales");
-      // The link opens Crewtavo without anyone signing in, so it isn't handed back (lib/noAssistants.ts).
+      // The link opens Field-27 without anyone signing in, so it isn't handed back (lib/noAssistants.ts).
       const { link: _link, ...sent } = await sendQuote(salesScope(ctx), quote_id, body);
       return sent;
     },
@@ -310,7 +310,7 @@ export const quoteTools = {
           if (!a.option_id) throw new Error(`This quote offers options (${quote.options.map((o) => o.name).join(", ")}). Say which one the client chose with option_id, from get_quote.`);
           const chosen = quote.options.find((o) => o.id === a.option_id);
           if (!chosen) throw new Error("That option isn't on this quote. get_quote lists its options.");
-          if (!isPriced(chosen, quote.lines)) throw new Error("That option isn't priced yet: it has no lines of its own. Add them in Crewtavo, or pick another one.");
+          if (!isPriced(chosen, quote.lines)) throw new Error("That option isn't priced yet: it has no lines of its own. Add them in Field-27, or pick another one.");
           approval = await manualApproval(ctx.db, ctx.companyId, a.quote_id, { name: "Assistant", optionId: chosen.id });
           // The option first, on its own, so the approval sees that option's lines.
           if (quote.option_id !== chosen.id) {

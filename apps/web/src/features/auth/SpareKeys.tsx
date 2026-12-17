@@ -1,7 +1,7 @@
 /**
  * The owner's spare keys, shown once: when they create the owner account, and when they make a new
  * set in Settings → Profile. The main way to keep them is the key file (lib/keyFile.ts): download it
- * now, upload it on the sign-in page if they forget their password while Crewtavo can't email them.
+ * now, upload it on the sign-in page if they forget their password while Field-27 can't email them.
  * Printing is there for people who'd rather keep paper.
  */
 import { useState } from "react";
@@ -18,12 +18,12 @@ export function printKeys(keys: string[], email: string) {
   document.body.appendChild(frame);
   const doc = frame.contentDocument!;
   doc.open();
-  doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>Crewtavo spare keys</title>
+  doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>Field-27 spare keys</title>
 <style>body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#111;padding:40px;max-width:560px}
 h1{font-size:22px;margin:0 0 4px}p{line-height:1.5}ol{columns:2;font:600 20px/2.1 ui-monospace,Menlo,Consolas,monospace;padding-left:28px}.muted{color:#555;font-size:13px}</style></head>
-<body><h1>Crewtavo spare keys</h1><div class="muted">${escapeHtml(email)} · ${escapeHtml(window.location.origin)} · made ${escapeHtml(new Date().toLocaleDateString())}</div>
+<body><h1>Field-27 spare keys</h1><div class="muted">${escapeHtml(email)} · ${escapeHtml(window.location.origin)} · made ${escapeHtml(new Date().toLocaleDateString())}</div>
 <ol>${keys.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ol>
-<p>Forgot your password? On the Crewtavo sign-in page, choose <b>Forgot password</b>, then <b>I'm the owner: use my key file</b>, then <b>No file? Type a key</b>, and type your email and one of these keys. Each key works once.</p>
+<p>Forgot your password? On the Field-27 sign-in page, choose <b>Forgot password</b>, then <b>I'm the owner: use my key file</b>, then <b>No file? Type a key</b>, and type your email and one of these keys. Each key works once.</p>
 <p class="muted">Keep this somewhere safe. Anyone with a key and your email can get into your account.</p></body></html>`);
   doc.close();
   frame.contentWindow!.focus();
@@ -41,7 +41,7 @@ export async function shareKeyFile(keys: string[], email: string): Promise<boole
   const file = new File([text], KEY_FILE_NAME, { type: "text/plain" });
   if (!navigator.canShare?.({ files: [file] })) return false;
   try {
-    await navigator.share({ files: [file], title: "Crewtavo key file" });
+    await navigator.share({ files: [file], title: "Field-27 key file" });
     return true;
   } catch {
     return false;
@@ -91,7 +91,7 @@ export function SpareKeysSheet({ keys, email, doneLabel, onDone, busy = false, b
         <div className={styles.foldActs}><Button size="sm" icon="printer" onClick={() => { printKeys(keys, email); setKept(true); }}>Print the keys</Button></div>
       </details>
       <p className={styles.note}>
-        Each key in the file works once, so the file gets you in up to {keys.length} times. It only works while Crewtavo can't email you; once your email is connected, Forgot password sends you a link instead. Anyone who has the file can get into your account, so don't share it.
+        Each key in the file works once, so the file gets you in up to {keys.length} times. It only works while Field-27 can't email you; once your email is connected, Forgot password sends you a link instead. Anyone who has the file can get into your account, so don't share it.
       </p>
       <label className={styles.saved} data-off={!kept || undefined}>
         <input type="checkbox" checked={saved} disabled={!kept} onChange={(e) => setSaved(e.target.checked)} />

@@ -1,13 +1,13 @@
 /**
- * What the owner of a Crewtavo on Railway sees at sign-in until it's done (lib/session.tsx), drawn
+ * What the owner of a Field-27 on Railway sees at sign-in until it's done (lib/session.tsx), drawn
  * as Onboard-6-Railway, Onboard-7-Address, Onboard-7b-Link and Onboard-8-Done on the design canvas:
  *
  *   1. Connect Railway (`needed`, from GET /me): required, since the warnings before Railway's trial
  *      runs out need it (Settings → Hosting). Owners have just deployed from Railway and are still
- *      signed in there, so it's one press of Authorize, without their Crewtavo password again (they
+ *      signed in there, so it's one press of Authorize, without their Field-27 password again (they
  *      signed in moments ago). A small "Can't connect Railway? Skip for now" at the foot lets them in
  *      for a day, for when Railway is down or someone else looks after it; it asks again tomorrow.
- *      A Crewtavo that crewtavo.com's guided setup deployed never shows this: Railway was connected
+ *      A Field-27 that crewtavo.com's guided setup deployed never shows this: Railway was connected
  *      while it deployed (useRailwayHanded), and the address step says so in a line.
  *   2. Right after setting up the business (companies.settings.railway_setup is "pending"): keep the
  *      address Railway gave for now, or say they'd like their own domain, which Home then lists
@@ -40,7 +40,7 @@ import { SetupDone } from "./SetupDone";
 import { SETUP_HELP, SetupFrame, SetupTitle } from "./SetupFrame";
 import { useRailwayHanded } from "./SetupProgress";
 
-/** What Railway charges, in Crewtavo's guide. */
+/** What Railway charges, in Field-27's guide. */
 const COSTS_HELP = "https://crewtavo.com/docs/hosting/railway-costs/";
 /** Connecting Railway, and what to do when it won't. */
 const CONNECT_HELP = `${SETUP_HELP}#3-connect-railway`;
@@ -49,17 +49,17 @@ type Railway = NonNullable<AddressOverview["railway"]>;
 /** "crewtavo-production.up.railway.app", from an address with or without its https://. */
 const host = (url: string | null | undefined) => (url ?? "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 
-/** Railway's screen, drawn small with what to press on it, and what Crewtavo shows once it's connected. */
+/** Railway's screen, drawn small with what to press on it, and what Field-27 shows once it's connected. */
 function RailwayStage({ projectName }: { projectName: string | null }) {
   return (
     <div className={o.stack} style={{ gap: 12 }}>
       <span className={o.lbl}><Icon name="external" size={12} />On Railway's screen</span>
       <div className={o.mock}>
         <header><RailwayMark className={o.rw} />Railway<span>railway.com</span></header>
-        <h4>Authorize Crewtavo</h4>
-        <p>Choose what Crewtavo can use, then authorize it.</p>
+        <h4>Authorize Field-27</h4>
+        <p>Choose what Field-27 can use, then authorize it.</p>
         <label>Projects</label>
-        <div className={o.mSel}>{projectName ?? "Your Crewtavo project"}<Icon name="chevronDown" size={14} /><span className={o.call}><i>1</i>Only this project</span></div>
+        <div className={o.mSel}>{projectName ?? "Your Field-27 project"}<Icon name="chevronDown" size={14} /><span className={o.call}><i>1</i>Only this project</span></div>
         <div className={o.mBtn}>Authorize<span className={o.call}><i>2</i>Press Authorize</span></div>
         <svg className={o.ptr} viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.5 1.5L10 19z" fill="#fff" stroke="#13111c" strokeWidth="1.5" strokeLinejoin="round" /></svg>
       </div>
@@ -69,13 +69,13 @@ function RailwayStage({ projectName }: { projectName: string | null }) {
         <div className={o.hrow}><span>This month so far</span><b>$1.08</b></div>
         <div className={o.hrow}><span>About, by the month's end</span><b>$3.90</b></div>
         <div className={o.hbar}><i /></div>
-        <p><Icon name="bell" size={12} />$3.92 of the $5 trial credit left. Crewtavo warns you before it runs out.</p>
+        <p><Icon name="bell" size={12} />$3.92 of the $5 trial credit left. Field-27 warns you before it runs out.</p>
       </div>
     </div>
   );
 }
 
-/** Log in with Railway (or a project token when Railway won't), and where Crewtavo's access ends. */
+/** Log in with Railway (or a project token when Railway won't), and where Field-27's access ends. */
 function ConnectPanel({ railway }: { railway: Railway }) {
   return (
     <>
@@ -125,15 +125,15 @@ function AddressStage({ business, trade, current, next }: { business: string; tr
   );
 }
 
-/** Copy the link, email it to themselves, and install Crewtavo or bookmark it: whichever this device does. */
+/** Copy the link, email it to themselves, and install Field-27 or bookmark it: whichever this device does. */
 function SaveLink({ url, email, business }: { url: string; email: string | null; business: string }) {
   const hint = useInstallHint();
   const [copied, setCopied] = useState(false);
   const mac = /Mac/.test(navigator.platform);
   // A phone or tablet has no keyboard shortcut for bookmarks.
   const touch = window.matchMedia?.("(hover: none) and (pointer: coarse)").matches ?? false;
-  // Their own mail app, to themselves: Crewtavo sends nothing, so it works before email is set up.
-  const mail = `mailto:${email ?? ""}?subject=${encodeURIComponent(`Your Crewtavo link for ${business}`)}&body=${encodeURIComponent(`Sign in to ${business}'s Crewtavo here:\n${url}\n`)}`;
+  // Their own mail app, to themselves: Field-27 sends nothing, so it works before email is set up.
+  const mail = `mailto:${email ?? ""}?subject=${encodeURIComponent(`Your Field-27 link for ${business}`)}&body=${encodeURIComponent(`Sign in to ${business}'s Field-27 here:\n${url}\n`)}`;
   return (
     <>
       <div className={o.link}>
@@ -158,7 +158,7 @@ function SaveLink({ url, email, business }: { url: string; email: string | null;
         {hint === "prompt" ? (
           <li>
             <span className={o.getIc}><Icon name="smartphone" size={16} /></span>
-            <span><b>Install Crewtavo</b><small>It opens like an app, from your home screen or dock.</small></span>
+            <span><b>Install Field-27</b><small>It opens like an app, from your home screen or dock.</small></span>
             <InstallAppButton size="sm" variant="secondary" />
           </li>
         ) : hint === "ios" ? (
@@ -229,7 +229,7 @@ export function RailwaySetupPage({ companyName, tradePreset, currency = "USD", o
       <SetupFrame at="railway" alone={!inSetup} onSignOut={onSignOut} stage={<RailwayStage projectName={railway?.projectName ?? null} />}>
         <span className={o.rwTile}><RailwayMark className={o.rw} label="Railway" /></span>
         <SetupTitle>{railway?.error ? "Connect Railway again" : "Connect Railway"}</SetupTitle>
-        <p className={o.lead}>Railway is the company that runs {companyName}'s Crewtavo. Log in to it once, and Crewtavo can:</p>
+        <p className={o.lead}>Railway is the company that runs {companyName}'s Field-27. Log in to it once, and Field-27 can:</p>
         <ul className={o.gets}>
           <li className={o.get}><span className={o.getIc}><Icon name="metrics" size={16} /></span><span>Show what hosting costs<small>Each month, in Settings → Hosting</small></span></li>
           <li className={o.get}><span className={o.getIc}><Icon name="bell" size={16} /></span><span>Warn you before Railway stops it<small>When the trial runs out or the bill goes over your plan</small></span></li>
@@ -239,13 +239,13 @@ export function RailwaySetupPage({ companyName, tradePreset, currency = "USD", o
         <p className={o.cost}>
           <Icon name="card" size={15} />
           <span>
-            Crewtavo is free. Railway's {trial.days}-day trial comes with ${trial.credit} of credit; after that its Hobby plan is ${hobby.price} a month, which covers what a Crewtavo uses.{" "}
+            Field-27 is free. Railway's {trial.days}-day trial comes with ${trial.credit} of credit; after that its Hobby plan is ${hobby.price} a month, which covers what a Field-27 uses.{" "}
             <a href={COSTS_HELP} target="_blank" rel="noopener noreferrer">What Railway costs<Icon name="external" size={11} /></a>
           </span>
         </p>
         <p className={o.help}>
           <Icon name="lock" size={15} />
-          <span>Crewtavo only uses {railway?.projectName ? <strong>{railway.projectName}</strong> : "its own project"} and never sees your card or billing. You can take the access back in Settings → Hosting any time.</span>
+          <span>Field-27 only uses {railway?.projectName ? <strong>{railway.projectName}</strong> : "its own project"} and never sees your card or billing. You can take the access back in Settings → Hosting any time.</span>
         </p>
         {railway?.oauth && (
           <details className={o.byToken}>
@@ -262,7 +262,7 @@ export function RailwaySetupPage({ companyName, tradePreset, currency = "USD", o
             Can't connect Railway?{" "}
             <button type="button" className={o.linkish} disabled={later.isPending} onClick={() => later.mutate()}>Skip for now</button>
           </p>
-          <small>Crewtavo asks again tomorrow. Until you connect, it can't warn you before Railway stops it.</small>
+          <small>Field-27 asks again tomorrow. Until you connect, it can't warn you before Railway stops it.</small>
           <FormError error={later.error} />
         </div>
       </SetupFrame>
@@ -302,7 +302,7 @@ export function RailwaySetupPage({ companyName, tradePreset, currency = "USD", o
     return (
       <SetupFrame at="address" step="link" back={() => setPhase("pick")} onSignOut={onSignOut} live=" · your client page" stage={stage} caption="The same address your clients' links use.">
         <SetupTitle>Save your link</SetupTitle>
-        <p className={o.lead}>It's where you and your team sign in to {companyName}'s Crewtavo. Save it now, so it's easy to find tomorrow.</p>
+        <p className={o.lead}>It's where you and your team sign in to {companyName}'s Field-27. Save it now, so it's easy to find tomorrow.</p>
         <SaveLink url={url} email={ownerEmail} business={companyName} />
         <div className={o.acts}>
           <Button variant="primary" onClick={() => setPhase("done")}>Continue<Icon name="arrowRight" size={18} /></Button>
@@ -347,12 +347,12 @@ export function RailwaySetupPage({ companyName, tradePreset, currency = "USD", o
       </div>
       <p className={o.help}>
         <Icon name="info" size={15} />
-        {connected && started && change?.status !== "done" ? "Crewtavo finishes setting up the address by itself and lets you know when it's done." : "Change it any time in Settings → Web address."}
+        {connected && started && change?.status !== "done" ? "Field-27 finishes setting up the address by itself and lets you know when it's done." : "Change it any time in Settings → Web address."}
       </p>
       {handed && connected && (
         <p className={`${o.help} ${o.linked}`}>
           <RailwayMark className={o.rw} />
-          <span><strong>Railway is connected.</strong> That was set up while Crewtavo deployed, so it can warn you before Railway stops it. It only reaches its own project, and you can take the access back in Settings → Hosting.</span>
+          <span><strong>Railway is connected.</strong> That was set up while Field-27 deployed, so it can warn you before Railway stops it. It only reaches its own project, and you can take the access back in Settings → Hosting.</span>
         </p>
       )}
     </SetupFrame>

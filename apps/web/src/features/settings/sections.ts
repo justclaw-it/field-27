@@ -88,10 +88,10 @@ export function settingsGroups(session: Session): Array<{ title: string; items: 
       ],
     },
     {
-      // Where this Crewtavo runs (its files, its own domain, its server), then its terms.
+      // Where this Field-27 runs (its files, its own domain, its server), then its terms.
       title: msg("About"),
       items: [
-        // Every Crewtavo has files, on Railway or not.
+        // Every Field-27 has files, on Railway or not.
         isAdmin && can(session, "settings") && { tab: "storage", label: "Storage", icon: "hardDrive", keywords: "self-hosting storage space room disk files photos uploads limit quota full gb tb volume bucket who's using usage per person role trash" },
         isAdmin && session.config.singleCompany && { tab: "address", label: "Web address", icon: "globe", keywords: "self-hosting domain url custom domain cloudflare railway link" },
         isAdmin && session.config.singleCompany && session.config.platform === "railway" && { tab: "hosting", label: "Hosting", icon: "cloud", keywords: "self-hosting railway cost costs bill billing usage plan hobby pro trial credit card limit upgrade memory cpu disk storage server" },

@@ -62,7 +62,7 @@ const TEXT_KEYS = new Set(["success", "error", "title", "body", "message", "labe
 /** Calls whose string arguments people read. */
 const TEXT_CALLS = /^(toast(\.\w+)?|alert|window\.alert|window\.confirm|window\.prompt|new Error|set(Problem|Error|Note|Message|Failed|Warning)|useDocumentTitle|done)$/;
 /** Text that reads the same in every language. */
-const SAME_EVERYWHERE = new Set(["Crewtavo", "Google", "Apple", "Android", "iPhone", "iPad", "Stripe", "Railway", "Claude", "PDF", "SMS", "GPS", "Email", "OK", "Windows", "Mac", "Edge", "Chrome", "Firefox", "Safari"]);
+const SAME_EVERYWHERE = new Set(["Field-27", "Google", "Apple", "Android", "iPhone", "iPad", "Stripe", "Railway", "Claude", "PDF", "SMS", "GPS", "Email", "OK", "Windows", "Mac", "Edge", "Chrome", "Firefox", "Safari"]);
 
 const isTranslateCall = (node) =>
   ts.isCallExpression(node) &&
@@ -264,7 +264,7 @@ const ENTITIES = { nbsp: " ", amp: "&", apos: "'", quot: '"', rsquo: "’", lsq
 const decode = (text) => text.replace(/&(\w+);/g, (whole, name) => ENTITIES[name] ?? whole);
 
 const readable = (text) => {
-  const s = text.trim();
+  const s = text.replaceAll("Field-27", "").trim();
   if (!/[A-Za-z]{2,}/.test(s)) return false;
   if (SAME_EVERYWHERE.has(s)) return false;
   // A web address or a file name reads the same in every language.
@@ -442,7 +442,7 @@ function looseStrings(sf, found, add) {
       const text = wordsOf(node);
       const shown = ts.isTemplateExpression(node) ? node.getText(sf) : node.text;
       const key = `${lineOf(sf, node)}:${shown}`;
-      const reads = /[A-Za-z]{2,}/.test(text) && !SAME_EVERYWHERE.has(text.replace(/[^A-Za-z-]/g, "")) && !isCode(text) && !/^(https?:|\/|\.\/|#[0-9a-f]{3,8}$|[a-z]+\/[a-z+.-]+$)/i.test(text.trim());
+      const reads = /[A-Za-z]{2,}/.test(text.replaceAll("Field-27", "")) && !SAME_EVERYWHERE.has(text.replace(/[^A-Za-z-]/g, "")) && !isCode(text) && !/^(https?:|\/|\.\/|#[0-9a-f]{3,8}$|[a-z]+\/[a-z+.-]+$)/i.test(text.trim());
       const asWords = wordy(node) || ((oneCapitalised(text) || lowerWords(text)) && isChosen(node));
       if (reads && !seen.has(key) && !insideTranslate(node) && asWords && !standsInCode(node)) {
         seen.add(key);

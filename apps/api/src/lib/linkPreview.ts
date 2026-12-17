@@ -7,7 +7,7 @@
  *
  * The picture comes through here too, by the same rules (a JPEG or PNG of up to 2 MB), shrunk to a
  * small JPEG kept with the preview: people's browsers never load anything from the linked site, so
- * it doesn't learn who read the message, and Crewtavo's own pages need no outside images.
+ * it doesn't learn who read the message, and Field-27's own pages need no outside images.
  */
 import type { IncomingMessage } from "node:http";
 import { isIP } from "node:net";
@@ -39,10 +39,10 @@ export const PREVIEW_LIMITS = {
 };
 type Limits = typeof PREVIEW_LIMITS;
 
-const HEADERS = { "Accept-Encoding": "gzip, br", "Accept-Language": "en", "User-Agent": "Mozilla/5.0 (compatible; Crewtavo link preview)" };
+const HEADERS = { "Accept-Encoding": "gzip, br", "Accept-Language": "en", "User-Agent": "Mozilla/5.0 (compatible; Field-27 link preview)" };
 
 /**
- * A link Crewtavo may read for a preview: http or https on the usual port, no name and password in
+ * A link Field-27 may read for a preview: http or https on the usual port, no name and password in
  * it, and a name that isn't plainly inside a network (localhost, a single word, 10.0.0.5). Null when
  * it isn't one. The address the name stands for is checked as it's connected to (publicGet).
  */
@@ -330,7 +330,7 @@ async function readPicture(href: string, limits: Limits): Promise<string | null>
 }
 
 /**
- * The preview of a public web page, or null when there's none to show: not a page Crewtavo may
+ * The preview of a public web page, or null when there's none to show: not a page Field-27 may
  * read, not HTML, an error, too slow, or nothing on it to show.
  */
 export async function fetchPreview(link: string | URL, limits: Limits = PREVIEW_LIMITS): Promise<LinkPreview | null> {

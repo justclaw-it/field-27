@@ -1,5 +1,5 @@
 /**
- * My day asks once, in both languages, whether to use Crewtavo in Spanish: for someone who hasn't
+ * My day asks once, in both languages, whether to use Field-27 in Spanish: for someone who hasn't
  * chosen a language yet whose phone is set to Spanish. (Someone who picks a language on the sign-in
  * page has it saved with them as they sign in, and isn't asked.) Either answer is saved with them
  * (profiles.locale), so it isn't asked again on any phone; Settings → Profile → Language changes it
@@ -33,9 +33,9 @@ export function SpanishOffer() {
       <Icon name="globe" size={16} />
       <div className="grow">
         {/* i18n-ignore: asked in both languages whatever the app is in */}
-        <strong id="spanish-offer" lang="es">¿Usar Crewtavo en español?</strong>
+        <strong id="spanish-offer" lang="es">¿Usar Field-27 en español?</strong>
         {/* i18n-ignore */}
-        <div lang="en">Use Crewtavo in Spanish? You can change it later in Settings → Profile.</div>
+        <div lang="en">Use Field-27 in Spanish? You can change it later in Settings → Profile.</div>
         <FormError error={answer.error} />
         <div className="field-ask-acts">
           {/* i18n-ignore: both quiet, Sí first: My day's one green button is the visit's next step. */}

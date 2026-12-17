@@ -172,9 +172,9 @@ describe("a message from the website's own form", () => {
     expect((await post("email=jane%40example.com&_next=https%3A%2F%2Fgreenlawn.example%2Fsent")).headers.get("location")).toBe("https://greenlawn.example/sent");
   });
 
-  it("sends people on only to the form's own website or this Crewtavo, whatever _next says", async () => {
+  it("sends people on only to the form's own website or this Field-27, whatever _next says", async () => {
     const next = async (to: string, headers: Record<string, string> = {}) => (await post(`email=jane%40example.com&_next=${encodeURIComponent(to)}`, headers)).headers.get("location");
-    // Taking messages from anywhere: the business's website on Settings → Company (www or not), or this Crewtavo.
+    // Taking messages from anywhere: the business's website on Settings → Company (www or not), or this Field-27.
     withForm({ company: { ...form().company, website: "https://www.greenlawn.example" } });
     expect(await next("https://greenlawn.example/sent")).toBe("https://greenlawn.example/sent");
     expect(await next("https://crm.greenlawn.example/f/other")).toBe("https://crm.greenlawn.example/f/other");
@@ -229,7 +229,7 @@ describe("a message from the website's own form", () => {
       expect(String(email.html)).not.toContain("evil.example");
       expect(String(email.html)).not.toContain("display:inline-block");
       expect(String(email.text)).not.toContain("evil.example");
-      expect(String(email.text)).toContain("It's in Requests in Crewtavo.");
+      expect(String(email.text)).toContain("It's in Requests in Field-27.");
     }
   });
 
@@ -366,7 +366,7 @@ describe("the address's own pages", () => {
     const html = await res.text();
     expect(html).toContain("Thanks! Your message was sent.");
     expect(html).toContain("Green Lawn will get back to you soon.");
-    // Site builders' HTML blocks are frames: the page shows inside one, as the rest of Crewtavo doesn't.
+    // Site builders' HTML blocks are frames: the page shows inside one, as the rest of Field-27 doesn't.
     expect(res.headers.get("x-frame-options")).toBeNull();
     expect((await app.request("/api/health", {}, env)).headers.get("x-frame-options")).toBe("SAMEORIGIN");
   });

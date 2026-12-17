@@ -34,7 +34,7 @@ function label(m: { channel: string; direction: string; subject: string | null; 
   // A text from a contact's phone says whose; a send says who it went to, when that was recorded.
   if (m.direction === "in") return `${what} from ${messageFrom(m) ?? "client"}`;
   const { to } = messagePeople(m);
-  // Typed in the Quo app rather than sent from Crewtavo.
+  // Typed in the Quo app rather than sent from Field-27.
   if (m.channel === "sms" && m.origin === "quo") return to ? t("Text sent from Quo to {name}", { name: to }) : t("Text sent from Quo");
   return to ? `${what} sent to ${to}` : `${what} sent`;
 }

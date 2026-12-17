@@ -98,7 +98,7 @@ describe("the Docker instance", () => {
       .map((line) => line.trim().replace(/^- "?|"?$/g, "").replace(/\$\{(\w+):-([^}]*)\}/g, (_, name: string, fallback: string) => vars[name] || fallback));
   }
 
-  it("publishes Crewtavo's port on this computer only, unless CREWTAVO_BIND opens it", () => {
+  it("publishes Field-27's port on this computer only, unless CREWTAVO_BIND opens it", () => {
     // On every address, Docker hands some outside connections over from its own network (over IPv6,
     // or all of them on Docker Desktop), and those would pass for the web server's.
     expect(published()).toEqual(["127.0.0.1:8080:8080"]);

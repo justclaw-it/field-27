@@ -40,7 +40,7 @@ function keyMaterial(env: Env): { raw: Uint8Array<ArrayBuffer>; salt: string } {
   }
   const supabaseSecret = (env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY)?.trim();
   if (supabaseSecret) return { raw: encoder.encode(supabaseSecret), salt: "crewtavo/supabase-secret" };
-  throw new HttpError(500, "Crewtavo isn't fully set up yet (missing the database secret key). Ask whoever installed it to finish setup.");
+  throw new HttpError(500, "Field-27 isn't fully set up yet (missing the database secret key). Ask whoever installed it to finish setup.");
 }
 
 function deriveKey(env: Env, purpose: "encrypt" | "sign" | "instance"): Promise<CryptoKey> {
@@ -110,7 +110,7 @@ export async function verifyToken<T extends { exp: number }>(env: Env, token: st
 
 /**
  * Names this instance without saying anything secret, from its own key: a new web address that
- * answers with the same value reaches this Crewtavo (lib/address.ts).
+ * answers with the same value reaches this Field-27 (lib/address.ts).
  */
 export async function instanceFingerprint(env: Env): Promise<string> {
   const key = await deriveKey(env, "instance");

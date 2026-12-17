@@ -202,7 +202,7 @@ export function SopPage() {
     ...linksTo.map((p) => ({ id: p.id, title: p.title, page: p, why: t("Linked in this guide") })),
   ];
   // "#" beside a heading copies a link to it; the contents links just go there. A link to another
-  // guide (or any screen in Crewtavo) opens here without reloading the app; ⌘-click still opens a tab.
+  // guide (or any screen in Field-27) opens here without reloading the app; ⌘-click still opens a tab.
   // A picture opens full screen, to zoom into on a phone.
   const openPicture = (target: EventTarget) => {
     const img = target instanceof HTMLImageElement ? target : null;

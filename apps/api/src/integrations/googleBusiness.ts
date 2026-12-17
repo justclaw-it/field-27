@@ -3,7 +3,7 @@
  * accounts and locations it manages (Account Management and Business Information v1), and a
  * location's reviews and the replies to them (the v4 API, which still holds reviews).
  *
- * Every Crewtavo instance's Google Cloud project needs Google's approval for these APIs. Until then
+ * Every Field-27 instance's Google Cloud project needs Google's approval for these APIs. Until then
  * Google answers with zero quota, so the problem is told apart from the others (googleProblem): not
  * approved yet, the APIs not turned on, a sign-in that needs Reconnect, something about the location,
  * Google being busy, or another error.
@@ -57,7 +57,7 @@ function errorInfos(body: GoogleJson): Array<{ reason?: string; metadata?: Recor
 
 /** Google Cloud project problems (ErrorInfo reasons): the project itself, not the business's location. */
 const PROJECT_REASONS = ["CONSUMER_SUSPENDED", "CONSUMER_INVALID"];
-export const PROJECT_SUSPENDED = "the Google Cloud project Crewtavo signs in with is suspended or was deleted. Its owner can see why in Google Cloud.";
+export const PROJECT_SUSPENDED = "the Google Cloud project Field-27 signs in with is suspended or was deleted. Its owner can see why in Google Cloud.";
 
 /**
  * Which problem an error is. `scope` is what was called: a list of accounts or locations, where a

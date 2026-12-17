@@ -1,6 +1,6 @@
 /**
- * Claude and ChatGPT under Apps are what powers Crewtavo's own AI (a key, or for ChatGPT a person's
- * own plan). Using Crewtavo from inside either chat app is the connector, which is added and
+ * Claude and ChatGPT under Apps are what powers Field-27's own AI (a key, or for ChatGPT a person's
+ * own plan). Using Field-27 from inside either chat app is the connector, which is added and
  * managed in Settings → AI assistants and nowhere else: the app pages only point there.
  */
 import { readFileSync } from "node:fs";
@@ -15,7 +15,7 @@ const source = (path: string) => readFileSync(fileURLToPath(new URL(`../src/${pa
 const app = (more: Partial<AppRow>) => ({ id: "chatgpt", auth: "api_key", status: "disconnected", ...more }) as AppRow;
 
 describe("the Claude and ChatGPT apps", () => {
-  it.each(["anthropic", "chatgpt"])("%s is about Crewtavo's own AI, and points to Settings for the connector", (id) => {
+  it.each(["anthropic", "chatgpt"])("%s is about Field-27's own AI, and points to Settings for the connector", (id) => {
     const info = APP_INFO[id]!;
     expect(info.about).toContain("add the connector in Settings → AI assistants");
     expect(info.connectsWith).not.toMatch(/connector/i);
@@ -23,8 +23,8 @@ describe("the Claude and ChatGPT apps", () => {
     expect(info.access[0]).toMatch(/^Send (Anthropic|OpenAI) what an ask is about/);
     // The Assistant chat does look things up and change things, with this key: said, with whose access.
     expect(info.access.some((line) => line.startsWith("In the Assistant chat") && line.includes("the records that person's role can see") && line.includes("only as that person"))).toBe(true);
-    expect(info.access.join(" ")).not.toContain("it can't look things up in Crewtavo");
-    expect(info.about).toContain("the Assistant, Crewtavo's own AI chat");
+    expect(info.access.join(" ")).not.toContain("it can't look things up in Field-27");
+    expect(info.about).toContain("the Assistant, Field-27's own AI chat");
     // Nothing left that says it reads clients or changes the price list: that was the connector.
     expect(JSON.stringify(info)).not.toMatch(/Search clients|once you allow it|full access/);
   });
@@ -39,7 +39,7 @@ describe("the Claude and ChatGPT apps", () => {
   it("Ollama says where what the Assistant looks up goes, both ways it runs, and what it can't do", () => {
     const info = APP_INFO.ollama!;
     expect(info.access[0]).toMatch(/^Send Ollama's cloud, or the server whose address you give/);
-    expect(info.access.join(" ")).toContain("one on a private network only when whoever runs Crewtavo allows it");
+    expect(info.access.join(" ")).toContain("one on a private network only when whoever runs Field-27 allows it");
     expect(info.about).toContain("It powers the Assistant chat only");
     expect(info.about).toContain("don't count toward the monthly AI budgets");
     expect(info.about).toContain("none of them read PDFs here");
@@ -59,7 +59,7 @@ describe("the Claude and ChatGPT apps", () => {
   it("have no connector link on their pages: that's in Settings alone", () => {
     const page = source("features/apps/AppDetailPage.tsx");
     expect(page).not.toMatch(/ConnectorCard|mcp_url|mcpUrl|CONNECTOR_STEPS|Connector link copied/);
-    expect(page).toContain("<div>Using Crewtavo from inside {app.name}</div>");
+    expect(page).toContain("<div>Using Field-27 from inside {app.name}</div>");
     expect(page).toContain('Add the connector in <Link to="/settings?tab=assistants" style={{ textDecoration: "underline" }}>Settings → AI assistants</Link>.');
     const settings = source("features/settings/AssistantSettings.tsx");
     expect(settings).toContain("Connector link copied");
@@ -98,7 +98,7 @@ describe("AI across the app", () => {
 describe("words that name the AI", () => {
   const screens = ["kb/KnowledgeBasePage.tsx", "quotes/QuotePage.tsx", "quotes/DraftedCallout.tsx", "requests/RequestPage.tsx", "marketing/CampaignPage.tsx", "marketing/ShowcaseDialog.tsx", "marketing/GoogleReviews.tsx", "marketing/SocialComposer.tsx", "settings/QuoteSettings.tsx", "settings/JobCostSettings.tsx"];
 
-  it("say AI, not Claude, on the screens that use Crewtavo's own AI: it may be OpenAI answering", () => {
+  it("say AI, not Claude, on the screens that use Field-27's own AI: it may be OpenAI answering", () => {
     for (const screen of screens) {
       // Words people read: text between tags and quoted sentences, not code comments or the "claude" value drafts are saved with.
       const words = source(`features/${screen}`).split("\n").filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line)).join("\n").replace(/Claude or OpenAI key/g, "");

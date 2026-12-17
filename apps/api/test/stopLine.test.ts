@@ -1,5 +1,5 @@
 /**
- * Telling people how to stop texts (services/stopLine.ts): the first text Crewtavo writes to a
+ * Telling people how to stop texts (services/stopLine.ts): the first text Field-27 writes to a
  * number ends with "Reply STOP to opt out.", the ones after it don't, and a promotional text always
  * does. Checked on the helper itself and through the automation engine, where reminders, visit
  * notices and a campaign's own text go out. PostgREST is a stand-in answering over fetch, and
@@ -82,7 +82,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("a text Crewtavo writes", () => {
+describe("a text Field-27 writes", () => {
   /** The list of numbers told, as a stand-in that keeps what's written. `broken` fails every read and write. */
   const list = (told: string[] = [], broken = false) => {
     const kept = new Set(told);

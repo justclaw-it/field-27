@@ -51,7 +51,7 @@ describe("where a visit came from", () => {
   it("is nothing for a page within the visit", () => {
     expect(arrivalOf(page("https://greenlawn.com/services"), "https://greenlawn.com/")).toBeNull();
     expect(arrivalOf(page("https://www.greenlawn.com/services"), "https://greenlawn.com/")).toBeNull();
-    // The booking form on Crewtavo's address under the business's own domain.
+    // The booking form on Field-27's address under the business's own domain.
     expect(arrivalOf(page("https://greenlawn.com/thanks"), "https://crm.greenlawn.com/book/green-lawn/quote")).toBeNull();
     expect(arrivalOf(page("https://greenlawn.com/"), "")).toBeNull();
     expect(arrivalOf(page("https://greenlawn.com/"), "android-app://com.google.android.gm/")).toBeNull();

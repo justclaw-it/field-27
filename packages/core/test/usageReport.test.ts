@@ -64,7 +64,7 @@ describe("usage reports", () => {
     expect(screenOf("/a/b/c/d/e/f/g/h")).toBe("/a/b/c/d/e/f");
   });
 
-  it("hold only Crewtavo's own words, ranges and counts", () => {
+  it("hold only Field-27's own words, ranges and counts", () => {
     const report = buildUsageReport(
       input({
         connections: { stripe: true, "Bad Key!": true, ai: "Claude <script>", calendar: undefined },
@@ -125,7 +125,7 @@ describe("usage reports", () => {
   });
 });
 
-describe("error reports to Crewtavo", () => {
+describe("error reports to Field-27", () => {
   const now = new Date("2026-12-20T12:00:00Z");
   it("go while every business here lets them: asked during setup, or told a week ago, and not turned off", () => {
     expect(errorReportsOn([], now)).toBe(true);

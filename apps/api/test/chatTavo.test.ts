@@ -31,7 +31,7 @@ describe("what Tavo is told of Team chat", () => {
 
   it("says where it is, who reads its answer and that it acts as the person asking", () => {
     expect(note).toContain("Marcus Reyes mentioned you in #north-crew");
-    expect(note).toContain("Crewtavo shows your words to Marcus Reyes, and to others there only when they can see all that Marcus Reyes can");
+    expect(note).toContain("Field-27 shows your words to Marcus Reyes, and to others there only when they can see all that Marcus Reyes can");
     expect(note).toContain("you act as Marcus Reyes");
   });
 

@@ -442,7 +442,7 @@ describe("referrals on the client's home page", () => {
     state.tables.referrals = [
       { company_id: ROOFER, referrer_client_id: CLIENT, reward_status: "earned", reward_amount: 50, given_amount: 0, auto_apply: true, credits: [{ amount: 20 }] },
       { company_id: ROOFER, referrer_client_id: CLIENT, reward_status: "earned", reward_amount: 45.06, given_amount: 0, auto_apply: true, credits: [] },
-      // $50 given outside Crewtavo, $30 still to go on an invoice.
+      // $50 given outside Field-27, $30 still to go on an invoice.
       { company_id: ROOFER, referrer_client_id: CLIENT, reward_status: "earned", reward_amount: 80, given_amount: 50, auto_apply: true, credits: [] },
     ];
     const body = await (await hub({ t: "client", id: CLIENT })).json();
@@ -568,7 +568,7 @@ describe("a client opening a quote or invoice", () => {
     expect(await readClientLink(env, account.quotes[0].link.split("/hub/")[1]!)).toMatchObject({ t: "quote", id: QUOTE, via: "office", cc: 1 });
   });
 
-  it("isn't someone on the team looking at the client's link where they're signed in to Crewtavo", async () => {
+  it("isn't someone on the team looking at the client's link where they're signed in to Field-27", async () => {
     // The link a send hands back, or Copy Client Hub link: the office's copy, as a contact's is.
     const token = await tokenFor({ t: "quote", id: QUOTE, via: "office" });
     const from = (member: string) => app.request(`/api/hub/${token}`, { headers: { "X-Team-Member": member } }, env);
@@ -1984,7 +1984,7 @@ describe("autopay on the client's home page", () => {
     const home = await (await hub({ t: "client", id: CLIENT })).json();
     expect(home.invoices.map((i: { number: number; autopay: string | null }) => [i.number, i.autopay])).toEqual([[2, "paid"], [3, "charging"], [4, "failed"], [5, null]]);
     // The failed one, then paid by bank on Stripe's page: on its way, not waiting on the client
-    // (a bank payment in a Stripe account Crewtavo has left is the office's to follow).
+    // (a bank payment in a Stripe account Field-27 has left is the office's to follow).
     state.tables.stripe_invoices = [{ company_id: ROOFER, invoice_id: "inv-4", purpose: "invoice", status: "processing", detached_at: null }];
     const paying = await (await hub({ t: "client", id: CLIENT })).json();
     expect(paying.invoices.map((i: { number: number; autopay: string | null }) => [i.number, i.autopay])).toEqual([[2, "paid"], [3, "charging"], [4, "processing"], [5, null]]);

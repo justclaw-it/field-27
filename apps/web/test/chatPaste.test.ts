@@ -122,7 +122,7 @@ describe("pasting formatted words into Team chat", () => {
     expect(shown("<p>un<i>believ</i>able, <b>done</b></p>")).toMatchObject({ lines: [[{ text: "un" }, { kind: "italic" }, { text: "able, " }, { kind: "bold" }]] });
   });
 
-  it("keeps a mention copied from Crewtavo, and a heading's #", () => {
+  it("keeps a mention copied from Field-27, and a heading's #", () => {
     expect(paste("<p>Hey <button>@Marcus Reyes</button>, <b>gate</b> code</p>")).toBe("Hey @Marcus Reyes, **gate** code");
     expect(paste("<h2>Learn C#</h2>")).toBe("## Learn C#");
     expect(chatBlocks("## Learn C#")).toEqual([{ kind: "heading", children: [{ kind: "text", text: "Learn C#" }] }]);

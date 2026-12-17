@@ -1,6 +1,6 @@
 /**
- * Crewtavo - Drive on its Apps page, once it's installed: who has it, the Trash, whether importing
- * from Google Drive is set up on this Crewtavo (and how to set it up when it isn't), how much of the
+ * Field-27 - Drive on its Apps page, once it's installed: who has it, the Trash, whether importing
+ * from Google Drive is set up on this Field-27 (and how to set it up when it isn't), how much of the
  * company's storage is used (Settings → Storage has the limit), and where files are stored (Settings
  * → Hosting, on Railway).
  */
@@ -15,7 +15,7 @@ const GOOGLE_IMPORT_DOCS = "https://crewtavo.com/docs/connections/drive/#import-
 export function DrivePanel() {
   const session = useSession();
   const google = Boolean(session.config.googlePicker);
-  // Settings → Hosting is there for the owner and admins of a Crewtavo of its own on Railway.
+  // Settings → Hosting is there for the owner and admins of a Field-27 of its own on Railway.
   const hosting = session.config.singleCompany && session.config.platform === "railway";
   const storage = useStorageOverview();
   const managesLimit = managesStorage(session);
@@ -23,7 +23,7 @@ export function DrivePanel() {
     <Section className={kit.panel} id="app-setup" title="Drive is on">
       <p className={kit.text}>
         Owners, admins, office staff and estimators have <strong>Drive</strong> in the menu, with your company folders and every file on your clients' properties,
-        requests, quotes and jobs. Files deleted in Crewtavo, from plans to visit photos and receipts, stay in the <strong>Trash</strong> for 30 days.
+        requests, quotes and jobs. Files deleted in Field-27, from plans to visit photos and receipts, stay in the <strong>Trash</strong> for 30 days.
       </p>
       {storage.data && (
         <Facts>
@@ -40,10 +40,10 @@ export function DrivePanel() {
         <div className="grow">
           <div>{google ? "Importing from Google Drive is ready" : "Importing from Google Drive isn't set up yet"}</div>
           {google ? (
-            "In Drive, Import from Google Drive lets each person pick files from their own Google Drive. Crewtavo copies them in and keeps nothing of their Google account."
+            "In Drive, Import from Google Drive lets each person pick files from their own Google Drive. Field-27 copies them in and keeps nothing of their Google account."
           ) : (
             <>
-              Whoever runs this Crewtavo adds a Google sign-in and a browser key to it, once.{" "}
+              Whoever runs this Field-27 adds a Google sign-in and a browser key to it, once.{" "}
               <a href={GOOGLE_IMPORT_DOCS} target="_blank" rel="noreferrer">How to set it up <Icon name="external" size={12} /></a>
             </>
           )}

@@ -1,5 +1,5 @@
 /**
- * The open-source licenses that go with Crewtavo's builds (scripts/licenses.mjs): licenses.txt next
+ * The open-source licenses that go with Field-27's builds (scripts/licenses.mjs): licenses.txt next
  * to the web app (apps/web/licenses.ts) and server-licenses.txt next to the server
  * (scripts/build-server.mjs), each package found from the files bundled and listed with its license text.
  */
@@ -23,7 +23,7 @@ describe("packageRoot", () => {
     expect(packageRoot("/repo/node_modules/@fontsource-variable/figtree/index.css?used")).toBe("/repo/node_modules/@fontsource-variable/figtree");
     expect(packageRoot("C:\\repo\\node_modules\\dompurify\\dist\\purify.es.mjs")).toBe("C:/repo/node_modules/dompurify");
   });
-  it("leaves out Crewtavo's own code and a bundler's helpers", () => {
+  it("leaves out Field-27's own code and a bundler's helpers", () => {
     expect(packageRoot("/repo/apps/web/src/main.tsx")).toBeNull();
     expect(packageRoot("/repo/packages/core/src/money.ts")).toBeNull();
     expect(packageRoot("\0vite/preload-helper.js")).toBeNull();
@@ -106,7 +106,7 @@ describe("packagesIn", () => {
     writeFileSync(join(dir, path), text);
   };
 
-  it("reads each package once from its package.json and license file, and leaves out Crewtavo's own", () => {
+  it("reads each package once from its package.json and license file, and leaves out Field-27's own", () => {
     dir = mkdtempSync(join(tmpdir(), "licenses-"));
     write("node_modules/a/package.json", JSON.stringify({ name: "a", version: "1.0.0", license: "MIT", repository: { url: "git+https://github.com/x/a.git" } }));
     write("node_modules/a/LICENSE.md", "MIT License a");

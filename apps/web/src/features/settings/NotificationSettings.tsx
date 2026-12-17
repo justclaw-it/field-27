@@ -1,7 +1,7 @@
 /**
  * How I hear about things outside the app: per kind of notification, by email, text, or a push to
  * this phone. The bell in the app always shows everything. Above it, where the browser offers it,
- * installing Crewtavo as an app on this device (lib/install.ts).
+ * installing Field-27 as an app on this device (lib/install.ts).
  */
 import { isPlaceholderEmail } from "@crewtavo/core/email";
 import { marketingOn } from "@crewtavo/core/marketing";
@@ -83,7 +83,7 @@ export function NotificationSettings({ phone }: { phone: string | null }) {
     },
   });
   const push = useQuery({ queryKey: ["push-state"], queryFn: pushState, staleTime: 0 });
-  // On an iPhone, adding Crewtavo to the Home Screen is explained where notifications are turned on (PushRow).
+  // On an iPhone, adding Field-27 to the Home Screen is explained where notifications are turned on (PushRow).
   const canInstall = useInstallHint() === "prompt";
 
   const save = useMutation({
@@ -117,7 +117,7 @@ export function NotificationSettings({ phone }: { phone: string | null }) {
     const current = prefs.data ?? DEFAULT_NOTIFICATION_PREFS;
     save.mutate({ ...current, [channel]: on ? [...new Set([...current[channel], topic])] : current[channel].filter((x) => x !== topic) });
   };
-  // A sub on a sign-in Crewtavo made for them is emailed at the address the office keeps for them
+  // A sub on a sign-in Field-27 made for them is emailed at the address the office keeps for them
   // (their sign-in's own is a stand-in nothing is sent to), and texted at the phone they add here, or
   // else the office's (services/delivery.ts).
   const sub = isSub(session) && session.subcontractor?.own_sign_in ? session.subcontractor : null;
@@ -132,16 +132,16 @@ export function NotificationSettings({ phone }: { phone: string | null }) {
   return (
     <>
     {canInstall && (
-      <Section level={3} title={t("Crewtavo app")}>
+      <Section level={3} title={t("Field-27 app")}>
         <div className="set-stack">
-          <p className="set-note">{t("Install Crewtavo on this device. It opens in its own window, from your home screen or app list, like any other app.")}</p>
+          <p className="set-note">{t("Install Field-27 on this device. It opens in its own window, from your home screen or app list, like any other app.")}</p>
           <InstallAppButton style={{ justifySelf: "start" }} />
         </div>
       </Section>
     )}
     <Section level={3} title={t("Notifications")}>
       <div className="set-stack">
-        <p className="set-note">{t("The bell shows everything. Choose what also reaches you when you're not in Crewtavo.")}</p>
+        <p className="set-note">{t("The bell shows everything. Choose what also reaches you when you're not in Field-27.")}</p>
         <PushRow state={push.data} sub={pushSub} busy={pushToggle.isPending} onToggle={(on) => pushToggle.mutate(on)} onTest={() => test.mutate()} testing={test.isPending} />
         <FormError error={pushToggle.error} />
 
@@ -189,7 +189,7 @@ export function NotificationSettings({ phone }: { phone: string | null }) {
         {isSub(session)
           ? !available("email") && (
             <p className="set-note">
-              {session.config.features.email ? t("Ask {company} to add your email to get these by email.", { company: session.company.name }) : t("{company} doesn't send email from Crewtavo yet.", { company: session.company.name })}
+              {session.config.features.email ? t("Ask {company} to add your email to get these by email.", { company: session.company.name }) : t("{company} doesn't send email from Field-27 yet.", { company: session.company.name })}
             </p>
           )
           : !session.config.features.email && <p className="set-note">{t("Email needs the company's email connected (Settings → Email).")}</p>}
@@ -219,7 +219,7 @@ function PushRow({ state, sub, busy, testing, onToggle, onTest }: {
         <Icon name="phone" size={16} />
         <div className="grow">
           <div>{t("Get notifications on this iPhone")}</div>
-          <T text="Tap the Share button, choose <b>Add to Home Screen</b>, then open Crewtavo from your Home Screen and turn notifications on here." b={(s) => <strong>{s}</strong>} />
+          <T text="Tap the Share button, choose <b>Add to Home Screen</b>, then open Field-27 from your Home Screen and turn notifications on here." b={(s) => <strong>{s}</strong>} />
           {sub?.note && <> {sub.note}</>}
         </div>
       </div>
@@ -230,7 +230,7 @@ function PushRow({ state, sub, busy, testing, onToggle, onTest }: {
     return (
       <div className="callout callout-warning">
         <Icon name="bell" size={16} />
-        <div className="grow">{t("Notifications are blocked for Crewtavo in this browser. Allow them in the browser's site settings, then come back here.")}</div>
+        <div className="grow">{t("Notifications are blocked for Field-27 in this browser. Allow them in the browser's site settings, then come back here.")}</div>
       </div>
     );
   }

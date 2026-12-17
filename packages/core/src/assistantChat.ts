@@ -1,5 +1,5 @@
 /**
- * Crewtavo's own AI chat (the Assistant page, and its panel beside a record): what the person lets
+ * Field-27's own AI chat (the Assistant page, and its panel beside a record): what the person lets
  * it do in a chat, the models it can answer with, and what a message carries. The API
  * (routes/assistant.ts, services/assistantChat.ts) and the page share these.
  *

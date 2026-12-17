@@ -1,5 +1,5 @@
 /**
- * Crewtavo's own small translation layer, the same in the web app, the API and core.
+ * Field-27's own small translation layer, the same in the web app, the API and core.
  *
  *   t("Clock in")                                         the English text is the key
  *   t("Quote #{number} sent to {client}", { number, client })

@@ -294,7 +294,7 @@ export function decodeCursor(text: string): Cursor {
   } catch {
     // Not one of ours.
   }
-  throw new HttpError(400, "That cursor isn't one Crewtavo gave. Use next_cursor from the page before, as it was.");
+  throw new HttpError(400, "That cursor isn't one Field-27 gave. Use next_cursor from the page before, as it was.");
 }
 
 /** A page of the company's records, and the cursor for the next one (null at the end). */

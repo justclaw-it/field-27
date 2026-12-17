@@ -1,8 +1,8 @@
 /**
  * How you compare (features/marketing/ReviewCompare.tsx, reviewCompareState.ts, reviewPlaces.ts).
- * Google's terms let Crewtavo keep a place's ID and nothing else about it, so these fail if:
+ * Google's terms let Field-27 keep a place's ID and nothing else about it, so these fail if:
  *   - anything Google says about a place is written to this browser's storage, kept in the copy of
- *     screens saved for offline, or sent to Crewtavo's server (only place IDs go there);
+ *     screens saved for offline, or sent to Field-27's server (only place IDs go there);
  *   - Google's content is on the screen without its attribution and notices, or its attribution is
  *     on a list Google had no part in;
  *   - the card asks Google anything before Compare now is pressed, or lets it be pressed again
@@ -104,7 +104,7 @@ describe("Google's words, shown as Google asks", () => {
     expect(size).toBeLessThanOrEqual(16);
     expect(rule.toLowerCase()).toContain("color: #5e5e5e;");
     expect(css).toMatch(/:root\.dark \.google-attribution \{ color: #fff; \}/);
-    // Google's content is told apart from Crewtavo's by a box of its own.
+    // Google's content is told apart from Field-27's by a box of its own.
     expect(/\.google-box \{([^}]*)\}/.exec(css)?.[1]).toMatch(/border: 1px solid/);
   });
 });
@@ -265,7 +265,7 @@ describe("Compare now", () => {
 
   it("says the figures are Google's as of now, with no change over time", () => {
     const card = source("features/marketing/ReviewCompare.tsx");
-    expect(card).toContain("Google's figures as of ${formatTime(run.at)}. Crewtavo doesn't keep them, so there's no change over time to show");
+    expect(card).toContain("Google's figures as of ${formatTime(run.at)}. Field-27 doesn't keep them, so there's no change over time to show");
     expect(card).not.toMatch(/Checked again every week|Last checked|week to week|Since \$\{/);
   });
 });
@@ -323,7 +323,7 @@ describe("adding a business", () => {
 // Nothing Google says is kept, anywhere.
 // -----------------------------------------------------------------------------------------------
 
-/** Words and numbers only Google's answers in these tests contain. None may be stored, or reach Crewtavo's server. */
+/** Words and numbers only Google's answers in these tests contain. None may be stored, or reach Field-27's server. */
 const GOOGLE_SAID = ["Rival Gutters ZQX", "Rival", "ZQX", "17 Quarry Rd", "Quarry", "cid=777001", "maps.google.com", "4.37", "98765", "Ourselves Gutters QWV", "QWV", "OPERATIONAL"];
 
 describe("what Google says about a place", () => {
@@ -375,7 +375,7 @@ describe("what Google says about a place", () => {
           const id = url.split("/").pop()!;
           return Response.json({ id, displayName: { text: id === "ChIJ_rival" ? "Rival Gutters ZQX" : "Ourselves Gutters QWV" }, rating: 4.37, userRatingCount: 98765, googleMapsUri: "https://maps.google.com/?cid=777001", businessStatus: "OPERATIONAL" });
         }
-        // Crewtavo's server, which keeps only what it's sent.
+        // Field-27's server, which keeps only what it's sent.
         toCrewtavo.push(sent);
         if (sent.method === "PUT") server.enabled = sent.body.enabled;
         if (sent.method === "POST") server.places.push({ id: `row-${server.places.length + 1}`, place_id: sent.body.place_id, is_own: sent.body.own });
@@ -415,7 +415,7 @@ describe("what Google says about a place", () => {
     expect(writes).toEqual([]);
   });
 
-  it("is never sent to Crewtavo's server, which gets place IDs and the switch and nothing else", async () => {
+  it("is never sent to Field-27's server, which gets place IDs and the switch and nothing else", async () => {
     await useTheCard();
     expect(toCrewtavo.map((s) => `${s.method} ${s.url}`)).toEqual([
       "PUT /api/reviews/compare/enabled",
@@ -444,7 +444,7 @@ describe("what Google says about a place", () => {
     expect(JSON.stringify(server)).toBe('{"enabled":false,"places":[{"id":"row-2","place_id":"ChIJ-ours","is_own":true}]}');
   });
 
-  it("stays off when Google refuses the key, and nothing is sent to Crewtavo", async () => {
+  it("stays off when Google refuses the key, and nothing is sent to Field-27", async () => {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => {
       if (String(input).startsWith("https://places.googleapis.com/")) return Response.json({ error: { status: "PERMISSION_DENIED", message: "Places API (New) has not been used in project 1 before or it is disabled." } }, { status: 403 });
       toCrewtavo.push({ url: String(input), method: "?", body: null });
@@ -504,7 +504,7 @@ describe("the code that handles Google's answers", () => {
     expect(card).not.toMatch(/useQuery\(\{[^}]*(readPlace|searchPlaces)/);
   });
 
-  it("talks to Crewtavo's server in four places only, each written out with what it sends", () => {
+  it("talks to Field-27's server in four places only, each written out with what it sends", () => {
     const state = code("features/marketing/reviewCompareState.ts");
     expect([...state.matchAll(/api\.(get|put|post|delete)<[^(]*\(([^\n]*)\);/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual([
       'get "/reviews/compare"',

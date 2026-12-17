@@ -1,6 +1,6 @@
 /**
  * The client kit's parts (client.module.css): the pages a business's clients and subs open from a
- * link, in the business's color (or the navy its paper prints in) and logo, never Crewtavo's green. A page is ClientPage > ClientHeader + ClientBody, with
+ * link, in the business's color (or the navy its paper prints in) and logo, never Field-27's green. A page is ClientPage > ClientHeader + ClientBody, with
  * white cards on the grey ground; Done says something finished, Broken that a link doesn't work.
  */
 import { documentColor } from "@crewtavo/core/documents";
@@ -25,7 +25,7 @@ function shade(hex: string, amount: number): string {
 
 /**
  * The color a page wears for a business with no brand color of its own: the navy its quotes and
- * invoices print in (documentColor), as its Client Hub falls back to. Never Crewtavo's green.
+ * invoices print in (documentColor), as its Client Hub falls back to. Never Field-27's green.
  */
 export const FALLBACK_COLOR = documentColor({ color: null }, null);
 

@@ -192,7 +192,7 @@ describe("the email for a message", () => {
     expect(messageEmail({ formName: "Quote form", submission: { ...s, subject: "Quote please" }, link: "x" }).subject).toBe("Quote please");
     // Without a link (the server doesn't know its own address), it says where the request is.
     const unlinked = messageEmail({ formName: "Contact form", submission: s, link: null }).text;
-    expect(unlinked).toContain("It's in Requests in Crewtavo.");
+    expect(unlinked).toContain("It's in Requests in Field-27.");
     expect(unlinked).not.toContain("http");
   });
 
@@ -268,7 +268,7 @@ describe("a form's bot check", () => {
     expect(form.trimEnd().endsWith("</form>")).toBe(true);
   });
 
-  it("is one script line for Crewtavo's own check, from the form's own address", () => {
+  it("is one script line for Field-27's own check, from the form's own address", () => {
     const line = `<script src="${action}/check.js" async></script>`;
     expect(botCheckLines(action, "script")).toEqual([{ where: "Anywhere on each page that has the form", line }]);
     expect(botCheckLines(`${action}/`, "script")[0]!.line).toBe(line);

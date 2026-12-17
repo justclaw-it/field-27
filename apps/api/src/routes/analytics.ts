@@ -1,6 +1,6 @@
 /**
- * Website analytics (Apps → Crewtavo - Website Analytics). The business pastes one line into its
- * website: a script from its own Crewtavo, at a plain address (/v.js) blockers have less reason to
+ * Website analytics (Apps → Field-27 - Website Analytics). The business pastes one line into its
+ * website: a script from its own Field-27, at a plain address (/v.js) blockers have less reason to
  * stop than an analytics company's. Each page view goes to /v, and the database counts it without
  * cookies or anything that tells who the visitor was (services/analytics.ts has the rest).
  *
@@ -104,7 +104,7 @@ analytics.get("/analytics/setup", requireUser, requireCompany(ADMINS, "apps"), a
   if (day.error) throw dbError(day.error);
   return c.json({
     enabled: saved.enabled === true,
-    // One business on this server (a Crewtavo instance): the line needs no name.
+    // One business on this server (a Field-27 instance): the line needs no name.
     snippet: snippet(scriptUrl(c), c.env.CREWTAVO_SINGLE_COMPANY === "1" ? null : company.slug),
     site: websiteOf(company),
     counting: saved.host ?? null,

@@ -136,7 +136,7 @@ const unkeep = (id: string) => inStore("readwrite", (store) => store.delete(id))
 
 let askedToStay = false;
 /**
- * Asks the phone not to clear Crewtavo's storage when it runs low. An iPhone clears what a website
+ * Asks the phone not to clear Field-27's storage when it runs low. An iPhone clears what a website
  * kept after a week unused, unless it's on the Home Screen; this is the most a web app can ask.
  */
 function askToStay() {

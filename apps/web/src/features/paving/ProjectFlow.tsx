@@ -2,7 +2,7 @@
  * A trade project's page, start to finish: the takeoff from the map, the estimate priced from the
  * price list, the proposal the client signs online, the job and its schedule, and the invoices.
  * Paving (PavingProjectPage) passes its takeoff and estimate in. Each step uses the records the rest
- * of Crewtavo uses (quote, job, invoices), so nothing is typed twice.
+ * of Field-27 uses (quote, job, invoices), so nothing is typed twice.
  *
  * Paving's page is built from the trade pieces (TradeParts.tsx; Trade-Paving-Estimate and
  * Trade-Paving-Signed on the design canvas): the header, the steps as colored bars with a note under

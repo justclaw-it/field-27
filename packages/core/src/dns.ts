@@ -274,14 +274,14 @@ export function providerById(id: string | null | undefined): DnsProvider {
   return DNS_PROVIDERS.find((p) => p.id === id) ?? GENERIC_DNS_PROVIDER;
 }
 
-/** Cloudflare's "create token" page, filled in: Zone read and DNS edit, named Crewtavo. */
+/** Cloudflare's "create token" page, filled in: Zone read and DNS edit, named Field-27. */
 export function cloudflareTokenUrl(): string {
   const permissions = JSON.stringify([{ key: "dns", type: "edit" }, { key: "zone", type: "read" }]);
-  return `https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=${encodeURIComponent(permissions)}&accountId=*&zoneId=all&name=Crewtavo`;
+  return `https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=${encodeURIComponent(permissions)}&accountId=*&zoneId=all&name=Field-27`;
 }
 
 /**
- * A provider's note for where this Crewtavo runs: Railway is only named on Railway. Anywhere else
+ * A provider's note for where this Field-27 runs: Railway is only named on Railway. Anywhere else
  * the business's own server gets the certificate (Caddy, in the steps the screen gives).
  */
 export function providerNote(provider: DnsProvider, platform: AddressPlatform): string | null {

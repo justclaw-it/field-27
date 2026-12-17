@@ -104,7 +104,7 @@ describe("providerById", () => {
 });
 
 describe("cloudflareTokenUrl", () => {
-  it("pre-fills a DNS edit, Zone read token named Crewtavo", () => {
+  it("pre-fills a DNS edit, Zone read token named Field-27", () => {
     const [page, query] = cloudflareTokenUrl().split("?");
     expect(page).toBe("https://dash.cloudflare.com/profile/api-tokens");
     const params = Object.fromEntries(query.split("&").map((pair) => pair.split("=").map(decodeURIComponent)));
@@ -112,7 +112,7 @@ describe("cloudflareTokenUrl", () => {
       { key: "dns", type: "edit" },
       { key: "zone", type: "read" },
     ]);
-    expect(params).toMatchObject({ accountId: "*", zoneId: "all", name: "Crewtavo" });
+    expect(params).toMatchObject({ accountId: "*", zoneId: "all", name: "Field-27" });
     // Encoded, so the JSON's quotes, brackets and commas can't break the query string.
     expect(query).not.toMatch(/["[\]{},]/);
   });

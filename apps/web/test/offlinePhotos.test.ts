@@ -60,7 +60,7 @@ const store = new Map<string, string>();
 
 const closeApp: Array<() => void> = [];
 /**
- * Crewtavo opened on the phone, with or without signal: its modules loaded fresh, as after the
+ * Field-27 opened on the phone, with or without signal: its modules loaded fresh, as after the
  * phone closed it (whatever the last one held in memory is gone, and it sends nothing more).
  */
 async function openApp(signal: boolean) {
@@ -110,7 +110,7 @@ describe("a photo taken with no signal", () => {
     expect(app.phonePhotos()).toMatchObject([{ visitId: "v1", kept: true, sending: false }]);
     expect([app.photosNotSent("u1"), app.photosWaiting("u1")]).toEqual([1, 1]);
 
-    // The phone closed Crewtavo while it was put away. Opened again, in town.
+    // The phone closed Field-27 while it was put away. Opened again, in town.
     const next = await openApp(true);
     expect(next.phonePhotos()).toEqual([]);
     const reloaded = vi.spyOn(next.queryClient, "invalidateQueries");

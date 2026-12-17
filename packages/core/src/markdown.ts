@@ -9,7 +9,7 @@
  * A note someone typed (a job's instructions for the crew) is shown through it too, as a `note`:
  * its line breaks stay where they were typed, and a video's link stays a link.
  *
- * So are the AI chat's answers, as `chat`: links to Crewtavo's own screens (/jobs/…) stay links, and
+ * So are the AI chat's answers, as `chat`: links to Field-27's own screens (/jobs/…) stay links, and
  * tables ("| Crew | Free |") are tables.
  */
 import { videoEmbed, videoIframe } from "./video";
@@ -17,7 +17,7 @@ import { videoEmbed, videoIframe } from "./video";
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 const SAFE_LINK = /^(?:https?:\/\/|mailto:|tel:)/i;
-/** A link to one of Crewtavo's own screens: /jobs/…, not //other.site. */
+/** A link to one of Field-27's own screens: /jobs/…, not //other.site. */
 const APP_LINK = /^\/(?![/\\])/;
 
 /** GitHub's alert kinds as the editor's three callouts. */

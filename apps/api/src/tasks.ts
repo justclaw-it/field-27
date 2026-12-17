@@ -718,7 +718,7 @@ const SNOW_SITE_FIELDS =
   "job_id, trigger_in, salt_trigger_in, repeat_in, clear_by, priority, alerted_on, alerted_pushes, ice_alerted_on, job:jobs!inner(title, status, paused_at, client:clients(display_name), property:properties(line1, lat, lng))";
 
 /**
- * Snow (Apps → Crewtavo - Snow), hourly, for each business with it installed, by its own forecast
+ * Snow (Apps → Field-27 - Snow), hourly, for each business with it installed, by its own forecast
  * source:
  *
  *   - Between 10am and 10pm where the business is, the day before: when the snow forecast from 6pm

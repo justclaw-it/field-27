@@ -1,5 +1,5 @@
 /**
- * Crewtavo - Marketing on its Apps page: Install turns it on, and Uninstall turns it off, which
+ * Field-27 - Marketing on its Apps page: Install turns it on, and Uninstall turns it off, which
  * takes Marketing out of the sidebar and stops every automatic message it sends to clients (review
  * asks, their reminders, referral asks and campaigns, automated ones too: scheduled ones go back to
  * drafts), keeping everything (POST /api/marketing/enabled, public.marketing_set_enabled). Referral

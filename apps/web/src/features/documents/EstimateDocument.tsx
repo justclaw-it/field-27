@@ -1,7 +1,7 @@
 /**
  * A letter-size estimate or invoice (A4 outside the US and Canada) on the business's template: the
  * pages that print, that "Print or save PDF" makes, and that the homeowner's link shows once it's
- * signed, with both signatures on their lines. Page 1 has Crewtavo's letterhead or the business's
+ * signed, with both signatures on their lines. Page 1 has Field-27's letterhead or the business's
  * own picture of it; later pages a slim running header; every page the footer (the template's words
  * or the business's own picture) and "Page 2 of 3". Three ways to show it:
  *   - EstimateDocument: the pages themselves, 816 px wide (8.5 in; 793.7 px on A4), laid out as it's told.

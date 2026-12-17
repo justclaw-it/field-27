@@ -223,7 +223,7 @@ export function ClientPage() {
   const unpaid = work.data?.invoices.filter((i) => ["sent", "partially_paid", "overdue"].includes(i.status)) ?? [];
   const stopped = textsOff(c) || Boolean(stopFor(c.phone));
   // The review asks offered are the ones that can go: not to a client who opted out or is archived,
-  // nor by a way this Crewtavo can't send or the client can't get.
+  // nor by a way this Field-27 can't send or the client can't get.
   const ready = { email: session.config.features.email, sms: session.config.features.sms };
   // Texts are off when they asked, and when their number texted STOP.
   const reach = { ...reachOf(c, ready), textsOff: stopped };

@@ -2,7 +2,7 @@
  * Facebook & Instagram on its Apps page, once signed in (apps/api/src/services/metaConnect.ts): the
  * Page posts go to and its Instagram account, picked from the Pages the sign-in manages; permissions
  * missing, by name, with Reconnect (and, for a Page in a business portfolio, the two Instagram needs
- * then); the last step, switching the Meta app to Live, which Meta's API can't tell Crewtavo about;
+ * then); the last step, switching the Meta app to Live, which Meta's API can't tell Field-27 about;
  * when Meta asks for a new sign-in; and Check again. Marketing has to be installed for posts to go.
  */
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -200,7 +200,7 @@ export function MetaPanel({ app, onChanged }: { app: AppRow; onChanged: () => vo
             <Icon name="alert" size={16} />
             <div className={cx("grow", kit.calloutBody)}>
               <div>Last step: switch your Meta app to Live, or only you can see the posts.</div>
-              <span>In your app's dashboard, fill in the privacy page under <strong>App settings → Basic</strong>, then use the <strong>App mode</strong> switch at the top. Meta's API can't tell Crewtavo when it's Live, so tick the box once you've switched it.</span>
+              <span>In your app's dashboard, fill in the privacy page under <strong>App settings → Basic</strong>, then use the <strong>App mode</strong> switch at the top. Meta's API can't tell Field-27 when it's Live, so tick the box once you've switched it.</span>
               <div className={kit.calloutWide}><PrivacyLine /></div>
               <label className="checkbox">
                 <input type="checkbox" checked={false} disabled={live.isPending} onChange={() => live.mutate(true)} />

@@ -1,7 +1,7 @@
 /**
  * The pages a business's clients and subs open from a link (booking form, referral, showcase,
  * unsubscribe, a sub's paperwork) wear the business's brand color and logo, and the navy its paper
- * prints in when it has no brand color, as the Client Hub does: never Crewtavo's green.
+ * prints in when it has no brand color, as the Client Hub does: never Field-27's green.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -28,7 +28,7 @@ describe("the client kit's colors", () => {
     expect(read("public/PaperworkPage.tsx")).toContain("<ClientPage color={data?.company.color}>");
   });
 
-  it("draws check boxes, the disabled send button and dark-theme words without Crewtavo's green", () => {
+  it("draws check boxes, the disabled send button and dark-theme words without Field-27's green", () => {
     expect(css).toContain(':global(input[type="checkbox"]:not(.switch, [role="switch"]):is(:checked, :indeterminate)) { border-color: var(--brand); background-color: var(--brand); }');
     expect(css).toContain(".page .cta:global(.btn):disabled:not(:global(.is-loading)) { background: var(--fill-2);");
     expect(css).toContain(":global(.dark) .page { --brand-text: color-mix(in srgb, var(--brand) 45%, #fff); }");

@@ -10,7 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { minutesLeft, setupGroups, useSetupSteps, type SetupStep } from "./SetupProgress";
 import s from "./Onboard.module.css";
 
-/** Crewtavo's guide to these steps (crewtavo.com/docs), one heading for each. */
+/** Field-27's guide to these steps (crewtavo.com/docs), one heading for each. */
 export const SETUP_HELP = "https://crewtavo.com/docs/getting-started/first-sign-in/";
 
 export function SetupFrame({ at, made, finished, alone, step, back, onSignOut, stage, live, caption, children }: {

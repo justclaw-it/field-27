@@ -1,5 +1,5 @@
 /**
- * Crewtavo's own AI (services/ai.ts): which service answers each kind of ask, what comes back as an
+ * Field-27's own AI (services/ai.ts): which service answers each kind of ask, what comes back as an
  * answer, and what is said instead when there isn't a whole one. Anthropic's and OpenAI's APIs are
  * stand-ins here: fetch is stubbed, and each test answers the requests it expects. The database is
  * kept in memory (fixtures/memoryDb.ts).
@@ -142,7 +142,7 @@ describe("which service answers", () => {
     expect(asked.map((a) => [new URL(a.url).host, a.key])).toEqual([["api.anthropic.com", "sk-ant-company"], ["api.anthropic.com", "sk-ant-company"]]);
   });
 
-  it("is the company's OpenAI key when that's the only key it added, whoever asks and for what Crewtavo does by itself", async () => {
+  it("is the company's OpenAI key when that's the only key it added, whoever asks and for what Field-27 does by itself", async () => {
     await keys({ openai: "sk-openai-company" });
     const asked = serve({ openai: openaiSays("OK") });
     await ask();

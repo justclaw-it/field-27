@@ -3,7 +3,7 @@
  * setting up the server. Step by step to find the Account SID, Auth Token and number in Twilio; all
  * three are checked with Twilio before they're kept (the token encrypted, never shown again). Once
  * connected: the number texts go from, the address Twilio needs for incoming texts, and a button
- * that sets it on the number. A Crewtavo whose server was given a Twilio account works without any
+ * that sets it on the number. A Field-27 whose server was given a Twilio account works without any
  * of this, and says so. With Quo connected too, texts go through Quo instead, which this says first.
  */
 import { TEXT_CONSENT_HINT } from "@crewtavo/core/marketing";
@@ -98,7 +98,7 @@ function ConnectForm({ app, changing, optional, onSaved, onCancel }: { app: AppR
         </Step>
         <Step>On the console's first page, under <strong>Account Info</strong>, copy the <strong>Account SID</strong> and the <strong>Auth Token</strong> (click the eye to show it).</Step>
         <Step>Copy your number from <a href={TWILIO_NUMBERS} target="_blank" rel="noreferrer">Phone Numbers → Active numbers</a>.</Step>
-        <Step>Paste all three here. Crewtavo checks them with Twilio before saving, at no cost.</Step>
+        <Step>Paste all three here. Field-27 checks them with Twilio before saving, at no cost.</Step>
       </Steps>
       <form className="stack-sm" onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }}>
         <div className="form-grid">
@@ -128,7 +128,7 @@ function ConnectForm({ app, changing, optional, onSaved, onCancel }: { app: AppR
 
 function Connected({ app, state, onChanged, onChange }: { app: AppRow; state: TwilioState; onChanged: () => void; onChange: () => void }) {
   const point = useMutation({
-    meta: { inline: true, success: "Incoming texts now come to Crewtavo" },
+    meta: { inline: true, success: "Incoming texts now come to Field-27" },
     mutationFn: () => api.post(`/apps/${app.id}/webhook`),
     onSuccess: onChanged,
   });
@@ -161,7 +161,7 @@ function Connected({ app, state, onChanged, onChange }: { app: AppRow; state: Tw
             ) : (
               <div className="callout callout-warning" role="note">
                 <Icon name="alert" size={16} />
-                <div className="grow">Twilio can only reach a public https address, and this Crewtavo doesn't have one yet. Texts still go out.</div>
+                <div className="grow">Twilio can only reach a public https address, and this Field-27 doesn't have one yet. Texts still go out.</div>
               </div>
             )}
             <FormError error={point.error} />

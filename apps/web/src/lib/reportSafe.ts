@@ -25,7 +25,7 @@ export interface Site {
 type Loose = Record<string, any>;
 
 const OTHER_SITE = "[another site]";
-/** The services behind the app's own address whose paths start with names Crewtavo chose (lib/stack.ts on the server). */
+/** The services behind the app's own address whose paths start with names Field-27 chose (lib/stack.ts on the server). */
 const SUPABASE = new Set(["rest", "auth", "storage", "realtime", "functions"]);
 const name = (part: string) => (/^[A-Za-z0-9_-]{1,40}$/.test(part) ? part : ":x");
 

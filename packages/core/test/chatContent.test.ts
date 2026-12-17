@@ -80,7 +80,7 @@ describe("links", () => {
     expect(messageLinks("mail me: mailto:a@b.example, call tel:5551234")).toEqual([]);
   });
 
-  it("name this Crewtavo's quotes, invoices, jobs, clients and requests", () => {
+  it("name this Field-27's quotes, invoices, jobs, clients and requests", () => {
     expect(chatRecordLink(`${ORIGIN}/quotes/${QUOTE}`, ORIGIN)).toEqual({ kind: "quote", id: QUOTE, hub: false });
     expect(chatRecordLink(`${ORIGIN}/jobs/${QUOTE.toUpperCase()}?tab=visits#top`, ORIGIN)).toEqual({ kind: "job", id: QUOTE, hub: false });
     expect(chatRecordLink(`${ORIGIN}/invoices/${QUOTE}`, `${ORIGIN}/chat/abc`)?.kind).toBe("invoice");
@@ -101,7 +101,7 @@ describe("links", () => {
     expect(chatRecordLink(`${ORIGIN}/hub/${base64url("[1,2]")}.x`, ORIGIN, CO)).toBeNull();
   });
 
-  it("get a card under the message, at most three, not for this Crewtavo's other screens", () => {
+  it("get a card under the message, at most three, not for this Field-27's other screens", () => {
     const body = `${ORIGIN}/schedule then https://a.example ${ORIGIN}/quotes/${QUOTE} https://b.example https://c.example https://d.example`;
     expect(cardLinks(body, ORIGIN, CO).map((l) => l.href)).toEqual(["https://a.example", `${ORIGIN}/quotes/${QUOTE}`, "https://b.example"]);
     expect(cardLinks(body, ORIGIN, CO)[1]!.record?.kind).toBe("quote");

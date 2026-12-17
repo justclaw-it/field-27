@@ -1,5 +1,5 @@
 /**
- * Careers (Apps → Crewtavo - Careers): the "Apply now" form on the business's own website posts to
+ * Careers (Apps → Field-27 - Careers): the "Apply now" form on the business's own website posts to
  * /f/<key> the way a contact form does with Website Forms (websiteForms.ts), and each application
  * lands in Applicants (supabase/migrations/20261028000100_careers.sql). Fields are read the way a
  * contact form's are, for the name, email, phone and address, and then for what an employer asks:
@@ -207,7 +207,7 @@ export const fileSize = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1,
 
 /**
  * The email the people a careers form names get for each application (lib/email.ts renders it).
- * `link`: the applicant in Crewtavo; null when the server doesn't know its own address, and the email
+ * `link`: the applicant in Field-27; null when the server doesn't know its own address, and the email
  * says where to find them instead.
  */
 export function applicationEmail(input: { formName: string; application: Application; files: Array<{ name: string; field: string; size: number }>; link: string | null }): { subject: string; text: string } {
@@ -230,8 +230,8 @@ export function applicationEmail(input: { formName: string; application: Applica
       `New job application from your website's ${formName}.`,
       short.join("\n"),
       ...long,
-      attached.length ? `${attached.join("\n")}\nOpen ${files.length === 1 ? "it" : "them"} in Crewtavo.` : null,
-      link ?? "It's in Applicants in Crewtavo.",
+      attached.length ? `${attached.join("\n")}\nOpen ${files.length === 1 ? "it" : "them"} in Field-27.` : null,
+      link ?? "It's in Applicants in Field-27.",
       a.email ? `Reply to this email to answer ${first || "them"}.` : null,
     ].filter(Boolean).join("\n\n"),
   };

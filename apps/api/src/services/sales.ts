@@ -70,9 +70,9 @@ export type SendBody = z.infer<typeof sendSchema>;
 
 /**
  * What an AI assistant's send_quote and send_invoice take: email or text, to the client and their
- * contacts on file, in Crewtavo's usual words. No address and no words of its own, so text it reads
+ * contacts on file, in Field-27's usual words. No address and no words of its own, so text it reads
  * (a client's note, a website form) can't have it send a quote, or what it read elsewhere, to
- * anyone else; and no link only, since a link opens Crewtavo without anyone signing in.
+ * anyone else; and no link only, since a link opens Field-27 without anyone signing in.
  */
 export const assistantSendSchema = z.object({
   channel: z.enum(["email", "sms"]).default("email"),
@@ -85,7 +85,7 @@ export const assistantSendSchema = z.object({
 
 /** An assistant asked to send to an address that isn't the client's or one of their contacts'. */
 export const notOnFile = (to: string) =>
-  `An AI assistant only sends quotes and invoices to the client and their contacts on file, and ${to} isn't one of them. Send it from Crewtavo instead.`;
+  `An AI assistant only sends quotes and invoices to the client and their contacts on file, and ${to} isn't one of them. Send it from Field-27 instead.`;
 
 type Deliverable = { id: string; number: number | null; status?: string; client_id: string | null; total?: number; balance_due?: number; recurrence_rule?: string | null; client: { display_name: string; email: string | null; phone: string | null } | null };
 

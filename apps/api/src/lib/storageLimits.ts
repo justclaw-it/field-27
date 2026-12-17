@@ -48,7 +48,7 @@ import type { Db } from "./supabase";
 export const CACHE_MS = 30_000;
 /** How long to wait for the database's numbers before letting an upload go ahead. */
 const SNAPSHOT_TIMEOUT_MS = 5_000;
-/** Storage's bucket for Crewtavo's files: the only one limits apply to. */
+/** Storage's bucket for Field-27's files: the only one limits apply to. */
 const FILES = "files";
 /** A company's folder, as private.path_company reads it (lowercase only: anything else isn't one). */
 const COMPANY = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -681,7 +681,7 @@ export async function guardStorage(
   const rule = storageFolderRule(upload.folder);
   // One that doesn't say its size could be any size (a resumable upload's pieces aren't checked
   // again, and a form can be sent without a length), so where a limit applies a signed-in person
-  // says it. Crewtavo's own uploads always do.
+  // says it. Field-27's own uploads always do.
   if (upload.bytes === null && (rule.company || rule.person)) {
     const message = upload.resumable ? "Send the file's size (Upload-Length) when the upload starts." : "Send the file's size (Content-Length) with the upload.";
     return Response.json({ statusCode: "411", error: "Length Required", message }, { status: 411 });

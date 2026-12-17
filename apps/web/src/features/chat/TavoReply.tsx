@@ -164,7 +164,7 @@ function TavoApproval({ message, tavo }: { message: ChatMessage; tavo: ChatTavo 
           )}
           <div className={a.changeBody}>
             <div className={a.changeTitle}>{change.label}</div>
-            {/* Its own words for the change; what will happen is the title and the lines under it, which Crewtavo wrote. */}
+            {/* Its own words for the change; what will happen is the title and the lines under it, which Field-27 wrote. */}
             {change.summary && <div className={a.changeSummary}>“{change.summary}”</div>}
             {change.details.length > 0 && (
               <dl className={a.lines}>

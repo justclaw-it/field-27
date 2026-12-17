@@ -4,11 +4,11 @@
  * brings in the past.
  *
  *   POST /webhooks/quo/:company   Quo's deliveries for the company's number, signed with the key of
- *                                 the webhook Crewtavo made for it, each handled once.
+ *                                 the webhook Field-27 made for it, each handled once.
  *   POST /apps/quo/numbers        The workspace's numbers, for the key being pasted (or the one kept).
  *   PUT  /apps/quo/account        Connect: the key (checked with Quo) and the number; the webhook is
- *                                 made in Quo then, when Quo can reach this Crewtavo.
- *   POST /apps/quo/webhook        Make the webhook again, or bring it up to date (this Crewtavo moved).
+ *                                 made in Quo then, when Quo can reach this Field-27.
+ *   POST /apps/quo/webhook        Make the webhook again, or bring it up to date (this Field-27 moved).
  *   POST /apps/quo/test           Ask Quo to send the webhook a sample, to see it get through.
  *   PATCH /apps/quo/settings      Keep calls or not; automatic texts in Quo's Done view or its inbox.
  *   POST /apps/quo/import         Bring in past texts and calls, in the background.
@@ -52,7 +52,7 @@ export const quo = new Hono<AppEnv>();
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** How often the last delivery's time is written down (a busy number gets many). */
 const HEARD_EVERY_MS = 5 * 60_000;
-/** Handled deliveries are kept a little past Quo's 28 hours of trying again; Crewtavo's own texts long enough to recognise them in an import. */
+/** Handled deliveries are kept a little past Quo's 28 hours of trying again; Field-27's own texts long enough to recognise them in an import. */
 const EVENTS_KEPT_MS = 3 * 86_400_000;
 const SENT_KEPT_MS = 400 * 86_400_000;
 
@@ -78,7 +78,7 @@ const reread = new Map<string, number>();
 const HANDLING_MS = 2 * 60_000;
 
 quo.post("/webhooks/quo/:company", async (c) => {
-  const refused = () => new HttpError(401, "Not a delivery for this Crewtavo.");
+  const refused = () => new HttpError(401, "Not a delivery for this Field-27.");
   const companyId = c.req.param("company");
   if (!UUID.test(companyId)) throw refused();
   const body = await c.req.text();
@@ -155,14 +155,14 @@ async function noteHeard(admin: Db, companyId: string, settings: QuoSettings) {
 export interface QuoState {
   number: { id: string; number: string; name: string } | null;
   webhook: {
-    /** Crewtavo made it in Quo, for this address. */
+    /** Field-27 made it in Quo, for this address. */
     set: boolean;
-    /** It was made for another address (this Crewtavo moved): bringing it up to date fixes it. */
+    /** It was made for another address (this Field-27 moved): bringing it up to date fixes it. */
     moved: boolean;
     url: string;
     problem: string | null;
   };
-  /** Quo can reach this Crewtavo (a public https address). */
+  /** Quo can reach this Field-27 (a public https address). */
   reachable: boolean;
   /** When Quo's last delivery got through. */
   heard_at: string | null;
@@ -253,7 +253,7 @@ async function keepWebhookKey(c: Context<AppEnv>, admin: Db, key: string, webhoo
 
 /**
  * Makes the webhook in Quo for the company's number, or brings the one there up to date (its
- * address, events and number), keeping its signing key; one whose key Crewtavo lost gets a new
+ * address, events and number), keeping its signing key; one whose key Field-27 lost gets a new
  * key from Quo. Others in the workspace sending to this company's address (left by an earlier
  * connection) are taken out. Returns what changed in the settings; what went wrong is kept for the
  * page to say, and the company stays connected: texts still go out without it.
@@ -262,7 +262,7 @@ async function setUpWebhook(c: Context<AppEnv>, admin: Db, key: string, settings
   const base = appUrl(c);
   const url = quoWebhookUrl(base, c.var.companyId);
   const input = { url, phoneNumberId: settings.phone_number_id, calls: settings.calls !== false };
-  if (!reachable(c.env, base)) return { webhook_problem: "Quo can only send replies and calls to a public https address, and this Crewtavo doesn't have one yet." };
+  if (!reachable(c.env, base)) return { webhook_problem: "Quo can only send replies and calls to a public https address, and this Field-27 doesn't have one yet." };
   try {
     let id = settings.webhook_id ?? null;
     if (id) {

@@ -120,7 +120,7 @@ export interface SignInLinkResult {
   link: string | null;
   texted: boolean;
   emailed: boolean;
-  /** Crewtavo couldn't text it: opens Messages on this phone with the text filled in. */
+  /** Field-27 couldn't text it: opens Messages on this phone with the text filled in. */
   sms_link: string | null;
   /** What didn't go out, and why. */
   reason: string | null;

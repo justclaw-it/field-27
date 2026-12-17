@@ -2,7 +2,7 @@
  * Delivers notifications beyond the bell: email, text and phone push, by each person's choices
  * (Settings → Profile → Notifications). Runs every minute, about a minute after each is made so
  * quick changes have folded together; one already read in the app is skipped. One email and one text
- * per person per run, however many notifications there are. A sub on a sign-in Crewtavo made for
+ * per person per run, however many notifications there are. A sub on a sign-in Field-27 made for
  * them is reached at the phone and email the office keeps on their record
  * (public.sub_notice_contacts), so the office's corrections reach them; a phone they put on their own
  * profile comes first for texts. Google reviews of 3 stars or more go by push only (byEmail), and 1 and
@@ -89,7 +89,7 @@ export async function deliverNotifications(env: Env, options: { minAgeSeconds?: 
     admin.from("profiles").select("user_id, email, phone, full_name, locale").in("user_id", userIds),
     admin.from("companies").select("id, name, email, timezone").in("id", companyIds),
     admin.from("push_subscriptions").select("id, user_id, endpoint, p256dh, auth").in("user_id", userIds),
-    // A sub's sign-in made by Crewtavo: the phone and email the office keeps for them, as they are now.
+    // A sub's sign-in made by Field-27: the phone and email the office keeps for them, as they are now.
     admin.rpc("sub_notice_contacts", { p_users: userIds }),
     // Team chat's quiet hours, for those with chat notifications in the batch.
     chatUsers.length
@@ -184,8 +184,8 @@ export async function deliverNotifications(env: Env, options: { minAgeSeconds?: 
             forEmail.length === 1 ? "" : t("{count} updates from {company}:", { count: forEmail.length, company: company.name }),
             ...forEmail.map(shown).map((i) => [oneLine(i.title), i.body && i.body !== i.title ? oneLine(i.body) : null, url(i.link)].filter(Boolean).join("\n")),
             base
-              ? t("You get these because of your notification settings. Change them in Crewtavo under Settings → Profile: {link}", { link: `${base}/settings?tab=profile` })
-              : t("You get these because of your notification settings. Change them in Crewtavo under Settings → Profile."),
+              ? t("You get these because of your notification settings. Change them in Field-27 under Settings → Profile: {link}", { link: `${base}/settings?tab=profile` })
+              : t("You get these because of your notification settings. Change them in Field-27 under Settings → Profile."),
           ].filter(Boolean).join("\n\n");
           const result = await sendEmail(
             env,

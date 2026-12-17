@@ -10,12 +10,12 @@ describe("key file", () => {
   });
 
   it("reads files from the first version too", () => {
-    const old = "Crewtavo spare keys for pat@example.com\nhttps://x\nMade 10/17/2026\n\nY0JZ-FZK1-FP0B\nY67P-PEDG-JM9G\n";
+    const old = "Field-27 spare keys for pat@example.com\nhttps://x\nMade 10/17/2026\n\nY0JZ-FZK1-FP0B\nY67P-PEDG-JM9G\n";
     expect(readKeyFile(old)).toEqual({ email: "pat@example.com", keys: keys.slice(0, 2) });
   });
 
   it("copes with a file someone opened and saved again", () => {
-    const edited = "﻿Crewtavo key file\r\nAccount:  pat@example.com \r\n1. y0jz-fzk1-fp0b\r\n1. Y0JZ-FZK1-FP0B\r\n";
+    const edited = "﻿Field-27 key file\r\nAccount:  pat@example.com \r\n1. y0jz-fzk1-fp0b\r\n1. Y0JZ-FZK1-FP0B\r\n";
     expect(readKeyFile(edited)).toEqual({ email: "pat@example.com", keys: ["Y0JZ-FZK1-FP0B"] });
   });
 

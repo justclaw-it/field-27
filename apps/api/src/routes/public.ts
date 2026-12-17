@@ -123,7 +123,7 @@ const SITE_PATHS = /\/hub\/[^/]+(?:\/(?:pay|print-ticket|autopay\/(?:setup|finis
 export const SITE_ONLY = "This code is only for paying or saving a card. Ask the business for your own link to see the rest.";
 
 /** An invoice reached through a copy of a link made without the money. */
-export const NO_MONEY_INVOICE = "This copy of the link leaves out invoices and payments. Open the invoice in Crewtavo instead.";
+export const NO_MONEY_INVOICE = "This copy of the link leaves out invoices and payments. Open the invoice in Field-27 instead.";
 
 /**
  * Stops a quote, invoice or client link the office has replaced: "Reset this client's links" on the
@@ -448,7 +448,7 @@ async function hubFields(admin: ReturnType<typeof adminClient>, companyId: strin
 }
 
 /**
- * Who is signed in to Crewtavo in the browser a Hub page was opened in, as the page says it (their
+ * Who is signed in to Field-27 in the browser a Hub page was opened in, as the page says it (their
  * user id; apps/web features/hub/document.ts teamMemberHere). Nothing is trusted to it: it only ever
  * keeps an open from being counted as the client's.
  */
@@ -1387,7 +1387,7 @@ publicRoutes.post("/public/forms/:company/:form", async (c) => {
       ...(made.visit_id && { calendar: bookingCalendar(company, { id: made.visit_id, title, starts_at: made.starts_at, ends_at: made.ends_at }, body.address) }),
     };
   } else {
-    // The client Crewtavo already has (by email, else phone) or a new lead, and their property.
+    // The client Field-27 already has (by email, else phone) or a new lead, and their property.
     found = must(
       await admin.rpc("booking_form_client", { p_company: company.id, p_name: body.name, p_email: body.email, p_phone: body.phone, p_address: asJson(body.address) }),
     ) as { client_id: string; property_id: string; matched: boolean; new_property: boolean };
@@ -1805,7 +1805,7 @@ async function clientHome(c: Parameters<typeof appUrl>[0], admin: ReturnType<typ
   const referralOn = marketingOn(companySettings) && referralsReady(companySettings);
   const referrals = referralSettings(companySettings);
   // Credit they've earned that goes on their next invoice: not on one yet, not given outside
-  // Crewtavo, and not one the office keeps off invoices (that may never reach an invoice).
+  // Field-27, and not one the office keeps off invoices (that may never reach an invoice).
   const earned = referralOn && money
     ? (await admin.from("referrals").select("reward_amount, given_amount, credits:referral_credits(amount)").eq("company_id", companyId).eq("referrer_client_id", clientId).eq("reward_status", "earned").eq("auto_apply", true)).data ?? []
     : [];

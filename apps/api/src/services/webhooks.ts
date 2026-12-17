@@ -1,6 +1,6 @@
 /**
  * Webhooks (Settings → API and webhooks): telling a business's own addresses (a Zapier or Make hook,
- * an n8n workflow, its own server) when something happens in Crewtavo.
+ * an n8n workflow, its own server) when something happens in Field-27.
  *
  * The database queues the events (private.webhook_on_change, 20261211120000_api_keys_and_webhooks.sql)
  * and the "webhooks" task sends them every minute (tasks.ts), as the outbox is drained: claimed a few
@@ -14,9 +14,9 @@
  * The signature is HMAC-SHA256 over "<timestamp>.<body>" in the Crewtavo-Signature header, as
  * t=<unix seconds>,v1=<hex>, so a receiver can check both who sent it and that it's fresh (docs/webhooks.md).
  *
- * Crewtavo sends only to https addresses on the internet: never this server, its network or a cloud's
+ * Field-27 sends only to https addresses on the internet: never this server, its network or a cloud's
  * metadata service (lib/publicHttp.ts checks the address it connects to), unless whoever runs
- * Crewtavo names the host in CREWTAVO_WEBHOOK_PRIVATE_HOSTS (n8n beside it, say). Redirects aren't
+ * Field-27 names the host in CREWTAVO_WEBHOOK_PRIVATE_HOSTS (n8n beside it, say). Redirects aren't
  * followed. Only a development or test build (NODE_ENV says so, as `npm run dev:api` sets it) sends
  * anywhere, so a receiver on localhost can be tried: a server started any other way is held to the
  * internet, NODE_ENV set or not.
@@ -69,7 +69,7 @@ export async function signWebhook(secret: string, timestamp: number, body: strin
  */
 const isDevelopment = (env: Pick<Env, "NODE_ENV">) => env.NODE_ENV === "development" || env.NODE_ENV === "test";
 
-/** Private hosts whoever runs Crewtavo lets webhooks reach: exact names and addresses, as CREWTAVO_SMTP_PRIVATE_HOSTS. */
+/** Private hosts whoever runs Field-27 lets webhooks reach: exact names and addresses, as CREWTAVO_SMTP_PRIVATE_HOSTS. */
 const allowedPrivate = (env: Pick<Env, "CREWTAVO_WEBHOOK_PRIVATE_HOSTS">, url: URL) =>
   (env.CREWTAVO_WEBHOOK_PRIVATE_HOSTS ?? "").split(/[\s,]+/).map(hostKey).filter(Boolean).includes(hostKey(url.hostname));
 
@@ -88,9 +88,9 @@ export function webhookUrlProblem(env: Pick<Env, "NODE_ENV" | "CREWTAVO_WEBHOOK_
   if (url.username || url.password) return "Leave the name and password out of the address. Your tool can check each delivery's signature instead.";
   if (reachesAnywhere(env, url)) return null;
   if (privateHost(url)) {
-    return `${url.hostname} is on a private network, and Crewtavo only sends webhooks to the internet. If it's your own server beside Crewtavo, whoever runs Crewtavo can allow it by setting CREWTAVO_WEBHOOK_PRIVATE_HOSTS to ${hostKey(url.hostname)}.`;
+    return `${url.hostname} is on a private network, and Field-27 only sends webhooks to the internet. If it's your own server beside Field-27, whoever runs Field-27 can allow it by setting CREWTAVO_WEBHOOK_PRIVATE_HOSTS to ${hostKey(url.hostname)}.`;
   }
-  if (url.protocol !== "https:") return "Use an https:// address: Crewtavo sends events only over https, so they can't be read on the way.";
+  if (url.protocol !== "https:") return "Use an https:// address: Field-27 sends events only over https, so they can't be read on the way.";
   return null;
 }
 
@@ -152,7 +152,7 @@ export async function postWebhook(env: Pick<Env, "NODE_ENV" | "CREWTAVO_WEBHOOK_
     return done({ ok: false, status: null, body: null, error: "The endpoint's address isn't a web address." });
   }
   const anywhere = reachesAnywhere(env, url);
-  if (!anywhere && url.protocol !== "https:") return done({ ok: false, status: null, body: null, error: "Not sent: Crewtavo sends webhooks only to https addresses." });
+  if (!anywhere && url.protocol !== "https:") return done({ ok: false, status: null, body: null, error: "Not sent: Field-27 sends webhooks only to https addresses." });
   if (!anywhere && privateHost(url)) return done({ ok: false, status: null, body: null, error: `Not sent: ${url.hostname} is on a private network.` });
   const bytes = new TextEncoder().encode(payload);
   try {
@@ -164,7 +164,7 @@ export async function postWebhook(env: Pick<Env, "NODE_ENV" | "CREWTAVO_WEBHOOK_
     if (status >= 200 && status < 300) return done({ ok: true, status, body, error: null });
     const error =
       status >= 300 && status < 400
-        ? `Redirected${location ? ` to ${String(location).slice(0, 200)}` : ""}. Crewtavo doesn't follow redirects: use the address it points to.`
+        ? `Redirected${location ? ` to ${String(location).slice(0, 200)}` : ""}. Field-27 doesn't follow redirects: use the address it points to.`
         : `The endpoint answered ${status}.`;
     return done({ ok: false, status, body, error });
   } catch (err) {
@@ -320,7 +320,7 @@ export async function testEvent(admin: Db, companyId: string, company: string): 
       company_id: companyId,
       type: WEBHOOK_TEST_EVENT,
       object_type: "test",
-      data: { object: "test", message: `A test event from ${company}'s Crewtavo. If you can read this, the webhook works.` } as never,
+      data: { object: "test", message: `A test event from ${company}'s Field-27. If you can read this, the webhook works.` } as never,
     })
     .select("id")
     .single();

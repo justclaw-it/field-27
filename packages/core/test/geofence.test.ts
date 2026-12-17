@@ -69,9 +69,9 @@ describe("the setting (settings.clock.geofence)", () => {
 });
 
 describe("what the office is told under the setting", () => {
-  it("says plainly that the times go by when the phone notices, which is when Crewtavo is opened there, not when they pulled in", () => {
-    expect(GEOFENCE_NOTE).toContain("This goes by when the phone notices, and it only notices while Crewtavo is open on it");
-    expect(GEOFENCE_NOTE).toContain("Someone who pulls in at 8:00 and opens Crewtavo at 8:40 is at the property from 8:40");
+  it("says plainly that the times go by when the phone notices, which is when Field-27 is opened there, not when they pulled in", () => {
+    expect(GEOFENCE_NOTE).toContain("This goes by when the phone notices, and it only notices while Field-27 is open on it");
+    expect(GEOFENCE_NOTE).toContain("Someone who pulls in at 8:00 and opens Field-27 at 8:40 is at the property from 8:40");
     expect(GEOFENCE_NOTE).toContain("leaving is noticed when they next open it");
     for (const mode of ["remind", "clock"] as const) expect(GEOFENCE_MODE_HINTS[mode]).toMatch(/phone notices/);
     // And what the phone won't do by itself.
@@ -167,7 +167,7 @@ describe("leaving", () => {
 
   it("is never dated from an old fix outside: a run to the parts store at noon doesn't end the day's work at noon", () => {
     // 12:00 one fix on the way out for parts, and the phone is locked. Back at 12:20, working until
-    // 15:40 with the phone in a pocket. Crewtavo is opened again after leaving, at 15:45.
+    // 15:40 with the phone in a pocket. Field-27 is opened again after leaving, at 15:45.
     const noon = 120;
     const opened = noon + 225;
     const lunch = run([fix(900, noon)], [OAK], 200, there());
@@ -445,7 +445,7 @@ describe("a day, fix by fix (geofenceStep)", () => {
     return { state, done };
   }
 
-  /** Clock on Oak (in progress). They drive to Elm with the phone locked and open Crewtavo there at minute 30. The phone does what it decides. */
+  /** Clock on Oak (in progress). They drive to Elm with the phone locked and open Field-27 there at minute 30. The phone does what it decides. */
   function driveToElm(dayClock: boolean) {
     const oak = { ...OAK, status: "in_progress" };
     const atOak = run([fix(10, 0), fix(10, 1)], [oak, ELM]).state;

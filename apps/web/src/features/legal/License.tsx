@@ -85,7 +85,7 @@ export function LicenseNotice() {
   return (
     <div className={styles.notice}>
       <span className={styles.noticeText}>
-        Copyright (C) 2026 Joshua Viars. Crewtavo is free software under the GNU Affero General Public License, version 3, with the additional terms in its notice, and comes with no warranty. <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">Source code</a>
+        Field-27 by Two7 Design is a modified version of Crewtavo, not an official Crewtavo release. Copyright (C) 2026 Joshua Viars. Crewtavo is free software under the GNU Affero General Public License, version 3, with the additional terms in its notice, and comes with no warranty. <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">Source code</a>
         {" · "}<a href="/licenses.txt" target="_blank" rel="noopener noreferrer">Open-source licenses</a>
       </span>
       <details className={styles.full}>

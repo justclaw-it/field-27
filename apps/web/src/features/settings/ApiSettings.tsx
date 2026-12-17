@@ -3,7 +3,7 @@
  * business's own API keys for Zapier, Make, n8n or its own tools, and the addresses told when
  * something happens (webhooks), with each one's delivery log, Send test event and Resend.
  *
- * A key and a webhook's signing secret are shown once, in the dialog that made them; Crewtavo keeps
+ * A key and a webhook's signing secret are shown once, in the dialog that made them; Field-27 keeps
  * only a key's hash and the secret sealed. Making either asks for the person's password. The API
  * reference and the webhook guide are docs/api.md and docs/webhooks.md (crewtavo.com/docs).
  */
@@ -97,7 +97,7 @@ export function ApiSettings() {
 
       <Section level={3} title="Webhooks" count={endpoints.data?.length || undefined} action={<Button size="sm" icon="plus" onClick={() => setAdding(true)}>Add webhook</Button>} className={kit.panel}>
         <p className={kit.note}>
-          Crewtavo tells an address of yours when a client is added, a quote is approved, an invoice is paid and more, within a minute, signed so you can tell it's from here. <a href={WEBHOOK_DOCS} target="_blank" rel="noreferrer">Webhook guide</a>
+          Field-27 tells an address of yours when a client is added, a quote is approved, an invoice is paid and more, within a minute, signed so you can tell it's from here. <a href={WEBHOOK_DOCS} target="_blank" rel="noreferrer">Webhook guide</a>
         </p>
         {endpoints.isPending ? (
           <RowsSkeleton rows={1} />
@@ -144,7 +144,7 @@ function KeyList({ keys }: { keys: UseQueryResult<ApiKey[]> }) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: keysKey(session.company.id) }),
   });
   const askRevoke = async (key: ApiKey) => {
-    const body = `Anything using it stops reaching Crewtavo at once. Make a new key if you still need one for ${key.name}.`;
+    const body = `Anything using it stops reaching Field-27 at once. Make a new key if you still need one for ${key.name}.`;
     if (await confirm({ title: `Revoke ${key.name}?`, body, confirmLabel: "Revoke", danger: true })) revoke.mutate(key);
   };
   if (keys.isPending) return <RowsSkeleton rows={1} />;
@@ -192,7 +192,7 @@ function NewKeyDialog({ onClose }: { onClose: () => void }) {
 
   if (make.data) {
     return (
-      <Dialog open onClose={onClose} title={`${make.data.api_key.name}'s key`} description="Copy it now and paste it into your tool. You won't see it again: Crewtavo keeps only a fingerprint of it.">
+      <Dialog open onClose={onClose} title={`${make.data.api_key.name}'s key`} description="Copy it now and paste it into your tool. You won't see it again: Field-27 keeps only a fingerprint of it.">
         <div className="stack-sm">
           <CodeRow label="API key" value={make.data.key} done="Key copied" />
           <CodeRow label="API address" value={`${window.location.origin}/api/v1`} />
@@ -235,7 +235,7 @@ function NewKeyDialog({ onClose }: { onClose: () => void }) {
             </div>
           </fieldset>
         )}
-        <Field label="Your Crewtavo password" hint={PASSWORD_HINT}>
+        <Field label="Your Field-27 password" hint={PASSWORD_HINT}>
           <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} required />
         </Field>
         <FormError error={make.error} />
@@ -261,11 +261,11 @@ function endpointState(e: Endpoint): { label: string; tone: "good" | "danger" | 
   return { label: "On", tone: "good" };
 }
 
-/** Why Crewtavo turned an endpoint off, or what's going wrong with it. */
+/** Why Field-27 turned an endpoint off, or what's going wrong with it. */
 function endpointProblem(e: Endpoint): string | null {
   if (!e.enabled && e.disabled_reason === "gone") return `Turned off ${e.disabled_at ? timeAgo(e.disabled_at) : ""}: it answered 410 Gone, which Zapier does once a Zap is off. Turn it back on once it's ready.`.replace(" :", ":");
   if (!e.enabled && e.disabled_reason === "failing") return `Turned off ${e.disabled_at ? timeAgo(e.disabled_at) : ""}: every try failed for a day. Fix the address, send a test event, then turn it back on.`.replace(" :", ":");
-  if (e.enabled && e.consecutive_failures > 0) return `The last ${e.consecutive_failures === 1 ? "try" : `${e.consecutive_failures} tries`} failed${e.last_delivery?.error ? `: ${e.last_delivery.error}` : ""}. Crewtavo keeps trying.`;
+  if (e.enabled && e.consecutive_failures > 0) return `The last ${e.consecutive_failures === 1 ? "try" : `${e.consecutive_failures} tries`} failed${e.last_delivery?.error ? `: ${e.last_delivery.error}` : ""}. Field-27 keeps trying.`;
   return null;
 }
 
@@ -354,7 +354,7 @@ function AddEndpointDialog({ onClose, onAdded }: { onClose: () => void; onAdded:
           <input className="input" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={200} placeholder="New clients into our mailing list" />
         </Field>
         <EventChoices chosen={events} onChange={setEvents} />
-        <Field label="Your Crewtavo password" hint={PASSWORD_HINT}>
+        <Field label="Your Field-27 password" hint={PASSWORD_HINT}>
           <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} required />
         </Field>
         <FormError error={add.error} />
@@ -412,7 +412,7 @@ function EndpointDialog({ endpoint, onClose }: { endpoint: Endpoint; onClose: ()
     if (await confirm({ title: "Make a new signing secret?", body, confirmLabel: "Make a new secret" })) newSecret.mutate();
   };
   const askDelete = async () => {
-    const body = "Crewtavo stops sending events there, and its delivery log goes with it.";
+    const body = "Field-27 stops sending events there, and its delivery log goes with it.";
     if (await confirm({ title: `Delete the webhook to ${shortUrl(endpoint.url)}?`, body, confirmLabel: "Delete", danger: true })) remove.mutate();
   };
   const eventsChanged = [...events].sort().join() !== [...endpoint.events].sort().join();

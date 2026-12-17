@@ -1,6 +1,6 @@
 /**
  * How far AI may go for each role (core assistants.ts AiLimit), for owners and admins: under Settings
- * → AI assistants, and from the permission menu in Crewtavo's own chat. Each change saves as it's
+ * → AI assistants, and from the permission menu in Field-27's own chat. Each change saves as it's
  * picked. People choose up to it, in a chat or for Claude or ChatGPT they connect; the API and the
  * database hold them to it (routes/assistant.ts, the assistant_role_limits migration).
  */
@@ -74,6 +74,6 @@ export function TeamAiLimits() {
   );
 }
 
-/** What the limits mean beyond Crewtavo's own chat, under the list. */
+/** What the limits mean beyond Field-27's own chat, under the list. */
 export const TEAM_LIMITS_NOTE =
   "Owners are never limited, and a custom role follows its level. Claude or ChatGPT connected from outside follow these too, but can't wait for an OK: there, Ask first only looks things up, and Make changes leaves money and deleting alone.";

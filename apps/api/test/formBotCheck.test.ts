@@ -4,7 +4,7 @@ import type { Env } from "../src/env";
 import { encryptJson, verifyToken } from "../src/lib/crypto";
 import { CHECK_MIN_AGE_MS, CHECK_USES, CHECK_VALID_SECONDS, checkScript, CLOUDFLARE_UNREACHABLE, CLOUDFLARE_UNSURE, newCheckToken, SECRET_WRONG, SITE_KEY_WRONG } from "../src/services/formBotCheck";
 
-// A website form's bot check (services/formBotCheck.ts): Crewtavo's own script, or Cloudflare
+// A website form's bot check (services/formBotCheck.ts): Field-27's own script, or Cloudflare
 // Turnstile with the business's keys, on contact and careers forms. A check only watches, noting
 // what passed and what didn't, until an owner or admin tells the form to refuse messages without
 // it. The database's part (who chooses the check, that only the server notes, counts and makes a
@@ -179,7 +179,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("Crewtavo's own check", () => {
+describe("Field-27's own check", () => {
   it("only watches when it's turned on: a message without it is kept, and noted", async () => {
     const db = await withForm();
     const res = await post("email=jane%40example.com&message=Hi");
@@ -789,7 +789,7 @@ describe("the app's page", () => {
     const db = fakeDb({ tables: { ...tables, website_forms: () => row } });
     const res = await patch({ bot_check: "turnstile" });
     expect(res.status).toBe(400);
-    expect(((await res.json()) as { error: string }).error).toBe("This Crewtavo can't read your Turnstile keys any more. Enter them again, then turn it on for this form.");
+    expect(((await res.json()) as { error: string }).error).toBe("This Field-27 can't read your Turnstile keys any more. Enter them again, then turn it on for this form.");
     expect(db.formUpdates()).toEqual([]);
 
     fakeDb({ tables: { companies: tables.companies, website_forms: tables.website_forms } });

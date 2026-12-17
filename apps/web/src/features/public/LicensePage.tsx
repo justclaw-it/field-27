@@ -19,7 +19,7 @@ export function LicensePage() {
       <div className={`${authStyles.flow} ${authStyles.wide} ${styles.page}`}>
         <div>
           <h1 className={authStyles.title}>The Crewtavo Terms</h1>
-          <p className={authStyles.sub}>The terms the business that runs this server agreed to when it set up Crewtavo.</p>
+          <p className={authStyles.sub}>The terms the business that runs this server agreed to when it set up Field-27.</p>
         </div>
         <TermsSummary />
         <TermsText open />

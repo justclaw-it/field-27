@@ -1,5 +1,5 @@
 /**
- * Google reviews in Crewtavo (docs/marketing-plan.md, phase D): the Google Business Profile app
+ * Google reviews in Field-27 (docs/marketing-plan.md, phase D): the Google Business Profile app
  * brings one location's reviews into Marketing → Reviews while Marketing is installed, every 30
  * minutes (the review_sync task) or when someone presses Sync now.
  *
@@ -136,7 +136,7 @@ async function ownApp(env: Env, admin: Db, companyId: string) {
   return Boolean(appKeysOf(secret?.extra).client_id);
 }
 
-/** Any other problem, a busy or broken Google included. Crewtavo tries again by itself. */
+/** Any other problem, a busy or broken Google included. Field-27 tries again by itself. */
 export const ERROR_MESSAGE = "Reviews couldn't be brought in from Google just now.";
 
 /** What the app page and the Reviews tab say about a problem (integrations.last_error). */
@@ -263,7 +263,7 @@ export async function checkAccess(env: Env, admin: Db, companyId: string, found?
       p_title: detail === "none" ? "Google reviews need another Google account" : "Pick the location for your Google reviews",
       p_body: detail === "none"
         ? `${problemMessage("pick", detail)} Sign in with the one that does in Apps → Google Business Profile.`
-        : "Google lets Crewtavo in now. Pick the location whose reviews come in, in Apps → Google Business Profile.",
+        : "Google lets Field-27 in now. Pick the location whose reviews come in, in Apps → Google Business Profile.",
     }), "tell the office to pick a review location", { company_id: companyId });
   }
   return { accounts, problem: "pick" };

@@ -22,7 +22,7 @@ const env: Env = {
   ENCRYPTION_KEY: btoa(String.fromCharCode(...new Uint8Array(32).map((_, i) => i * 7))),
   APP_URL: "https://ops.example.com",
   RESEND_API_KEY: "re_test",
-  EMAIL_FROM: "Crewtavo <noreply@example.com>",
+  EMAIL_FROM: "Field-27 <noreply@example.com>",
 };
 const paying: Env = { ...env, STRIPE_SECRET_KEY: "sk_test_deployment" };
 
@@ -216,7 +216,7 @@ describe("a form that books priced services", () => {
       cancel_url: `https://ops.example.com/book/green-acres/mowing?booking=${BOOKING}&cancelled=1`,
       expires_at: String(Math.floor(NOW.getTime() / 1000) + 31 * 60),
     });
-    // Never the metadata the old Checkout handler reads, and nothing about cards on Crewtavo's side.
+    // Never the metadata the old Checkout handler reads, and nothing about cards on Field-27's side.
     expect(sent).not.toHaveProperty("metadata[company_id]");
     expect(db.booking().checkout_id).toBe("cs_test_page1");
   });

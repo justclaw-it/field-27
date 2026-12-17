@@ -21,7 +21,7 @@ const EMAIL = /(?<![A-Z0-9._%+-])[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-
 const PHONE = /(?<![\w/.-](?<![xX]))(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?![\w-](?<![xX]))/g;
 /** tel: and sms: links are phone numbers, however they're written (and sms: can carry the message). */
 const TEL_LINK = /\b(tel|sms):[^\s"'<>]+/gi;
-/** JWTs (Supabase sessions) and Crewtavo's signed links are base64url JSON: they start with "eyJ". */
+/** JWTs (Supabase sessions) and Field-27's signed links are base64url JSON: they start with "eyJ". */
 const TOKEN = /\beyJ[\w-]+(?:\.[\w-]+){1,2}/g;
 /** Path segments that are secrets: Client Hub, unsubscribe, referral, review and calendar links. */
 const SECRET_PATH = /\/(hub|u|refer|r|calendar)\/[^/?#\s"'<>]+/gi;
@@ -131,7 +131,7 @@ export function scrubEvent<T>(event: T): T {
 export const ANONYMOUS_HOST = "crewtavo.server";
 
 /**
- * An event for Crewtavo's own error tracker (usageReport.ts ERROR_REPORTS), after scrubEvent: the
+ * An event for Field-27's own error tracker (usageReport.ts ERROR_REPORTS), after scrubEvent: the
  * server's web addresses (`hosts`, like "ops.example.com") replaced wherever they appear (the page,
  * the script files, breadcrumbs, messages), and no server name, so nothing says whose server it was.
  */

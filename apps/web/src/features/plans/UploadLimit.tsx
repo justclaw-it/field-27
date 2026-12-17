@@ -1,6 +1,6 @@
 /**
- * When a file is bigger than this Crewtavo takes: say so, and on Railway let an owner or admin
- * raise the limit to 200 MB with one press (Crewtavo changes the storage service's FILE_SIZE_LIMIT
+ * When a file is bigger than this Field-27 takes: say so, and on Railway let an owner or admin
+ * raise the limit to 200 MB with one press (Field-27 changes the storage service's FILE_SIZE_LIMIT
  * through its Railway connection and restarts storage; apps/api/src/services/uploads.ts). Elsewhere,
  * or for everyone else, the docs say how.
  */
@@ -35,7 +35,7 @@ export function useTooLarge() {
     toast.error(error.message, {
       description: canRaise
         ? "You can raise the limit to 200 MB from here, or split the plan set into smaller PDFs."
-        : "Split the plan set into smaller PDFs, or ask whoever runs Crewtavo to raise the upload limit.",
+        : "Split the plan set into smaller PDFs, or ask whoever runs Field-27 to raise the upload limit.",
       action: canRaise ? { label: "Raise the limit", onClick: () => setOpen(true) } : { label: "How", onClick: () => window.open(PLAN_LIMIT_DOCS, "_blank", "noopener") },
     });
   };
@@ -57,7 +57,7 @@ export function UploadLimitDialog({ onClose }: { onClose: () => void }) {
         {state.error && <FormError error={state.error} />}
         {s && !s.connected && (
           <>
-            <p style={{ margin: 0 }}>Crewtavo can raise its upload limit to {fileSize(s.target)} for you once it's connected to your Railway project.</p>
+            <p style={{ margin: 0 }}>Field-27 can raise its upload limit to {fileSize(s.target)} for you once it's connected to your Railway project.</p>
             <p className="muted small" style={{ margin: 0 }}>Connect it under Settings → Web address (one press of Allow on Railway), then come back to the file. Or change it by hand on Railway.</p>
             <div className="form-actions">
               <a className="btn" href={PLAN_LIMIT_DOCS} target="_blank" rel="noreferrer">Do it by hand</a>
@@ -67,23 +67,23 @@ export function UploadLimitDialog({ onClose }: { onClose: () => void }) {
         )}
         {s?.connected && s.raised && (
           <>
-            <div className="callout callout-good"><Icon name="check" size={16} /><div className="grow">Done. This Crewtavo now takes files up to {fileSize(s.target)}.</div></div>
+            <div className="callout callout-good"><Icon name="check" size={16} /><div className="grow">Done. This Field-27 now takes files up to {fileSize(s.target)}.</div></div>
             <p className="muted small" style={{ margin: 0 }}>File storage is restarting with the new limit, which takes about a minute. Then add the file again.</p>
             <div className="form-actions"><Button variant="primary" onClick={onClose}>Close</Button></div>
           </>
         )}
         {s?.connected && !s.raised && s.limit !== null && s.limit >= s.target && (
           <>
-            <p style={{ margin: 0 }}>This Crewtavo already takes files up to {fileSize(s.limit)}. That file is bigger, so split it into smaller PDFs (most PDF readers can save a range of pages as their own file).</p>
+            <p style={{ margin: 0 }}>This Field-27 already takes files up to {fileSize(s.limit)}. That file is bigger, so split it into smaller PDFs (most PDF readers can save a range of pages as their own file).</p>
             <div className="form-actions"><Button variant="primary" onClick={onClose}>Close</Button></div>
           </>
         )}
         {s?.connected && !s.raised && (s.limit === null || s.limit < s.target) && (
           <>
             <p style={{ margin: 0 }}>
-              This Crewtavo takes files up to {s.limit ? fileSize(s.limit) : "a smaller size"}. Raise it to {fileSize(s.target)}, enough for most plan sets?
+              This Field-27 takes files up to {s.limit ? fileSize(s.limit) : "a smaller size"}. Raise it to {fileSize(s.target)}, enough for most plan sets?
             </p>
-            <p className="muted small" style={{ margin: 0 }}>Crewtavo changes the setting on Railway and restarts file storage. That takes about a minute, and uploads wait until it's back. Files you already have aren't touched.</p>
+            <p className="muted small" style={{ margin: 0 }}>Field-27 changes the setting on Railway and restarts file storage. That takes about a minute, and uploads wait until it's back. Files you already have aren't touched.</p>
             <FormError error={raise.error} />
             <div className="form-actions">
               <Button onClick={onClose}>Not now</Button>

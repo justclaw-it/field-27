@@ -1,5 +1,5 @@
 /**
- * Google reviews in Crewtavo (docs/marketing-plan.md, phase D): the Google Business Profile app
+ * Google reviews in Field-27 (docs/marketing-plan.md, phase D): the Google Business Profile app
  * brings one location's reviews in (apps/api/src/services/googleReviews.ts), each matched to a client
  * by name when only one fits, and Marketing → Reviews shows them with their numbers and replies.
  * Shared by the API and the web. The database matches with the same rules and folds names the same

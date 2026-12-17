@@ -40,7 +40,7 @@ export function timedFetch(url: string, ms = DB_REQUEST_TIMEOUT_MS): typeof fetc
 
 export function publishableKey(env: Env): string {
   const key = env.SUPABASE_PUBLISHABLE_KEY ?? env.SUPABASE_ANON_KEY;
-  if (!env.SUPABASE_URL || !key) throw new HttpError(500, "Crewtavo isn't fully set up yet (missing the database settings). Ask whoever installed it to finish setup.");
+  if (!env.SUPABASE_URL || !key) throw new HttpError(500, "Field-27 isn't fully set up yet (missing the database settings). Ask whoever installed it to finish setup.");
   return key;
 }
 
@@ -55,7 +55,7 @@ export function userClient(env: Env, accessToken: string, headers: Record<string
 }
 
 /**
- * Acts as the signed-in user for Crewtavo's own AI chat: the database holds the request to its
+ * Acts as the signed-in user for Field-27's own AI chat: the database holds the request to its
  * guards against what an AI reads, as it does an assistant connected from outside
  * (private.ai_acting, 20261203100300_ai_chat_guards.sql).
  */
@@ -85,7 +85,7 @@ const admins = new Map<string, Db>();
  */
 export function adminClient(env: Env): Db {
   const key = env.SUPABASE_SECRET_KEY ?? env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!env.SUPABASE_URL || !key) throw new HttpError(500, "Crewtavo isn't fully set up yet (missing the database secret key). Ask whoever installed it to finish setup.");
+  if (!env.SUPABASE_URL || !key) throw new HttpError(500, "Field-27 isn't fully set up yet (missing the database secret key). Ask whoever installed it to finish setup.");
   const id = `${env.SUPABASE_URL}\n${key}`;
   let admin = admins.get(id);
   if (!admin) admins.set(id, (admin = createClient<Database>(env.SUPABASE_URL, key, { auth: AUTH_OPTIONS, global: { fetch: timedFetch(env.SUPABASE_URL) } })));

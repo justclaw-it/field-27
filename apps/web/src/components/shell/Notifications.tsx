@@ -1,6 +1,6 @@
 /**
  * The bell: notifications for me (from automations such as "a quote was approved") and the
- * company's activity feed. New notifications are checked for every 30 seconds while Crewtavo is open
+ * company's activity feed. New notifications are checked for every 30 seconds while Field-27 is open
  * (and whenever it comes back into view), and show as a toast. Opening the bell to "For you" marks
  * what's there as read; the new ones keep their dot until it closes, so it's clear which they were.
  */
@@ -101,14 +101,14 @@ export function NotificationsButton() {
   });
   const unread = notifications.data?.filter((n) => !n.read_at).length ?? 0;
 
-  // Crewtavo installed on a phone's home screen or a computer's dock shows the count on its icon, as
+  // Field-27 installed on a phone's home screen or a computer's dock shows the count on its icon, as
   // other apps do (a browser tab has no icon to badge, and ignores it). Signed out, it goes.
   useEffect(() => {
     if (notifications.data) appBadge(unread);
   }, [unread, notifications.data]);
   useEffect(() => () => appBadge(0), []);
 
-  // New notifications for me that arrive while Crewtavo is open show as a toast. The first load (and
+  // New notifications for me that arrive while Field-27 is open show as a toast. The first load (and
   // switching company) only marks what's already there as seen.
   const seen = useRef<Set<string> | null>(null);
   useEffect(() => {

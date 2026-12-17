@@ -1,5 +1,5 @@
 /**
- * What only Tavo, the chat inside Crewtavo, can do: put a photo the person attached in the chat onto
+ * What only Tavo, the chat inside Field-27, can do: put a photo the person attached in the chat onto
  * a record. An assistant connected from outside (mcp.ts) has no chat, so it isn't offered this.
  * The photo is copied from the person's own chat folder (it stays in the chat too) into the
  * record's folder, and filed as the person, where their role lets them file one
@@ -34,7 +34,7 @@ export const chatFileTools = {
     }),
     area: "records",
     run: async (ctx, a) => {
-      if (!ctx.chatFiles) throw new Error("Only Crewtavo's own AI chat can do this, with a photo attached there.");
+      if (!ctx.chatFiles) throw new Error("Only Field-27's own AI chat can do this, with a photo attached there.");
       const own = `${ctx.companyId}/ai-chat/${ctx.userId}/`;
       const files = ctx.chatFiles.filter((f) => f.path.startsWith(own)).reverse();
       const file = files.find((f) => f.name === a.file_name) ?? files.find((f) => f.name.toLowerCase() === a.file_name.toLowerCase());

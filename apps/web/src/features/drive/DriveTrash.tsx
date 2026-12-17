@@ -1,5 +1,5 @@
 /**
- * The Trash: every file deleted in Crewtavo in the last 30 days, from Drive and from everywhere else
+ * The Trash: every file deleted in Field-27 in the last 30 days, from Drive and from everywhere else
  * (a visit photo, a receipt, a sub's paperwork), newest first. Each shows what this person can do
  * with it (drive_trash's restore): put it back, have a copy put in Company files when where it was
  * is gone, or download it (a sub's paperwork, an applicant's files or a receipt whose record is
@@ -133,7 +133,7 @@ export function TrashList() {
       ) : trash.error && !trash.data ? (
         <ErrorState error={trash.error} onRetry={() => trash.refetch()} />
       ) : items.length === 0 ? (
-        <EmptyState icon="trash" title="The Trash is empty">Files deleted in Crewtavo, from a plan to a visit photo or a receipt, wait here for {TRASH_DAYS} days in case you need them back.</EmptyState>
+        <EmptyState icon="trash" title="The Trash is empty">Files deleted in Field-27, from a plan to a visit photo or a receipt, wait here for {TRASH_DAYS} days in case you need them back.</EmptyState>
       ) : (
         <InboxList
           label="In the Trash"

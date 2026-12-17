@@ -38,7 +38,7 @@ function useAuthSettings() {
 }
 
 /**
- * Whether to offer "Create an account": only once Auth has said sign-up is open. A Crewtavo instance
+ * Whether to offer "Create an account": only once Auth has said sign-up is open. A Field-27 instance
  * turns it off (the owner invites everyone else), so while the answer is on its way, or when it
  * doesn't come (Auth still starting, no signal), there's no link to a form that would be turned away.
  */
@@ -148,7 +148,7 @@ const DAY = [
 ] as const;
 
 /**
- * Sign-in's picture (as Square, Origin and Pin do theirs): an inset navy panel with what Crewtavo does
+ * Sign-in's picture (as Square, Origin and Pin do theirs): an inset navy panel with what Field-27 does
  * in one line, and a slice of Home under it, cut off at the panel's edges so it reads as the real thing.
  */
 function DayPicture() {
@@ -241,7 +241,7 @@ export function LoginPage({ notice = null }: { notice?: string | null } = {}) {
   // The sign-in page is in the language picked on it, and the page says so (it may follow an English office screen).
   useEffect(() => showScreenLang(window.location.pathname, window.location.search, false), []);
   const settings = useAuthSettings();
-  // Already loaded by SessionProvider: whether this Crewtavo can text or email a sub a code on a new phone.
+  // Already loaded by SessionProvider: whether this Field-27 can text or email a sub a code on a new phone.
   const config = useQuery({ queryKey: ["config"], queryFn: loadConfig, staleTime: Infinity, meta: { silent: true } });
   const [mode, setMode] = useState<Mode>("sign_in");
   const [codeWay, setCodeWay] = useState<CodeWay>("text");
@@ -280,7 +280,7 @@ export function LoginPage({ notice = null }: { notice?: string | null } = {}) {
     } else {
       // Sent by the API from the company's own mailbox, so it reaches people Supabase's mailer won't.
       const result = await api.post<{ sent: boolean }>("/auth/email-link", { email: email.trim(), kind: kind === "link" ? "magiclink" : "recovery" });
-      // This Crewtavo can't send email at all (the same answer for every address).
+      // This Field-27 can't send email at all (the same answer for every address).
       if (!result.sent) return setEmailOff(true);
     }
     setSent({ kind, email: email.trim() });
@@ -361,10 +361,10 @@ export function LoginPage({ notice = null }: { notice?: string | null } = {}) {
       <AuthLayout>
         <div className={styles.flow}>
           <h1 className={styles.title}>{t("We can't email you a link")}</h1>
-          <p className={styles.sub}>{t("This Crewtavo isn't set up to send email yet, so here's how to get back in:")}</p>
+          <p className={styles.sub}>{t("This Field-27 isn't set up to send email yet, so here's how to get back in:")}</p>
           <ul className={styles.list} style={{ marginTop: 20 }}>
             <li><Icon name="users" size={16} /><span><T text="<b>On a team?</b> Ask the owner or an admin for a reset link. They make one under <b>Settings → People</b>, next to your name." b={(s) => <b>{s}</b>} /></span></li>
-            <li><Icon name="lock" size={16} /><span><T text="<b>The owner?</b> Upload the key file you saved when you set up Crewtavo." b={(s) => <b>{s}</b>} /></span></li>
+            <li><Icon name="lock" size={16} /><span><T text="<b>The owner?</b> Upload the key file you saved when you set up Field-27." b={(s) => <b>{s}</b>} /></span></li>
           </ul>
           <div className={styles.acts} data-stack="">
             <Button variant="primary" icon="lock" onClick={() => { setEmailOff(false); switchTo("recover"); }}>{t("I'm the owner: use my key file")}</Button>
@@ -421,7 +421,7 @@ export function LoginPage({ notice = null }: { notice?: string | null } = {}) {
   const heading = { sign_in: t("Sign in"), sign_up: t("Create your account"), magic_link: t("Sign in with email"), forgot: t("Reset your password"), recover: typingKey ? t("Type a spare key") : t("Use your key file") }[mode];
   const top =
     mode === "sign_in" ? (
-      signupOpen(settings.data) && <><span className={styles.topLead}>{t("New to Crewtavo?")}</span><button type="button" className="link-btn" onClick={() => switchTo("sign_up")}>{t("Create an account")}</button></>
+      signupOpen(settings.data) && <><span className={styles.topLead}>{t("New to Field-27?")}</span><button type="button" className="link-btn" onClick={() => switchTo("sign_up")}>{t("Create an account")}</button></>
     ) : mode === "sign_up" ? (
       <><span className={styles.topLead}>{t("Already have an account? ")}</span><button type="button" className="link-btn" onClick={() => switchTo("sign_in")}>{t("Sign in")}</button></>
     ) : null;
@@ -431,7 +431,7 @@ export function LoginPage({ notice = null }: { notice?: string | null } = {}) {
       <form className={styles.flow} onSubmit={submit} noValidate={false}>
         <h1 className={styles.title}>{heading}</h1>
         {mode === "sign_up" && <p className={styles.sub}>{t("Next you'll set up your business, then invite your team.")}</p>}
-        {mode === "recover" && !typingKey && <p className={styles.sub}><T text="Upload the key file you saved when you set up Crewtavo. It's called <b>{file}</b>." b={(s) => <strong>{s}</strong>} file={KEY_FILE_NAME} /></p>}
+        {mode === "recover" && !typingKey && <p className={styles.sub}><T text="Upload the key file you saved when you set up Field-27. It's called <b>{file}</b>." b={(s) => <strong>{s}</strong>} file={KEY_FILE_NAME} /></p>}
         {mode === "recover" && typingKey && <p className={styles.sub}>{t("Enter your email and one of the keys from your key file or printout. Each key works once.")}</p>}
 
         <div className={styles.form}>
@@ -518,7 +518,7 @@ const WAY_WORDS = {
 
 /**
  * A sub on a new phone signs in with a code (textCode.ts): their number or email, then the code. Text
- * comes first when this Crewtavo can text, with email for a sub with no phone on file; email alone when
+ * comes first when this Field-27 can text, with email for a sub with no phone on file; email alone when
  * it can't. The answer never says whether the number or address has a sign-in. Once in, the app opens
  * where they were: the offer or visit link they opened, or My day (AppShell sends a sub anywhere else there).
  */
@@ -552,7 +552,7 @@ function CodeSignIn({ initialWay, features, onBack }: { initialWay: CodeWay; fea
   const [now, setNow] = useState(Date.now);
   const wait = step.step === "code" ? resendIn(step.sentAt, now) : 0;
   const words = WAY_WORDS[way];
-  // Both ways are open only when this Crewtavo texts and emails; the other way is a link under the form.
+  // Both ways are open only when this Field-27 texts and emails; the other way is a link under the form.
   const otherWay: CodeWay | null = emailInstead(features) ? (way === "text" ? "email" : "text") : null;
 
   // The countdown to "Send a new code", from the time the last one went (a timer alone drifts in a background tab).

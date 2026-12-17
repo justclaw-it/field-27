@@ -4,7 +4,7 @@
  *
  * - An admin makes a one-time reset link for someone on their team (canMakeResetLink in
  *   packages/core/src/roles.ts says for whom).
- * - The owner uses one of their spare keys: one-time codes they saved when they set up Crewtavo,
+ * - The owner uses one of their spare keys: one-time codes they saved when they set up Field-27,
  *   like two-factor backup codes. They only work while none of the owner's companies can send
  *   email; once one can, "Forgot password" is the way in. Stored as keyed hashes
  *   (private.spare_keys), so a copy of the database alone can't be searched for them.

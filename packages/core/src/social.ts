@@ -42,7 +42,7 @@ export function missingPermissionWords(network: Network, missing: readonly strin
 
 /** The longest caption each network takes. Google's is from its own help, not the API's reference. */
 export const CAPTION_LIMITS: Record<Network, number> = { facebook: 63_206, instagram: 2_200, google: 1_500 };
-/** The longest caption Crewtavo keeps, whatever the network (social_posts.caption). */
+/** The longest caption Field-27 keeps, whatever the network (social_posts.caption). */
 export const CAPTION_MAX = 2_200;
 export const IG_MAX_HASHTAGS = 30;
 export const MAX_PHOTOS = 10;
@@ -338,7 +338,7 @@ export function fitCardText(text: string, options: { measure: (text: string, siz
 /** Instagram's shapes for one photo: 4:5 tall to 1.91:1 wide. A photo outside them is padded, never cropped. */
 export const INSTAGRAM_RATIO = { min: 0.8, max: 1.91 } as const;
 
-/** Crewtavo's own: --solid, and the stars' gold. */
+/** Field-27's own: --solid, and the stars' gold. */
 export const CARD_DEFAULT = "#0f2a35";
 export const CARD_INK = "#182430";
 export const STAR_GOLD = "#f5b400";
@@ -368,7 +368,7 @@ export interface CardColors {
   brand: boolean;
 }
 
-/** A card in the business's brand colour (settings.branding.color), else Crewtavo's, with words in white or ink, whichever reads better. */
+/** A card in the business's brand colour (settings.branding.color), else Field-27's, with words in white or ink, whichever reads better. */
 export function cardColors(brand: string | null | undefined): CardColors {
   const own = typeof brand === "string" && HEX.test(brand);
   const background = own ? brand.toLowerCase() : CARD_DEFAULT;

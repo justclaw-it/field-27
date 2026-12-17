@@ -1,6 +1,6 @@
 /**
  * The sign-in page's "Create an account" link (features/auth/LoginPage.tsx): offered only once Auth
- * has said sign-up is open. A Crewtavo instance turns sign-up off (the owner invites everyone else),
+ * has said sign-up is open. A Field-27 instance turns sign-up off (the owner invites everyone else),
  * so an instance never shows it, not even while Auth's settings are on their way or didn't come.
  */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

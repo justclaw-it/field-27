@@ -1,5 +1,5 @@
 /**
- * OpenAI's Responses API as Crewtavo asks it (integrations/openai.ts): what's sent on each route,
+ * OpenAI's Responses API as Field-27 asks it (integrations/openai.ts): what's sent on each route,
  * and reading the event stream a ChatGPT plan answers with. OpenAI is a stubbed fetch, built to its
  * published documentation: nothing here has run against the real service.
  */

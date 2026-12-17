@@ -6,14 +6,14 @@ import DOMPurify from "dompurify";
 const ALLOWED_TAGS = ["p", "br", "h2", "h3", "h4", "strong", "b", "em", "i", "u", "s", "ul", "ol", "li", "blockquote", "a", "hr", "code", "pre", "img", "iframe", "table", "thead", "tbody", "tr", "th", "td", "div"];
 const ALLOWED_ATTR = ["href", "src", "alt", "title", "target", "rel", "colspan", "rowspan", "width", "height"];
 
-/** A link to a screen in Crewtavo, like /kb/…; not //other.site, which is a link out. */
+/** A link to a screen in Field-27, like /kb/…; not //other.site, which is a link out. */
 export const isAppPath = (href: string) => /^\/(?![/\\])/.test(href);
 
 let hooked = false;
 function ensureHooks() {
   if (hooked) return;
   hooked = true;
-  // Links out open in a new tab and never get access to this window; a link to a screen in Crewtavo (/kb/…) opens here.
+  // Links out open in a new tab and never get access to this window; a link to a screen in Field-27 (/kb/…) opens here.
   DOMPurify.addHook("afterSanitizeAttributes", (node) => {
     const href = node.tagName === "A" ? node.getAttribute("href") : null;
     if (href && isAppPath(href)) {

@@ -1,7 +1,7 @@
 /**
  * Talking to the backend.
  *   - Supabase directly (supabase()) for reads and simple edits; row-level security protects data.
- *   - The Crewtavo API (api.get/post...) for business operations and anything needing a secret.
+ *   - The Field-27 API (api.get/post...) for business operations and anything needing a secret.
  * The SPA has no build-time settings: it loads /api/config at startup.
  */
 import type { Database } from "@crewtavo/core/database";
@@ -24,14 +24,14 @@ export interface AppConfig {
   /** Error reporting (Sentry or GlitchTip), when the deployment sets CREWTAVO_SENTRY_DSN. */
   sentry: MonitoringConfig | null;
   /**
-   * `emailCodes`: a sub can get a sign-in code by email, since this Crewtavo sends email in some way
+   * `emailCodes`: a sub can get a sign-in code by email, since this Field-27 sends email in some way
    * (its own sender or some company's mailbox). For the whole instance, never one business.
    */
   features: { ai: boolean; payments: boolean; email: boolean; sms: boolean; emailCodes?: boolean; smsCodes?: boolean; roofInsights: boolean; devMail?: boolean; findPaving?: boolean; chatgptPlan?: boolean };
   /**
    * Import from Google Drive (Drive's Google Picker), when the deployment sets GOOGLE_CLIENT_ID and
    * GOOGLE_PICKER_API_KEY: the OAuth client, the browser key and the Cloud project number. All public.
-   * Optional because a copy of the config saved by an older Crewtavo doesn't have it.
+   * Optional because a copy of the config saved by an older Field-27 doesn't have it.
    */
   googlePicker?: { clientId: string; apiKey: string; appId: string } | null;
 }
@@ -86,7 +86,7 @@ export function loadConfig(): Promise<AppConfig> {
     .then(async (res) => {
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new ApiError(body.error ?? msg("Couldn't connect to Crewtavo. Try again in a moment."), res.status);
+        throw new ApiError(body.error ?? msg("Couldn't connect to Field-27. Try again in a moment."), res.status);
       }
       const config = (await res.json()) as AppConfig;
       try {
@@ -110,7 +110,7 @@ export function loadConfig(): Promise<AppConfig> {
       throw error instanceof ApiError ? error : new ApiError(OFFLINE, 0, "network");
     })
     .then((config) => {
-      // A Crewtavo instance serves Supabase from its own address (apps/api/src/lib/stack.ts).
+      // A Field-27 instance serves Supabase from its own address (apps/api/src/lib/stack.ts).
       config.supabaseUrl ||= window.location.origin;
       if (typeof window !== "undefined") config.supabaseUrl = reachableSupabaseUrl(config.supabaseUrl, window.location.hostname);
       startMonitoring(config.sentry);
@@ -264,7 +264,7 @@ type DbResult = { data: unknown; error: { message: string; code?: string; detail
  */
 function dbFailure(result: DbResult): ApiError {
   // The server restarting isn't a database fault to report (a field action retries through it).
-  if (isRestarting(result.status)) return new ApiError(msg("Crewtavo is restarting. Try again in a moment."), result.status!, "restarting");
+  if (isRestarting(result.status)) return new ApiError(msg("Field-27 is restarting. Try again in a moment."), result.status!, "restarting");
   return friendlyDbError(result.error!);
 }
 

@@ -1,12 +1,12 @@
 /**
- * Crewtavo's API for a business's own tools (Zapier, Make, n8n, a script): the keys an owner or admin
+ * Field-27's API for a business's own tools (Zapier, Make, n8n, a script): the keys an owner or admin
  * makes in Settings → API and webhooks, what each may do, the records /api/v1 offers, and the events a
  * webhook can be told about. The web app, the API (apps/api/src/routes/apiV1.ts) and the database
  * (20261211120000_api_keys_and_webhooks.sql) use the same lists.
  *
  * A key acts for the business, not a person: it reads every record the API offers, and adds records
  * only where it was allowed, using the AI assistant areas (assistants.ts) the API has. It never gets
- * a link that opens Crewtavo without signing in (a client's Hub, a quote's or invoice's page), as an
+ * a link that opens Field-27 without signing in (a client's Hub, a quote's or invoice's page), as an
  * AI assistant never does (apps/api/src/lib/noAssistants.ts): those stay with people signed in.
  */
 import { assistantAreaLabel, type AssistantArea } from "./assistants";
@@ -80,7 +80,7 @@ export function apiAreaLabel(area: ApiArea): string {
 
 /** Why a key was refused adding something, in the API's answer. */
 export const apiKeyRefusal = (resource: ApiResource) =>
-  `This API key can't add ${apiResource(resource).label.toLowerCase()}. An owner or admin can make a key that may, in Crewtavo under Settings → API and webhooks.`;
+  `This API key can't add ${apiResource(resource).label.toLowerCase()}. An owner or admin can make a key that may, in Field-27 under Settings → API and webhooks.`;
 
 /** Events a webhook endpoint can choose. The database keeps the same list (webhook_endpoints.events). */
 export const WEBHOOK_EVENTS = [

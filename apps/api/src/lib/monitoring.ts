@@ -6,7 +6,7 @@
  *
  * Where errors go:
  *   * CREWTAVO_SENTRY_DSN set: to that project, the server's own.
- *   * Otherwise, on a released server: to Crewtavo's own error tracker (core usageReport.ts
+ *   * Otherwise, on a released server: to Field-27's own error tracker (core usageReport.ts
  *     ERROR_REPORTS), anonymously (anonymizeEvent: no web address, no server name), under the same
  *     consent as the usage report: not when CREWTAVO_USAGE_REPORTS=off, on the demo or a development
  *     copy, nor while any business's owner has turned reports off or is in the week after being told
@@ -22,11 +22,11 @@ type MonitoringEnv = Pick<
   "CREWTAVO_SENTRY_DSN" | "CREWTAVO_SENTRY_WEB_DSN" | "CREWTAVO_SENTRY_ENVIRONMENT" | "CREWTAVO_USAGE_REPORTS" | "CREWTAVO_DEMO" | "CREWTAVO_VERSION" | "APP_URL"
 >;
 
-/** Whether errors go to Crewtavo's own tracker: a released server with none of its own, reports not turned off. */
+/** Whether errors go to Field-27's own tracker: a released server with none of its own, reports not turned off. */
 export const toCrewtavo = (env: MonitoringEnv) => !env.CREWTAVO_SENTRY_DSN && usageReportsAllowed(env, env.CREWTAVO_VERSION ?? "dev").allowed;
 
 /**
- * Whether every business here lets errors go to Crewtavo (errorReportsOn): null until it's been read,
+ * Whether every business here lets errors go to Field-27 (errorReportsOn): null until it's been read,
  * and nothing is sent until then. One process's view, read at start, every hour, and as an owner
  * changes it here; another replica catches up within the hour.
  */
@@ -38,7 +38,7 @@ export const ownersAllowErrorReports = () => ownersAllow === true;
 
 const release = (env: MonitoringEnv) => (env.CREWTAVO_VERSION && env.CREWTAVO_VERSION !== "dev" ? `crewtavo@${env.CREWTAVO_VERSION}` : undefined);
 
-/** The server's own web address, taken out of what goes to Crewtavo. */
+/** The server's own web address, taken out of what goes to Field-27. */
 function ownHosts(env: MonitoringEnv): string[] {
   try {
     return env.APP_URL ? [new URL(env.APP_URL).host] : [];
@@ -65,7 +65,7 @@ export function sentryOptions(env: MonitoringEnv) {
   };
 }
 
-/** The web app's reporting, for /api/config, or null when it's off. `anonymous`: going to Crewtavo. */
+/** The web app's reporting, for /api/config, or null when it's off. `anonymous`: going to Field-27. */
 export function webSentry(env: MonitoringEnv) {
   const environment = env.CREWTAVO_SENTRY_ENVIRONMENT || "production";
   const own = env.CREWTAVO_SENTRY_WEB_DSN || env.CREWTAVO_SENTRY_DSN;

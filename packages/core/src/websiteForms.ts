@@ -1,6 +1,6 @@
 /**
- * Website forms (Apps → Crewtavo - Website Forms): a form in the business's own HTML posts to
- * /f/<key> on its Crewtavo, the way Formspree works (apps/api/src/routes/websiteForms.ts). Fields
+ * Website forms (Apps → Field-27 - Website Forms): a form in the business's own HTML posts to
+ * /f/<key> on its Field-27, the way Formspree works (apps/api/src/routes/websiteForms.ts). Fields
  * are read here by their names, in the usual spellings of each: name, email, phone, company and
  * address go on the client and property, message on the request, and every other field comes along
  * as an answer under its own name. A promo code (promo, promo_code, promocode, coupon, coupon_code or
@@ -9,7 +9,7 @@
  * empty by people, filled in by bots), _subject, _next and _replyto. Other fields that start with _
  * are instructions, never answers.
  *
- * Beyond _gotcha, a form can ask for a bot check (website_forms.bot_check): Crewtavo's own, one
+ * Beyond _gotcha, a form can ask for a bot check (website_forms.bot_check): Field-27's own, one
  * script line on the page that sends a token in _check, or Cloudflare Turnstile, whose widget sends
  * cf-turnstile-response. botCheckLines() is what the business adds to its form for each.
  */
@@ -46,12 +46,12 @@ const SPELLINGS: Record<Role, string[]> = {
 };
 const ROLE_OF = new Map<string, Role>(Object.entries(SPELLINGS).flatMap(([role, names]) => names.map((n) => [n, role as Role])));
 /**
- * What keeps bots out beyond the hidden field: nothing more, Crewtavo's own check (a script on the
+ * What keeps bots out beyond the hidden field: nothing more, Field-27's own check (a script on the
  * page), or Cloudflare Turnstile with the business's own keys.
  */
 export const BOT_CHECKS = ["off", "script", "turnstile"] as const;
 export type BotCheck = (typeof BOT_CHECKS)[number];
-/** The hidden field Crewtavo's check adds to the form: its token (routes/websiteForms.ts). */
+/** The hidden field Field-27's check adds to the form: its token (routes/websiteForms.ts). */
 export const CHECK_FIELD = "_check";
 /** The hidden field Turnstile's widget adds to the form: its answer. */
 export const TURNSTILE_FIELD = "cf-turnstile-response";
@@ -90,7 +90,7 @@ export interface Submission {
   fields: Array<[string, FieldValue]>;
   /** The fields that aren't the client, the property or the message, under their own names. */
   answers: Fields;
-  /** The client's fields as typed. They go on the request when the message is from a client Crewtavo already has. */
+  /** The client's fields as typed. They go on the request when the message is from a client Field-27 already has. */
   contact: Fields;
 }
 
@@ -285,7 +285,7 @@ export function promoLine(promo: PromoResult): string | null {
 
 /**
  * The email the people a form names get for each message: its subject and words (lib/email.ts
- * renders them). `link`: the request in Crewtavo; null when the server doesn't know its own address,
+ * renders them). `link`: the request in Field-27; null when the server doesn't know its own address,
  * and the email says where to find it instead.
  */
 export function messageEmail(input: { formName: string; submission: Submission; link: string | null; promo?: PromoResult }): { subject: string; text: string } {
@@ -307,7 +307,7 @@ export function messageEmail(input: { formName: string; submission: Submission; 
       short.join("\n"),
       ...long,
       promoLine(input.promo ?? null),
-      link ?? "It's in Requests in Crewtavo.",
+      link ?? "It's in Requests in Field-27.",
       s.email ? `Reply to this email to answer ${first || "them"}.` : null,
     ].filter(Boolean).join("\n\n"),
   };
@@ -324,7 +324,7 @@ const scriptLine = (src: string, defer = false) => `<script src="${attribute(src
 
 /**
  * What a form that's already on the website needs for its check, each line with where it goes.
- * Crewtavo's check is one script, anywhere on the page. Turnstile is its widget inside the form and
+ * Field-27's check is one script, anywhere on the page. Turnstile is its widget inside the form and
  * Cloudflare's script on the page. Nothing for a form with no check.
  */
 export function botCheckLines(action: string, check: BotCheck, siteKey?: string | null): Array<{ where: string; line: string }> {

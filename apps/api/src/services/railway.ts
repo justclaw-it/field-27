@@ -1,11 +1,11 @@
 /**
- * Crewtavo's access to its own Railway project. crewtavo.com's guided setup hands it over while it
+ * Field-27's access to its own Railway project. crewtavo.com's guided setup hands it over while it
  * deploys (a project token: "Connected while it deployed", below), so most owners are never asked.
  * Otherwise the owner connects it in setup right after deploying (Login with Railway: still signed
  * in to Railway, they press Authorize), or pastes a project token. It's required on Railway: until
  * it's there, the owner is asked at sign-in (railwayNeeded), since the warnings before the trial
  * runs out need it (services/hosting.ts).
- * Crewtavo keeps it, encrypted, until the owner removes it; Settings → Web address and Settings →
+ * Field-27 keeps it, encrypted, until the owner removes it; Settings → Web address and Settings →
  * Hosting use it.
  *
  * OAuth access tokens last an hour and refresh themselves when used; the refresh token lasts a
@@ -40,7 +40,7 @@ const clientOf = (secret: StoredSecret | null): RailwayClient | null =>
       }
     : null;
 
-/** Whether Crewtavo holds Railway access, and the Railway pages for doing things by hand. */
+/** Whether Field-27 holds Railway access, and the Railway pages for doing things by hand. */
 export async function railwayState(env: Env, admin: Db, companyId: string): Promise<Omit<NonNullable<AddressOverview["railway"]>, "domains">> {
   const [{ data: row }, secret] = await Promise.all([
     admin.from("integrations").select("status, settings, last_error").match({ company_id: companyId, provider: "railway" }).maybeSingle(),
@@ -102,7 +102,7 @@ export async function forgetRefusedClient(admin: Db, companyId: string, error: u
 /** Railway stopped taking the sign-in (removed there, or it ran out): Settings offers to connect again. */
 async function lapsed(admin: Db, companyId: string, error: unknown) {
   await noteFailedWrite(
-    admin.from("integrations").update({ status: "error", last_error: `Railway stopped accepting Crewtavo's sign-in (${failure(error)}). Connect Railway again.` }).match({ company_id: companyId, provider: "railway" }),
+    admin.from("integrations").update({ status: "error", last_error: `Railway stopped accepting Field-27's sign-in (${failure(error)}). Connect Railway again.` }).match({ company_id: companyId, provider: "railway" }),
     "mark Railway's sign-in lapsed",
     { company_id: companyId },
   );
@@ -110,7 +110,7 @@ async function lapsed(admin: Db, companyId: string, error: unknown) {
 
 async function refreshAndSave(env: Env, admin: Db, companyId: string, secret: StoredSecret, access: RailwayAccess): Promise<RailwayAccess> {
   const client = clientOf(secret);
-  if (!client) throw new RailwayError("Crewtavo's Railway sign-in is incomplete. Connect Railway again.");
+  if (!client) throw new RailwayError("Field-27's Railway sign-in is incomplete. Connect Railway again.");
   try {
     const fresh = await refreshAccess(client, access);
     await saveSecret(env, admin, companyId, "railway", {
@@ -237,7 +237,7 @@ export async function saveRailwayAccess(env: Env, admin: Db, companyId: string, 
 // ---------------------------------------------------------------------------------------------
 
 /**
- * crewtavo.com's guided setup is signed in to the owner's Railway while it deploys this Crewtavo.
+ * crewtavo.com's guided setup is signed in to the owner's Railway while it deploys this Field-27.
  * Before it lets that sign-in go, it makes a project token (this project and environment, nothing
  * else) and hands it over (POST /api/setup/railway), so the owner isn't sent to Railway a second
  * time. There's no business to keep it for yet, so it waits in app_secrets, encrypted, until the
@@ -245,13 +245,13 @@ export async function saveRailwayAccess(env: Env, admin: Db, companyId: string, 
  *
  * Anyone can call that endpoint, so a token is only kept once Railway says it's for this
  * instance's own project and environment (projectAccess): making one takes access to the project,
- * and whoever has that already runs this Crewtavo. Only one is kept, and only before there's a
+ * and whoever has that already runs this Field-27. Only one is kept, and only before there's a
  * business.
  */
 const SETUP_TOKEN = "railway_setup";
 
 /**
- * Where that hand-over stands, for GET /api/setup (never the token): `wanted` while this Crewtavo
+ * Where that hand-over stands, for GET /api/setup (never the token): `wanted` while this Field-27
  * would take one, `held` while one waits for the business, `used` once the business was connected
  * with it. Null anywhere else: off Railway, or set up without it.
  */
@@ -277,7 +277,7 @@ async function waitingToken(env: Env, admin: Db): Promise<string | null> {
   return (await decryptJson<{ token: string }>(env, data.ciphertext)).token;
 }
 
-const NOT_WAITING = "This Crewtavo isn't waiting for a Railway token.";
+const NOT_WAITING = "This Field-27 isn't waiting for a Railway token.";
 
 /**
  * Keeps the token the guided setup made, once Railway confirms it's for this instance's project.
@@ -297,7 +297,7 @@ export async function keepSetupToken(env: Env, admin: Db, token: string): Promis
 /**
  * The business now exists: the token that was waiting becomes its Railway connection, and stops
  * waiting either way. True when it connected. Never throws: without it the owner is asked to
- * connect Railway, as on a Crewtavo deployed from Railway's own template page.
+ * connect Railway, as on a Field-27 deployed from Railway's own template page.
  */
 export async function connectFromSetup(env: Env, admin: Db, companyId: string, userId: string): Promise<boolean> {
   if (env.CREWTAVO_SINGLE_COMPANY !== "1" || platformOf(env) !== "railway" || !railwayIds(env)) return false;

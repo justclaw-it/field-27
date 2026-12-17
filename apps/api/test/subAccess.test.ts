@@ -23,7 +23,7 @@ const env: Env = {
   ENCRYPTION_KEY: btoa(String.fromCharCode(...new Uint8Array(32).map((_, i) => i * 7))),
   APP_URL: "https://ops.example.com",
   RESEND_API_KEY: "re_test",
-  EMAIL_FROM: "Crewtavo <noreply@example.com>",
+  EMAIL_FROM: "Field-27 <noreply@example.com>",
 };
 const texting: Env = { ...env, TWILIO_ACCOUNT_SID: "AC123", TWILIO_AUTH_TOKEN: "twilio-token", TWILIO_FROM_NUMBER: "+15405550000" };
 
@@ -305,7 +305,7 @@ const SUB_REFUSAL = "You don't have permission to do that. Ask an admin if you n
 /** Routes that refuse a sub in their own words before requireCompany is reached. */
 const OWN_REFUSALS: Record<string, string> = {
   // Setting up a business isn't a company's route: a sign-in made for a sub can't (routes/account.ts).
-  "POST /api/companies": "This sign-in is for your work with another business. To run your own business on Crewtavo, use a different email address.",
+  "POST /api/companies": "This sign-in is for your work with another business. To run your own business on Field-27, use a different email address.",
 };
 
 /** Every route behind a sign-in (requireUser), as method and path. Public routes have their own checks. */
@@ -557,7 +557,7 @@ describe("the API, for a sub", () => {
 // ===== The office gives a sub a sign-in =========================================================
 
 describe("a sub's sign-in", () => {
-  it("is made on the sub's stand-in address, named after them, and texted from Crewtavo's number to the number on the office's record", async () => {
+  it("is made on the sub's stand-in address, named after them, and texted from Field-27's number to the number on the office's record", async () => {
     const world = oscar();
     const { texts, calls } = serve(world);
     const res = await as(OFFICE, `/subs/${APEX}/sign-in-link`, { method: "POST", body: { send: "text" } }, texting);
@@ -618,7 +618,7 @@ describe("a sub's sign-in", () => {
     const { calls } = serve(world);
     const body = await (await as(OFFICE, `/subs/${APEX}/sign-in-link`, { method: "POST", body: { send: "none" } })).json();
     expect(body).toMatchObject({ access: { state: "active", user_id: null, last_sign_in_at: null, shared: true }, link: null, sms_link: null });
-    expect(body.reason).toMatch(/^They already have their own Crewtavo sign-in/);
+    expect(body.reason).toMatch(/^They already have their own Field-27 sign-in/);
     expect(calls.some((c) => c.url.pathname === "/auth/v1/admin/users" || c.url.pathname === "/auth/v1/admin/generate_link")).toBe(false);
     expect(world.tables.memberships).toContainEqual(expect.objectContaining({ user_id: AL, role: "subcontractor", subcontractor_id: APEX, active: true }));
     // Their profile is theirs: the office's name and phone for the sub don't go on it.
@@ -722,14 +722,14 @@ describe("a sub's sign-in", () => {
     expect(world.tables.memberships!.filter((m) => m.role === "subcontractor")).toEqual([]);
   });
 
-  it("gives no link for someone who uses Crewtavo with another business, who signs in their own way", async () => {
+  it("gives no link for someone who uses Field-27 with another business, who signs in their own way", async () => {
     const world = oscar();
     world.accounts[AL] = { id: AL, email: "al@apex.test", last_sign_in_at: "2026-10-01T12:00:00Z" };
     world.tables.memberships!.push({ company_id: OTHER_CO, user_id: AL, role: "owner", role_id: null, subcontractor_id: null, active: true });
     const { texts, calls } = serve(world);
     const body = await (await as(OFFICE, `/subs/${APEX}/sign-in-link`, { method: "POST", body: { send: "text" } }, texting)).json();
     expect(body).toMatchObject({ access: { state: "active", user_id: null, last_sign_in_at: null, shared: true }, link: null, texted: false, sms_link: null });
-    expect(body.reason).toMatch(/They already have their own Crewtavo sign-in/);
+    expect(body.reason).toMatch(/They already have their own Field-27 sign-in/);
     expect(calls.some((c) => c.url.pathname === "/auth/v1/admin/generate_link")).toBe(false);
     expect(texts()).toEqual([]);
   });
@@ -969,7 +969,7 @@ describe("a sub's stand-in address", () => {
     expect(calls.filter((c) => c.url.pathname.startsWith("/auth/v1/") || c.url.host === "api.resend.com")).toEqual([]);
   });
 
-  it("is skipped by every email Crewtavo sends", async () => {
+  it("is skipped by every email Field-27 sends", async () => {
     const { sendEmail } = await import("../src/lib/notify");
     const { emails } = serve(oscar());
     expect(await sendEmail(env, { to: `sub-${APEX}@subs.invalid`, subject: "Hi", text: "Hi" })).toEqual({ sent: false, reason: "They have no email address. Text them instead." });

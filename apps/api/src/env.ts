@@ -4,7 +4,7 @@ import type { Db } from "./lib/supabase";
 import type { Permission, Role } from "@crewtavo/core";
 
 /**
- * Configuration, from the server's environment (server.ts). In a Crewtavo instance, lib/stack.ts
+ * Configuration, from the server's environment (server.ts). In a Field-27 instance, lib/stack.ts
  * fills in the Supabase settings from JWT_SECRET; in local development they come from .dev.vars.
  * Either Supabase key style works (publishable/secret or the legacy anon/service_role).
  */
@@ -63,7 +63,7 @@ export interface Env {
   CREWTAVO_OLLAMA_PRIVATE_HOSTS?: string;
   /**
    * Webhook endpoints on a private network a business may add (services/webhooks.ts): exact names or
-   * addresses, separated by commas, e.g. "n8n,192.168.1.30" for n8n beside Crewtavo. Unset,
+   * addresses, separated by commas, e.g. "n8n,192.168.1.30" for n8n beside Field-27. Unset,
    * webhooks only go to https addresses on the internet (a development build aside).
    */
   CREWTAVO_WEBHOOK_PRIVATE_HOSTS?: string;
@@ -97,7 +97,7 @@ export interface Env {
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   /**
-   * Import from Google Drive (Apps → Crewtavo - Drive): a browser API key with the Google Picker API
+   * Import from Google Drive (Apps → Field-27 - Drive): a browser API key with the Google Picker API
    * on, restricted to this deployment's web address and https://docs.google.com/*. It's public (the
    * web app gets it from /api/config), and works with GOOGLE_CLIENT_ID's Google Cloud project.
    */
@@ -192,7 +192,7 @@ export function readEnv(source: object): Env {
   if (env.NODE_ENV === "production") {
     for (const name of STAND_INS) {
       if (!env[name]) continue;
-      console.warn(`${name} is ignored in a production build: Crewtavo talks to the real services.`);
+      console.warn(`${name} is ignored in a production build: Field-27 talks to the real services.`);
       delete env[name];
     }
   }

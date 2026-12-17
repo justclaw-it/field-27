@@ -1,6 +1,6 @@
 /**
  * Marking subs' pay paid, one or several at once (POST /api/job-pay/mark-paid), after the business has
- * paid them: Crewtavo moves no money. The day, how, a reference, and for one, the amount if it wasn't
+ * paid them: Field-27 moves no money. The day, how, a reference, and for one, the amount if it wasn't
  * the total. A team member's piece pay is paid with their pay period instead (Timesheets → Pay).
  */
 import { jobPayMethodLabel, SUB_PAY_METHODS, type SubPayMethod } from "@crewtavo/core/jobPay";
@@ -43,8 +43,8 @@ export function MarkPaidDialog({ pays, onClose, onPaid }: { pays: readonly ToPay
     },
   });
   const description = one
-    ? `${pays[0]!.label}, ${formatMoneyCents(total)}. Record this after you've paid them: Crewtavo doesn't send money.`
-    : `${pays.length} jobs, ${formatMoneyCents(total)}. Record this after you've paid them: Crewtavo doesn't send money.`;
+    ? `${pays[0]!.label}, ${formatMoneyCents(total)}. Record this after you've paid them: Field-27 doesn't send money.`
+    : `${pays.length} jobs, ${formatMoneyCents(total)}. Record this after you've paid them: Field-27 doesn't send money.`;
   return (
     <Dialog open onClose={onClose} title="Mark paid" description={description}>
       <form onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }}>

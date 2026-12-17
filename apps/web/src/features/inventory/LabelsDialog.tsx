@@ -1,7 +1,7 @@
 /**
  * Print labels (Inventory): part labels, with a QR code, the part's name and its code, for the
  * parts kept in stock, at one place or every one; and shelf labels, with a QR code and the place's
- * name, for trucks and shelves. Scanning a label with Crewtavo (or the phone's own camera) finds the
+ * name, for trucks and shelves. Scanning a label with Field-27 (or the phone's own camera) finds the
  * part or opens the place (scan.ts). The PDF is made on this device (labels.ts), for sheets of
  * address labels, and a sheet partly used before can be started further along.
  */

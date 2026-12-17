@@ -417,7 +417,7 @@ describe("GET /api/chat/preview", () => {
     expect(hits).toEqual([]);
   });
 
-  it("never reads Crewtavo's own pages, or a link it may not", async () => {
+  it("never reads Field-27's own pages, or a link it may not", async () => {
     db.body = "https://ops.greenlawn.example/quotes/00000000-0000-4000-8000-0000000000d1 http://169.254.169.254/latest/meta-data/";
     for (const link of db.body.split(" ")) expect(await (await ask(link)).json()).toEqual({ preview: null });
     expect(hits).toEqual([]);

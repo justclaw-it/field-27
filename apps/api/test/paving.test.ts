@@ -173,12 +173,12 @@ describe("fal.ai", () => {
     expect(((await res.json()) as { error: string }).error).toMatch(/didn't accept the key/);
   });
 
-  it("words a 422 by what fal refused: the picture, or something else Crewtavo sent", () => {
+  it("words a 422 by what fal refused: the picture, or something else Field-27 sent", () => {
     const about = (loc: string, type: string, msg: string) => JSON.stringify({ detail: [{ loc: ["body", loc], msg, type }] });
     expect(falProblem(422, about("image_url", "image_load_error", "Failed to load the image"))).toMatch(/couldn't read the map picture/);
     expect(falProblem(422, about("image_url", "image_too_large", "Image too large"))).toMatch(/couldn't read the map picture/);
     expect(falProblem(422, about("max_masks", "less_than_equal", "Input should be less than or equal to 32"))).toBe(
-      "fal.ai refused part of what Crewtavo asked for (max_masks: Input should be less than or equal to 32). Zooming in won't change that.",
+      "fal.ai refused part of what Field-27 asked for (max_masks: Input should be less than or equal to 32). Zooming in won't change that.",
     );
     // An answer with no reason to read keeps the old advice.
     expect(falProblem(422, "")).toMatch(/couldn't read the map picture/);

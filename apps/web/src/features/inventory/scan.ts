@@ -1,6 +1,6 @@
 /**
  * Scanning in Inventory with the phone's camera: what a scanned code is (a shelf's or a part's label
- * Crewtavo printed, or the code on a part's box), which part has it, and the reader that reads it.
+ * Field-27 printed, or the code on a part's box), which part has it, and the reader that reads it.
  *
  * The reader is the browser's own BarcodeDetector where it has one (Chrome on Android and on a Mac),
  * else barcode-detector (MIT License), which reads with zxing-cpp (Apache License 2.0) built to

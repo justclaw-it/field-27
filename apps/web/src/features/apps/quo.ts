@@ -52,8 +52,8 @@ export function withQuo(data: AppsData | undefined, quo: QuoState, saved = false
 }
 
 /**
- * Where Quo's deliveries stand, most pressing first: Quo can't reach this Crewtavo at all; setting
- * the webhook up failed; it was made for this Crewtavo's old address; there isn't one; or it's set,
+ * Where Quo's deliveries stand, most pressing first: Quo can't reach this Field-27 at all; setting
+ * the webhook up failed; it was made for this Field-27's old address; there isn't one; or it's set,
  * and something has come in through it, or nothing yet.
  */
 export type HookState = "unreachable" | "problem" | "moved" | "unset" | "working" | "waiting";

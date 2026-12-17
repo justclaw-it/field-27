@@ -1,5 +1,5 @@
 /**
- * Which models everyone picks from in Crewtavo's AI chat, for owners and admins under Settings → AI
+ * Which models everyone picks from in Field-27's AI chat, for owners and admins under Settings → AI
  * assistants: every model the company's AI apps offer (new ones included), only the ones ticked here
  * (settings.assistants.models, core chatModelsAllowed), or the company's own names for a few of them
  * ("Tavo" for Sonnet: settings.assistants.aliases, core chatAliases), which are then all anyone sees.
@@ -97,7 +97,7 @@ export function TeamAiModels() {
           end={<Button size="sm" onClick={begin}>Choose</Button>}
         />
       </div>
-      <Dialog open={open} onClose={() => setOpen(false)} title="Models your team can pick" description="In Crewtavo's AI chat, for everyone, owners included." className={styles.modelsDialog}>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Models your team can pick" description="In Field-27's AI chat, for everyone, owners included." className={styles.modelsDialog}>
         <div className={`dialog-body ${styles.models}`}>
           <fieldset className={kit.choices}>
             <legend className="sr-only">Which models</legend>
