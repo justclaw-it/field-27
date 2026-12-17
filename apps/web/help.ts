@@ -28,7 +28,7 @@ const SECTIONS: Array<[string, string]> = [
   ["team", "Your team"],
   ["field", "In the field"],
   ["connections", "Apps and connections"],
-  ["hosting", "Files and storage"],
+  ["hosting", "Storage and your data"],
   ["support", "Getting help"],
 ];
 
