@@ -290,6 +290,9 @@ const NOT_SIGNED_IN_ROUTES = [
   "GET /.well-known/crewtavo-instance", "GET /.well-known/oauth-protected-resource", "GET /.well-known/oauth-protected-resource/mcp",
   "GET /.well-known/oauth-authorization-server", "GET /.well-known/oauth-authorization-server/auth/v1", "GET /.well-known/openid-configuration/auth/v1",
   "GET /mcp", "POST /mcp", "GET /v.js", "POST /v",
+  // A client asking for their own link by email (routes/clientLink.ts): it only goes to the address
+  // on file, and the answer is the same for everyone.
+  "OPTIONS /api/public/client-link/:company", "POST /api/public/client-link/:company",
   // Website forms: the address a business's own form sends to, and its pages.
   "OPTIONS /f/:key", "POST /f/:key", "GET /f/:key", "GET /f/:key/thanks",
   // A form's own bot check: the script for the page it's on, and the token the script asks for (services/formBotCheck.ts).
