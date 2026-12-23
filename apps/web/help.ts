@@ -229,7 +229,7 @@ a:hover { color: var(--green-dark); text-decoration: underline; text-underline-o
 .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; background: var(--ground); border-bottom: 1px solid var(--border); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; letter-spacing: -0.02em; }
 .brand:hover { color: var(--ink); text-decoration: none; }
-.brand .mark { display: inline-block; width: 18px; height: 24px; background: var(--ink); -webkit-mask: url(/two7-mark.png) center / contain no-repeat; mask: url(/two7-mark.png) center / contain no-repeat; }
+.brand .mark { display: inline-block; flex: none; width: 25px; height: 24px; background: url(/field27-mark.svg) center / contain no-repeat; }
 .top .spacer { flex: 1; }
 .top a.back { font-weight: 600; font-size: 14px; }
 main { max-width: 44rem; margin: 0 auto; padding: 24px 16px 40px; }
