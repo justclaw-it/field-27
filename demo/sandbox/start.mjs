@@ -2,9 +2,11 @@
  * Runs everything in the demo container: Postgres, Auth, the Data API, Storage, the app and the
  * front door (door.mjs), on port 8080. The app itself also answers on 3000; don't publish that one.
  *
- *   node start.mjs --build   once, while the image is built: makes the secrets, applies the
+ *   DEMO_URL=<address> node start.mjs --build   once, while the image is built: makes the secrets, applies the
  *                            migrations, loads the sample company, then stops
  *   node start.mjs           a visitor's sandbox
+ *
+ * It sets everything the services need itself, since a sandbox host may drop an image's environment.
  *
  * The app isn't run as a production build (NODE_ENV), because a production build refuses the
  * stand-ins below: every email and text goes to the demo's own outbox, and calls to Stripe, Twilio
@@ -18,10 +20,10 @@ const building = process.argv.includes("--build");
 const SECRETS = "/demo/data/secrets.json";
 if (building && !existsSync(SECRETS)) {
   const hex = (bytes) => randomBytes(bytes).toString("hex");
-  writeFileSync(SECRETS, JSON.stringify({ db: hex(24), jwt: hex(32), encryption: randomBytes(32).toString("base64") }), { mode: 0o600 });
+  writeFileSync(SECRETS, JSON.stringify({ db: hex(24), jwt: hex(32), encryption: randomBytes(32).toString("base64"), url: (process.env.DEMO_URL || "http://localhost:8080").replace(/\/$/, "") }), { mode: 0o600 });
 }
 const secrets = JSON.parse(readFileSync(SECRETS, "utf8"));
-const url = process.env.DEMO_URL.replace(/\/$/, "");
+const { url } = secrets;
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
 /** The app's own keys, made as apps/api/src/lib/stack.ts makes them. */
 const key = (role) => {
@@ -29,7 +31,7 @@ const key = (role) => {
   return `${unsigned}.${createHmac("sha256", secrets.jwt).update(unsigned).digest("base64url")}`;
 };
 const db = (user) => `postgres://${user}:${secrets.db}@127.0.0.1:5432/postgres`;
-const base = { PATH: process.env.PATH, HOME: "/tmp", LANG: "en_US.UTF-8" };
+const base = { PATH: "/nix/var/nix/profiles/default/bin:/usr/lib/postgresql/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", HOME: "/tmp", LANG: "en_US.UTF-8" };
 
 const children = new Map();
 let stopping = false;
@@ -75,8 +77,14 @@ const finished = (command, args, env = base) => new Promise((resolve) => spawn(c
 
 async function main() {
   // Durability is off: a sandbox's data is thrown away with it.
-  const pg = { ...process.env, PGDATA: "/demo/data/pg", POSTGRES_PASSWORD: secrets.db, POSTGRES_HOST: "/var/run/postgresql", PGPORT: "5432", POSTGRES_PORT: "5432" };
-  const settings = ["config_file=/etc/postgresql/postgresql.conf", "data_directory=/demo/data/pg", "listen_addresses=127.0.0.1", "log_min_messages=fatal", "shared_buffers=64MB", "max_connections=60", "fsync=off", "synchronous_commit=off", "full_page_writes=off"];
+  const pg = {
+    ...base, LANGUAGE: "en_US:en", LC_ALL: "en_US.UTF-8", LOCALE_ARCHIVE: "/nix/var/nix/profiles/default/lib/locale/locale-archive", GRN_PLUGINS_DIR: "/usr/lib/groonga/plugins",
+    PGDATA: "/demo/data/pg", PGPORT: "5432", JWT_EXP: "3600", POSTGRES_PORT: "5432", POSTGRES_HOST: "/var/run/postgresql", POSTGRES_USER: "supabase_admin", POSTGRES_DB: "postgres", POSTGRES_PASSWORD: secrets.db,
+    POSTGRES_INITDB_ARGS: "--allow-group-access --locale-provider=icu --encoding=UTF-8 --icu-locale=en_US.UTF-8",
+  };
+  const settings = ["config_file=/etc/postgresql/postgresql.conf", "data_directory=/demo/data/pg", "listen_addresses=127.0.0.1", "log_min_messages=fatal", "shared_buffers=64MB", "max_connections=60", "fsync=off", "synchronous_commit=off", "full_page_writes=off",
+    // Only setting up uses the socket; its folder may not exist in a running sandbox.
+    ...(building ? [] : ["unix_socket_directories="])];
   run("db", "docker-entrypoint.sh", ["postgres", ...settings.flatMap((s) => ["-c", s])], pg);
   await until("Postgres", async () => (await finished("pg_isready", ["-q", "-h", "127.0.0.1", "-U", "postgres"])) === 0);
 

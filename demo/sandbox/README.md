@@ -43,6 +43,18 @@ both settings.
 - It's ready when `/demo/ready` answers 200.
 - Uploads are limited to 10 MB each.
 
+## Building it somewhere else
+
+Only the last build step makes passwords, so a host can run that step itself and no image with
+passwords in it has to be published. This writes everything else to one file:
+
+```bash
+docker build -f demo/sandbox/Dockerfile --target parts --output type=tar,dest=parts.tar .
+```
+
+On the host, start from the Postgres image named in the Dockerfile and unpack `parts.tar` at `/`. Then
+run the Dockerfile's last steps, from `mkdir` on.
+
 Behind a proxy with its own certificate, add `--secret id=ca,src=<bundle.crt>`.
 
 ## Measured

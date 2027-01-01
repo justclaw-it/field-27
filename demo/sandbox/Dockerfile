@@ -30,8 +30,9 @@ FROM supabase/gotrue:v2.197.0 AS auth
 FROM postgrest/postgrest:v16.4 AS rest
 FROM ${STORAGE} AS storage
 
-# Postgres, at the version deploy/postgres uses: the largest piece, so everything else joins it.
-FROM supabase/postgres:17.11.0.004@sha256:b15d862126dd2dac02da524696ccfde2dcce2ceaee0a58973b2727befe492706
+# Everything that joins Postgres below, as one tree. It holds no passwords, so it can be handed to a
+# host that builds the last stage itself (README.md, "Building it somewhere else").
+FROM scratch AS parts
 COPY deploy/postgres/init/roles.sql /docker-entrypoint-initdb.d/init-scripts/99-roles.sql
 COPY deploy/postgres/init/jwt.sql /docker-entrypoint-initdb.d/init-scripts/99-jwt.sql
 COPY --from=auth /usr/local/bin/auth /usr/local/bin/auth
@@ -41,17 +42,20 @@ COPY --from=storage /usr/local/bin/node /usr/local/bin/node
 COPY --from=storage /usr/lib/libstdc++.so.6 /usr/lib/libgcc_s.so.1 /usr/lib/
 COPY --from=storage /app /storage
 COPY --from=build /src/dist/server /app
-COPY --from=build /src/dist/seed /demo/seed
 COPY --from=build /src/LICENSE /src/NOTICE /src/TERMS /app/
+COPY --from=build /src/dist/seed /demo/seed
 COPY demo/sandbox/start.mjs demo/sandbox/door.mjs /demo/
+
+# Postgres, at the version deploy/postgres uses.
+FROM supabase/postgres:17.11.0.004@sha256:b15d862126dd2dac02da524696ccfde2dcce2ceaee0a58973b2727befe492706
+COPY --from=parts / /
 RUN mkdir -p /demo/data && chown -R postgres:postgres /demo
 USER postgres
 WORKDIR /demo
 # The address visitors open. Emailed links use it, so it's fixed when the image is built.
 ARG DEMO_URL=http://localhost:8080
-ENV DEMO_URL=$DEMO_URL JWT_EXP=3600
 # Makes this image's own secrets, applies the migrations, loads the sample company and stops cleanly.
-RUN node start.mjs --build
+RUN DEMO_URL=$DEMO_URL node start.mjs --build
 EXPOSE 8080
 STOPSIGNAL SIGTERM
 ENTRYPOINT []
