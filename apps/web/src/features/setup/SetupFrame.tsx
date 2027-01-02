@@ -11,7 +11,7 @@ import { minutesLeft, setupGroups, useSetupSteps, type SetupStep } from "./Setup
 import s from "./Onboard.module.css";
 
 /** Field-27's guide to these steps (crewtavo.com/docs), one heading for each. */
-export const SETUP_HELP = "https://crewtavo.com/docs/getting-started/first-sign-in/";
+export const SETUP_HELP = "/help/getting-started/first-sign-in/";
 
 export function SetupFrame({ at, made, finished, alone, step, back, onSignOut, stage, live, caption, children }: {
   /** The step on screen. */

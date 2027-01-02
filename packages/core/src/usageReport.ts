@@ -14,7 +14,7 @@
 
 export const USAGE_REPORT_SCHEMA = 1;
 export const USAGE_REPORTS_URL = "https://crewtavo.com/api/usage";
-export const USAGE_REPORTS_DOCS = "https://crewtavo.com/docs/hosting/usage-reports/";
+export const USAGE_REPORTS_DOCS = "/help/hosting/usage-reports/";
 /** A server that was running before reports arrived sends its first this long after its owner is told. */
 export const USAGE_NOTICE_DAYS = 7;
 

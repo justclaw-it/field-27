@@ -105,6 +105,8 @@ server.use("*", async (c, next) => {
   // A guide shared by link is for whoever was sent it, never for search engines (routes/guideShares.ts says the same of its answers).
   if (c.req.path.startsWith("/g/")) c.res.headers.set("X-Robots-Tag", "noindex");
   if (c.res.status !== 200) return;
+  // The help pages' Markdown copies (/help/<section>/<page>.md), for an assistant to read: the static handler has no name for the type.
+  if (c.req.path.startsWith("/help/") && c.req.path.endsWith(".md")) c.res.headers.set("Content-Type", "text/markdown; charset=utf-8");
   if (c.req.path.startsWith("/assets/")) c.res.headers.set("Cache-Control", "public, max-age=31536000, immutable");
   else if (c.res.headers.get("content-type")?.includes("text/html")) c.res.headers.set("Cache-Control", "no-cache");
 });

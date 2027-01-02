@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { help } from "./help";
 import { licenses } from "./licenses";
 
 // In development the API runs separately (`npm run dev:api` on :8787) and Vite proxies to it. In
@@ -63,8 +64,8 @@ function firstStyles(): Plugin {
 }
 
 export default defineConfig({
-  // licenses.txt: the open-source packages in the build and their licenses, which the minified files don't carry.
-  plugins: [react(), licenses(), firstStyles()],
+  // help/: the help pages (docs/help), built to files the server hands out without a sign-in. licenses.txt: the open-source packages in the build and their licenses, which the minified files don't carry.
+  plugins: [react(), licenses(), help(), firstStyles()],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },

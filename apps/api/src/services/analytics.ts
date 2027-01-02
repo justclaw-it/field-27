@@ -14,7 +14,7 @@ import { reportError } from "../lib/monitoring";
 import { adminClient, type Db } from "../lib/supabase";
 import { clientIp } from "../lib/visitor";
 
-export const ANALYTICS_DOCS = "https://crewtavo.com/docs/connections/website-analytics/";
+export const ANALYTICS_DOCS = "/help/connections/website-analytics/";
 
 /** What the app keeps in companies.settings.website_analytics (web_analytics_save). */
 export interface AnalyticsSettings {
@@ -50,7 +50,7 @@ export const analyticsSettings = (settings: unknown): AnalyticsSettings =>
  * Old browsers run it too (ES5), and it stays small: it loads on every page.
  */
 export function trackerScript(endpoint: string): string {
-  return `/* Field-27 website analytics: counts visits without cookies. ${ANALYTICS_DOCS} */
+  return `/* Field-27 website analytics: counts visits without cookies. ${new URL(ANALYTICS_DOCS, endpoint).href} */
 (function () {
   var w = window, d = document, n = navigator, l = location, h = w.history, me = d.currentScript;
   var site = me && me.getAttribute("data-site"), page = me && me.getAttribute("data-page");

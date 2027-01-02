@@ -41,7 +41,7 @@ import { SETUP_HELP, SetupFrame, SetupTitle } from "./SetupFrame";
 import { useRailwayHanded } from "./SetupProgress";
 
 /** What Railway charges, in Field-27's guide. */
-const COSTS_HELP = "https://crewtavo.com/docs/hosting/railway-costs/";
+const COSTS_HELP = "/help/";
 /** Connecting Railway, and what to do when it won't. */
 const CONNECT_HELP = `${SETUP_HELP}#3-connect-railway`;
 type Railway = NonNullable<AddressOverview["railway"]>;

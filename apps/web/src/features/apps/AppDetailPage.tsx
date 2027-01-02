@@ -72,7 +72,7 @@ const OPENAI_BILLING = "https://platform.openai.com/settings/organization/billin
 // fal.ai: where a key is made, and where credit is added.
 const FAL_KEYS = "https://fal.ai/dashboard/keys";
 const FAL_BILLING = "https://fal.ai/dashboard/billing";
-const GOOGLE_SIGNIN_GUIDE = "https://crewtavo.com/docs/connections/google-calendar/#instant-updates-with-google-sign-in";
+const GOOGLE_SIGNIN_GUIDE = "/help/connections/google-calendar/#instant-updates-with-google-sign-in";
 
 /** Google Calendar on a server without Google sign-in: it works by secret address, like the link apps. */
 const byLinkOnly = (app: AppRow) => app.id === "google_calendar" && !app.available;

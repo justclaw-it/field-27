@@ -1,7 +1,7 @@
 /**
  * The ? beside the bell. Field-27 has no support desk, so this is where people help themselves:
- * ask Claude or ChatGPT with the docs page for this screen attached (the same prompt as the Ask
- * buttons on crewtavo.com/docs), open the docs, the company's own guides, or connect an assistant.
+ * ask Claude or ChatGPT with the help page for this screen attached, open the help pages (this
+ * server's own, under /help/, built from docs/help), the company's own guides, or connect an assistant.
  * Owners and admins, who run the server, also get a bug report on GitHub with the version filled in.
  */
 import { useQuery } from "@tanstack/react-query";
@@ -14,9 +14,10 @@ import { Icon, type IconName } from "../ui/Icon";
 import { SHEET_QUERY } from "../ui/menuModel";
 import { t } from "@/lib/i18n";
 
-const DOCS = "https://crewtavo.com/docs/";
+/** This server's help pages, as an assistant on the internet reaches them: from the address this app is open on. */
+const helpOrigin = () => `${window.location.origin}/help/`;
 
-// The docs page for each screen, by the first part of its address.
+// The help page for each screen, by the first part of its address.
 const PAGES: Record<string, string> = {
   "": "getting-started/home-screen",
   schedule: "jobs/schedule-and-routes",
@@ -53,7 +54,7 @@ const PAGES: Record<string, string> = {
 const SETTINGS: Record<string, string> = {
   profile: "team/your-profile-and-phone",
   company: "getting-started/company-settings",
-  hosting: "hosting/settings",
+  hosting: "hosting/storage",
   storage: "hosting/storage",
   team: "team/invite-your-team",
   roles: "team/roles-and-permissions",
@@ -68,7 +69,10 @@ const SETTINGS: Record<string, string> = {
   payments: "connections/stripe",
 };
 
-/** The docs page about this screen ("billing/invoices"), or null when there isn't one. */
+/** Every page the Help button can open, for the test that each is there. */
+export const HELP_PAGES_LINKED = [...new Set([...Object.values(PAGES), ...Object.values(SETTINGS), "field/subcontractor-guide"])];
+
+/** The help page about this screen ("billing/invoices"), or null when there isn't one. */
 export function docsPage(pathname: string, search: string, sub = false): string | null {
   const first = pathname.split("/")[1] ?? "";
   if (first === "field" && sub) return "field/subcontractor-guide";
@@ -76,9 +80,9 @@ export function docsPage(pathname: string, search: string, sub = false): string 
   return PAGES[first] ?? null;
 }
 
-/** What Ask Claude and Ask ChatGPT send: the docs page (or the index of them all) and the question. */
-export function askUrl(ai: "claude" | "chatgpt", page: string | null, question: string): string {
-  const docs = page ? `${DOCS}${page}.md` : "https://crewtavo.com/llms.txt";
+/** What Ask Claude and Ask ChatGPT send: the help page (or the index of them all) on this server, and the question. */
+export function askUrl(ai: "claude" | "chatgpt", page: string | null, question: string, base = helpOrigin()): string {
+  const docs = page ? `${base}${page}.md` : `${base}llms.txt`;
   const q = encodeURIComponent(`Read ${docs} and help me with this question about Field-27: ${question}`);
   return ai === "claude" ? `https://claude.ai/new?q=${q}` : `https://chatgpt.com/?q=${q}`;
 }
@@ -164,10 +168,10 @@ export function HelpButton({ buttonClassName = "icon-btn" }: { buttonClassName?:
             <Button type="submit" value="claude" size="sm" className="grow">{t("Ask Claude")}</Button>
             <Button type="submit" value="chatgpt" size="sm" className="grow">{t("Ask ChatGPT")}</Button>
           </div>
-          <span className="help-note">{t("It reads Field-27's docs to answer. Leave out client names.")}</span>
+          <span className="help-note">{t("It reads Field-27's help pages to answer. Leave out client names.")}</span>
         </form>
         <div className="help-list">
-          <HelpRow icon="book" title={page ? t("Docs for this screen") : t("Field-27 docs")} href={`${DOCS}${page ? `${page}/` : ""}`} onClick={close} />
+          <HelpRow icon="book" title={page ? t("Help for this screen") : t("Field-27 help")} href={`/help/${page ? `${page}/` : ""}`} onClick={close} />
           {!sub && <HelpRow icon="clipboard" title={t("Your company's guides")} to="/kb" onClick={close} />}
           {!sub && <HelpRow icon="sparkle" title={t("Connect Claude or ChatGPT")} to="/settings?tab=assistants" onClick={close} />}
           {admin && <HelpRow icon="alert" title={t("Report a problem")} body={t("Emails Two7 Design support at mike@two7.design. Leave out client details.")} href={report} onClick={close} />}
